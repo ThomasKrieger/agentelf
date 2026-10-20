@@ -1,3 +1,30 @@
+packages:  
+    name:
+    types:
+        name
+        stereotypes
+        methods
+        fields
+        extends
+        links
+
+
+sterotypes:
+   immutable
+   mixin (does not lead to a class (perhaps interface?) leads to fields in the child classes
+   either default methods or static?
+
+
+UML Types zur beschreibung der beziehung inhomogener klassen
+z.B. Service Struktur
+für einzelne Klassen bzw homogene Klassen eher uml state oder adt...
+oder algebraic data types
+
+
+
+
+
+
 No Definition of interface/abstract class or record
 
 only classes 

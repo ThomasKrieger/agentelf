@@ -3,10 +3,10 @@ classes:
   - name: InitializeTypeRepo
     fields:
        - annotations:
-         - '@Value("${main-target-dir}"'
+         - '@Value("${src-main}"'
          declaration: "Path mainSrcDir;"
        - annotations:
-           - '@Value("${test-target-dir}")'
+           - '@Value("${src-test}")'
          declaration: "Path testSrcDir;"
     annotations:
       - '@Component'

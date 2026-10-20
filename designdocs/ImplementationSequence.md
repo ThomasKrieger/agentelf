@@ -1,7 +1,71 @@
+Action: BuildPromptForClass
+   extra class ProcessPrompt -> werte suchen
+
+Action AddSourceAndClassFolder
+Builder erweitern add needed classes to prompt for model
+
+llm calls umbauen
+
+
+Replace In Prompt (generiert) +
+Add Source/class folder generiert
+
+Modelle:
+State
+Fluent -> UML + @this
+oder als state machine
+Test/BDD
+Activity
+UML
+Functional (higher order)
+Doku Report 
+
+
+techniken zur code generierung:
+llm
+prüfung der ergebnis
+regel basiert (builder)
+template based
+
+
+
+
+
+
+Später
+Add external jars (from maven)
+
+
+
+
+
+get all needed types:
+        add model
+        addSources (class and source + test)
+        addJars (later)
+@File
+oder @{{}}
+in prompts
+
+
+
+getNeededClasses -> Model
+                    byte code
+SourceBuilder erweitern um typebuilder
+
+
+
+assumption:
+   currently only important based on the class
+   support for seams and so on later
+
+add annotation (rule based for actions)
+
+
+
 Get all needed types in action (ForEachSourceModelCallCreateClass)
 last step after method calculation
 based on extensions,fields and methods
-MethodHandleAndPrompt not correct but rather with fields names
 
 modell für adt basiertes modell zu tosource model (wahrscheinlich uml basiert-ß)
 
@@ -785,7 +849,7 @@ erweitern type:
       1) von llm generieren
       2) nicht von llm generieren da existing oder generiert über rule based mechanism
 This type of method:
-public SaveClass(FileOutput fileOutput, @Value("${main-target-dir}") Path targetDir) {
+public SaveClass(FileOutput fileOutput, @Value("${src-main}") Path targetDir) {
 this.fileOutput = fileOutput;
 this.targetDir = targetDir;
 }

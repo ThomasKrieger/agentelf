@@ -15,6 +15,15 @@ category theory for mapping between models
 normalized java code
 
 
+
+änderbarkeit der code generierung
+
+
+
+uml diagramm für packages und module
+
+
+
 alternativen, wie auswerten n läufe
 
 

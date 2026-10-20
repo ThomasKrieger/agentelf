@@ -4,10 +4,11 @@ import com.github.javaparser.ast.CompilationUnit;
 import lombok.Data;
 import org.agentelf.handle.MethodHandle;
 import org.agentelf.handle.ReferenceTypeHandle;
-import org.agentelf.inheritancegraph.MethodsToBeImplemented;
+import org.agentelf.graph.MethodsToBeImplemented;
 import org.agentelf.javaparser.CompilationUnitWrapper;
 import org.agentelf.javaparser.JavaParserWrapper;
-import org.agentelf.type.ModelOrSource;
+import org.agentelf.prompt.ProcessPrompt;
+import org.agentelf.type.referencetypedescription.ReferenceTypeDescription;
 import org.agentelf.type.ReferenceTypeRepo;
 
 import java.io.IOException;
@@ -15,7 +16,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 @Data
-public class TypeToSource implements ModelOrSource  {
+public class TypeToSource implements ReferenceTypeDescription {
 
    private final ReferenceTypeHandle referenceTypeHandle;
    private String typePrompt;
@@ -27,7 +28,7 @@ public class TypeToSource implements ModelOrSource  {
    }
 
    public Map<MethodHandle,String> getAllMethodsToBeImplemented(ReferenceTypeRepo referenceTypeRepo) {
-      Map<MethodHandle,String> fromSuperTypes =  referenceTypeRepo.getAllMethodsToBeImplemented(referenceTypeHandle);
+       Map<MethodHandle,String> fromSuperTypes =  referenceTypeRepo.getAllMethodsToBeImplemented(referenceTypeHandle);
        fromSuperTypes.putAll(methodHandleToPrompt);
        return fromSuperTypes;
    }
@@ -49,12 +50,20 @@ public class TypeToSource implements ModelOrSource  {
    }
 
    @Override
-   public void uodate(CompilationUnit parse) {
+   public void update(CompilationUnit parse) {
       typeSource = new TypeSourceString(parse.toString());
    }
 
    @Override
-   public void addToMethodsToBeImplemented(MethodsToBeImplemented methodsToBeImplemented) {
+   public void addToMethodsToBeImplemented(MethodsToBeImplemented methodsToBeImplemented,
+                                           ProcessPrompt processPrompt) {
       methodHandleToPrompt.forEach(methodsToBeImplemented::add);
    }
+
+   @Override
+   public String asSource(ProcessPrompt processPrompt) {
+      return getSourceAsString();
+   }
+
+
 }

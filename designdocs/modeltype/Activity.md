@@ -2,13 +2,14 @@ variations at functions/activities:
 at types we have either algebaric or a implements b
 We need to specify what is the sane and what changes
 so two types for activites:
-eith extensionpoints (similar to abstract methods)
+with extensionpoints (similar to abstract methods)
 with variations (or + and for stuff whicxh is the same for all)
 similar to algebaric data types
 
+would be good to define fields in the classes not only parameters
 
 as the order can be simply given by the order the statements appear 
-in the text the best way is to hate to types:
+in the text the best way is to have to types:
 extensionPoints -> Defined in the main process
 variations -> outside of the main process (before, after, replace)
 

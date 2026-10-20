@@ -1,4 +1,4 @@
 context-dir: .agentelf/context
-main-target-dir: src/main/java
-test-target-dir: src/test/java
+src-main: src/main/java
+src-test: src/test/java
 prompt-only-class: "Output exactly one compilable Java class fields nothing else."

@@ -5,8 +5,10 @@ import com.github.javaparser.StaticJavaParser;
 import lombok.extern.slf4j.Slf4j;
 import org.agentelf.handle.MethodHandle;
 import org.agentelf.handle.ReferenceTypeHandle;
-import org.agentelf.inheritancegraph.InheritanceGraph;
-import org.agentelf.inheritancegraph.MethodsToBeImplemented;
+import org.agentelf.graph.InheritanceGraph;
+import org.agentelf.graph.MethodsToBeImplemented;
+import org.agentelf.type.referencetypedescription.FromSource;
+import org.agentelf.type.referencetypedescription.ReferenceTypeDescription;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -26,10 +28,14 @@ public class ReferenceTypeRepo {
     private final InheritanceGraph inheritanceGraph = new InheritanceGraph();
     private final Map<String, Set<ReferenceTypeHandle>> nameToHandle = new HashMap<>();
     /**
-     * used for the lookup of sources for classes which are unknown to the llm
+     * ReferenceTypeDescription
+     *      used for getting not implemented classes
+     *      lookup from types which are not known to the llm
+     *
+     *  ReferenceTypeDescription : FromSource | TypeToSource | FromClass
      *
      */
-    private final Map<ReferenceTypeHandle, ModelOrSource> handleToSource = new HashMap<>();
+    private final Map<ReferenceTypeHandle, ReferenceTypeDescription> handleToSource = new HashMap<>();
 
     public PackageLookupResult lookup(String name) {
         Set<ReferenceTypeHandle> result = nameToHandle.get(name);
@@ -46,7 +52,7 @@ public class ReferenceTypeRepo {
     }
 
     public void putAll(Map<String, Set<ReferenceTypeHandle>>  putNameToHandle,
-                       Map<ReferenceTypeHandle, ModelOrSource> putHandleToSource) {
+                       Map<ReferenceTypeHandle, ReferenceTypeDescription> putHandleToSource) {
         for(Map.Entry<String, Set<ReferenceTypeHandle>> elem : putNameToHandle.entrySet()) {
             if(nameToHandle.containsKey(elem.getKey())) {
                 nameToHandle.get(elem.getKey()).addAll(elem.getValue());
@@ -62,17 +68,17 @@ public class ReferenceTypeRepo {
                 .setLanguageLevel(ParserConfiguration.LanguageLevel.JAVA_21);
         nameToHandle.computeIfAbsent(handle.name(), k -> new HashSet<>()).add(handle);
         if(handleToSource.containsKey(handle)) {
-            handleToSource.get(handle).uodate(StaticJavaParser.parse(source));
+            handleToSource.get(handle).update(StaticJavaParser.parse(source));
         } else {
             handleToSource.put(handle, new FromSource(handle,StaticJavaParser.parse(source)));
         }
     }
 
-    public void put(ReferenceTypeHandle handle , ModelOrSource modelOrSource) {
+    public void put(ReferenceTypeHandle handle , ReferenceTypeDescription referenceTypeDescription) {
         StaticJavaParser.getParserConfiguration()
                 .setLanguageLevel(ParserConfiguration.LanguageLevel.JAVA_21);
         nameToHandle.computeIfAbsent(handle.name(), k -> new HashSet<>()).add(handle);
-        handleToSource.put(handle, modelOrSource);
+        handleToSource.put(handle, referenceTypeDescription);
     }
 
     public void put(ReferenceTypeHandle handle) {
@@ -84,7 +90,7 @@ public class ReferenceTypeRepo {
         inheritanceGraph.addInheritance(superType,subType);
     }
 
-    public ModelOrSource getModelOrSource(ReferenceTypeHandle handle) {
+    public ReferenceTypeDescription getModelOrSource(ReferenceTypeHandle handle) {
         return handleToSource.get(handle);
     }
 

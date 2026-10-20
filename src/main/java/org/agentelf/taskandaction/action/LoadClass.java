@@ -14,7 +14,7 @@ import java.nio.file.Paths;
 @Component
 public class LoadClass {
 
-    @Value("${main-target-dir}")
+    @Value("${src-main}")
     private String targetDir;
 
     /**

@@ -1,4 +1,4 @@
-package org.agentelf.inheritancegraph;
+package org.agentelf.graph;
 
 import lombok.Getter;
 import org.agentelf.handle.MethodHandle;

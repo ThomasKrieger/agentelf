@@ -16,6 +16,4 @@ public abstract class TaskOrRunVariables {
     @JsonProperty("path")
     private String modelPath;
 
-
-
 }

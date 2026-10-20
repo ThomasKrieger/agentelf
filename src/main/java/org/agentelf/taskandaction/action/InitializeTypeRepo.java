@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class InitializeTypeRepo {
 
-    @Value("${main-target-dir}")
+    @Value("${src-main}")
     private String mainSrcDir;
 
     @Action(arguments = {}, returnVariable = "typeRepo")

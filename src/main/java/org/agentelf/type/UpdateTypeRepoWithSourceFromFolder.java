@@ -6,6 +6,8 @@ import com.github.javaparser.ast.CompilationUnit;
 import com.github.javaparser.ast.body.TypeDeclaration;
 import com.github.javaparser.ast.nodeTypes.NodeWithName;
 import org.agentelf.handle.ReferenceTypeHandle;
+import org.agentelf.type.referencetypedescription.FromSource;
+import org.agentelf.type.referencetypedescription.ReferenceTypeDescription;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -21,7 +23,7 @@ public class UpdateTypeRepoWithSourceFromFolder {
 
     public void update(ReferenceTypeRepo referenceTypeRepo, String folder) {
         Map<String, Set<ReferenceTypeHandle>> nameToHandle = new HashMap<>();
-        Map<ReferenceTypeHandle, ModelOrSource> handleToSource = new HashMap<>();
+        Map<ReferenceTypeHandle, ReferenceTypeDescription> handleToSource = new HashMap<>();
         Path path = Paths.get(folder);
         try (Stream<Path> walk = Files.walk(path)) {
             walk.filter(p -> Files.isRegularFile(p) && p.toString().endsWith(".java"))

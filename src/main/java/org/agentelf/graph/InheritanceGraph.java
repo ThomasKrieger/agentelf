@@ -1,4 +1,4 @@
-package org.agentelf.inheritancegraph;
+package org.agentelf.graph;
 
 
 import org.agentelf.handle.ReferenceTypeHandle;
@@ -21,7 +21,6 @@ public class InheritanceGraph {
             ReferenceTypeHandle subType) {
         graph.addVertex(superType);
         graph.addVertex(subType);
-
         graph.addEdge(superType, subType);
     }
 
@@ -36,7 +35,6 @@ public class InheritanceGraph {
     public void addToMethodsToBeImplemented(ReferenceTypeHandle subtype,
                                             MethodsToBeImplemented methodsToBeImplemented,
                                             ReferenceTypeRepo referenceTypeRepo) {
-
         Set<ReferenceTypeHandle> suoerTypeSet = allSuperTypes(subtype);
         for(ReferenceTypeHandle referenceTypeHandle : suoerTypeSet) {
             referenceTypeRepo.getModelOrSource(referenceTypeHandle).addToMethodsToBeImplemented(methodsToBeImplemented);

@@ -13,7 +13,7 @@ public class SaveTest extends AbstractSaveClass{
     private final Path targetDir;
     private final FileOutput fileOutput;
 
-    public SaveTest(FileOutput fileOutput, @Value("${test-target-dir}") Path targetDir) {
+    public SaveTest(FileOutput fileOutput, @Value("${src-test}") Path targetDir) {
         this.fileOutput = fileOutput;
         this.targetDir = targetDir;
     }
