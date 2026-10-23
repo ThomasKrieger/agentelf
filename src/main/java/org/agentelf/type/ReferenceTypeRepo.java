@@ -3,12 +3,14 @@ package org.agentelf.type;
 import com.github.javaparser.ParserConfiguration;
 import com.github.javaparser.StaticJavaParser;
 import lombok.extern.slf4j.Slf4j;
-import org.agentelf.handle.MethodHandle;
-import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.graph.InheritanceGraph;
 import org.agentelf.graph.MethodsToBeImplemented;
+import org.agentelf.handle.MethodHandle;
+import org.agentelf.handle.ReferenceTypeHandle;
+import org.agentelf.prompt.PromptType;
 import org.agentelf.type.referencetypedescription.FromSource;
 import org.agentelf.type.referencetypedescription.ReferenceTypeDescription;
+import sootup.java.core.JavaSootClass;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -85,6 +87,20 @@ public class ReferenceTypeRepo {
         nameToHandle.computeIfAbsent(handle.name(), k -> new HashSet<>()).add(handle);
     }
 
+    public void update(JavaSootClass sootClass) {
+        String fqn = sootClass.getName();
+        int lastDot = fqn.lastIndexOf('.');
+        String packageName = lastDot >= 0 ? fqn.substring(0, lastDot) : "";
+        String simpleName = fqn.substring(lastDot + 1);
+        ReferenceTypeHandle handle = new ReferenceTypeHandle(packageName,simpleName);
+        if(! handleToSource.containsKey(handle)) {
+            log.warn("not found:" + handle);
+            return;
+        }
+        handleToSource.get(handle).set(sootClass);
+    }
+
+
     public void addInheritanceRelation(ReferenceTypeHandle superType,
                                        ReferenceTypeHandle subType) {
         inheritanceGraph.addInheritance(superType,subType);
@@ -94,9 +110,9 @@ public class ReferenceTypeRepo {
         return handleToSource.get(handle);
     }
 
-    public Map<MethodHandle,String> getAllMethodsToBeImplemented(ReferenceTypeHandle handle) {
+    public Map<MethodHandle,String> getAllMethodsToBeImplemented(ReferenceTypeHandle handle, PromptType promptType) {
         MethodsToBeImplemented methodsToBeImplemented = new MethodsToBeImplemented();
-        inheritanceGraph.addToMethodsToBeImplemented(handle,methodsToBeImplemented,this);
+        inheritanceGraph.addToMethodsToBeImplemented(handle,methodsToBeImplemented,this,promptType);
         return methodsToBeImplemented.getMethodHandleToPrompt();
     }
 

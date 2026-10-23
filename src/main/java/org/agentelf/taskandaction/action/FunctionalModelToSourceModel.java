@@ -5,7 +5,6 @@ import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.model.functional.FunctionalModel;
 import org.agentelf.model.functional.FunctionalTypeToJavapoetType;
 import org.agentelf.model.tosource.ToSourceModel;
-import org.agentelf.model.tosource.TypeSourceSourceBuilder;
 import org.agentelf.model.tosource.TypeToSource;
 import org.agentelf.sourcebuilder.ReferenceTypeHandleAndSource;
 import org.agentelf.sourcebuilder.SourceBuilder;
@@ -29,8 +28,7 @@ public class FunctionalModelToSourceModel {
 
         Map<ReferenceTypeHandle, TypeToSource> handleToModel = new HashMap<>();
         for(ReferenceTypeHandleAndSource elem : sourceBuilder.build()) {
-            TypeToSource typeToSource = new TypeToSource(elem.handle());
-            typeToSource.setTypeSource(new TypeSourceSourceBuilder(elem.handle(),elem.source()));
+            TypeToSource typeToSource = new TypeToSource(elem.handle(), elem.source());
             handleToModel.put(elem.handle(),typeToSource);
             typeRepo.getReferenceTypeRepo().put(elem.handle(),typeToSource);
         }

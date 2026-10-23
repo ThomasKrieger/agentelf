@@ -1,11 +1,13 @@
 package org.agentelf.prompt;
 
 import lombok.AllArgsConstructor;
+import lombok.Getter;
 import org.agentelf.type.ReferenceTypeRepo;
 
 @AllArgsConstructor
 public class ProcessPrompt {
 
+    @Getter
     private final PromptType promptType;
     private final ReferenceTypeRepo referenceTypeRepo;
 

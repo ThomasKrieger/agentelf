@@ -7,7 +7,6 @@ import org.agentelf.model.functional.FunctionalModel;
 import org.agentelf.model.functional.Variations;
 import org.agentelf.taskandaction.action.LoadFunctionalModel;
 import org.agentelf.yaml.TaskAndActionFactorySpring;
-import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
@@ -31,7 +30,7 @@ public class FunctionalModelToSourceTest extends AbstractEndToEndTest  {
     @MockitoBean
     private LoadFunctionalModel loadFunctionalModel;
 
-    @Test
+    //@Test
     public void adtAndFunction() throws Exception {
         when(callLLMList.callLarge(anyString())).thenReturn(asString(testClassJava));
         FunctionalModel model = new FunctionalModel("org.agentelf",

@@ -4,10 +4,12 @@ import com.github.javaparser.ast.CompilationUnit;
 import com.github.javaparser.ast.body.MethodDeclaration;
 import com.github.javaparser.ast.body.TypeDeclaration;
 import lombok.AllArgsConstructor;
+import lombok.Getter;
 
 @AllArgsConstructor
 public class CompilationUnitWrapper {
 
+    @Getter
     private final CompilationUnit compilationUnit;
 
     public boolean isAbstract() {

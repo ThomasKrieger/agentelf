@@ -39,7 +39,7 @@ public record Function(String name,
 
                     MethodSpec.Builder methodBuilder = createBuilder(boundArguments);
                     methodBuilder.addModifiers(Modifier.ABSTRACT);
-                    model.getTypeSource().asBuilder().addMethod(methodBuilder.build());
+                    model.getTypeSpecBuilder().addMethod(methodBuilder.build());
 
                 }
             }

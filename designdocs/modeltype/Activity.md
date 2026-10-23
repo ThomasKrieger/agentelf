@@ -6,7 +6,10 @@ with extensionpoints (similar to abstract methods)
 with variations (or + and for stuff whicxh is the same for all)
 similar to algebaric data types
 
-would be good to define fields in the classes not only parameters
+the service structure, e.g. which classes contain which service should be calculated
+be defined outside
+
+
 
 as the order can be simply given by the order the statements appear 
 in the text the best way is to have to types:

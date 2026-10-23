@@ -6,9 +6,9 @@ import org.agentelf.handle.MethodHandle;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.javaparser.JavaParserWrapper;
 import org.agentelf.model.tosource.ToSourceModel;
-import org.agentelf.model.tosource.TypeSourceString;
 import org.agentelf.model.tosource.TypeToSource;
 import org.agentelf.mustache.ApplyTemplate;
+import org.agentelf.prompt.PromptType;
 import org.agentelf.taskandaction.RunVariables;
 import org.agentelf.taskandaction.task.Task;
 import org.agentelf.type.TypeRepo;
@@ -33,7 +33,7 @@ public class ForEachSourceModelCallCreateClass {
                                             TypeRepo typeRepo) throws Exception {
         for (ReferenceTypeHandle handle : toSourceModel.getAllTypeHandles()) {
             TypeToSource type = toSourceModel.getType(handle);
-            Map<MethodHandle, String> allMethods = type.getAllMethodsToBeImplemented(typeRepo.getReferenceTypeRepo());
+            Map<MethodHandle, String> allMethods = type.getAllMethodsToBeImplemented(typeRepo.getReferenceTypeRepo(), PromptType.CreateClass);
             if(! type.isAbstract(new JavaParserWrapper()) && ! allMethods.isEmpty()) {
                 RunVariables runVariables = new RunVariables();
                 runVariables.setTypeRepo(typeRepo);
@@ -55,7 +55,7 @@ public class ForEachSourceModelCallCreateClass {
                 TaskDescription taskDescription = taskMap.get("createClassFromToSourceModel");
                 Task task = taskDescription.build(taskAndActionFactory);
                 task.execute(runVariables);
-                type.setTypeSource(new TypeSourceString(runVariables.getCreatedClass()));
+                type.update(runVariables.getCreatedClass());
                 typeRepo.getReferenceTypeRepo().put(handle,runVariables.getCreatedClass());
             } else {
                 saveClass.saveClass(type.getSourceAsString(),handle.packageName(), handle.name());

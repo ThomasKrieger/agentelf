@@ -4,7 +4,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.agentelf.api.Action;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.model.tosource.ToSourceModel;
-import org.agentelf.model.tosource.TypeSourceString;
 import org.agentelf.model.tosource.TypeToSource;
 import org.springframework.stereotype.Component;
 import sootup.core.jimple.common.stmt.Stmt;
@@ -121,9 +120,9 @@ public class ProcessJar {
                                                 in.readAllBytes(),
                                                 StandardCharsets.UTF_8
                                         );
-                                        TypeToSource typeToSource = new TypeToSource(handle);
-                                        typeToSource.setTypeSource(new TypeSourceString(content));
-                                        typeToModel.put(handle,typeToSource);
+                                      //  TypeToSource typeToSource = new TypeToSource(handle);
+                                      //  typeToSource.setTypeSource(new TypeSourceString(content));
+                                       // typeToModel.put(handle,typeToSource);
 
                                     }
                                 }

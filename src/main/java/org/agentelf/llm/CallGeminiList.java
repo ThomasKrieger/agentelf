@@ -14,7 +14,7 @@ public class CallGeminiList {
 
     public CallGeminiList() {
         List<ModelNameAndSize> modelList = new ArrayList<>();
-        modelList.add(new ModelNameAndSize("gemini-3.8-flash" , 300 ));
+        modelList.add(new ModelNameAndSize("gemini-3.6-flash" , 300 ));
         //modelList.add(new ModelNameAndSize("gemini-3.6-flash" , 300 ));
 
 

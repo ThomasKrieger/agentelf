@@ -1,5 +1,46 @@
-Action: BuildPromptForClass
-   extra class ProcessPrompt -> werte suchen
+
+----
+FromSource implementation
+
+    - callActionCreateUnitTestFromSource
+action für test
+
+
+----
+GetFromTypeBuilder (sollte über action laufen ohne context)
+
+
+action für model
+e2e test für model
+
+
+state model (adt)
+
+
+---- per hand
+llm calls
+
+
+pattern sammeln
+nochmal buch anschauen paper
+pattern struktur überlegen
+wie am besten beschreiben (e.g. einfach call + standard exception handling?)
+automatic transformation constructor transformation
+call automatic creation (also for asser?)
+call/block
+adt
+als yaml
+
+
+
+adt for source
+to be able to add multiple functions to the adt
+
+stateful for target
+to be able to change result
+replacement of builder?
+one interface for diagram/source code?
+
 
 Action AddSourceAndClassFolder
 Builder erweitern add needed classes to prompt for model

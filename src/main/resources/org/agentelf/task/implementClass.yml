@@ -1,4 +1,4 @@
 name: implementClass
 actions:
+    - loadSourceAndClassFolder
     - callActionCreateClassFromSource
-    - callActionCreateUnitTestFromSource

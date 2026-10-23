@@ -5,6 +5,7 @@ import org.agentelf.taskandaction.RunVariables;
 import org.agentelf.taskandaction.task.Task;
 import org.agentelf.taskandaction.task.TaskVariables;
 import org.agentelf.taskandaction.task.TaskVariablesMapper;
+import org.agentelf.type.TypeRepo;
 import org.agentelf.yaml.GenericParser;
 import org.agentelf.yaml.TaskAndActionFactorySpring;
 import org.agentelf.yaml.TaskDescription;
@@ -47,6 +48,7 @@ public class RunTask {
 
         RunVariables runVariables = TaskVariablesMapper.INSTANCE.toRunVariables(taskVariables);
         runVariables.setTaskMap(taskMap);
+        runVariables.setTypeRepo(new TypeRepo());
 
         Task task = taskDescription.build(taskAndActionFactorySpring);
         task.execute(runVariables);
