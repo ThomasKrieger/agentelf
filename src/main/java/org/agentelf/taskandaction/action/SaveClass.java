@@ -13,7 +13,7 @@ public class SaveClass extends AbstractSaveClass{
     private final Path targetDir;
     private final FileOutput fileOutput;
 
-    public SaveClass(FileOutput fileOutput, @Value("${src-main}") Path targetDir) {
+    public SaveClass(FileOutput fileOutput, @Value("${src.main}") Path targetDir) {
         this.fileOutput = fileOutput;
         this.targetDir = targetDir;
     }

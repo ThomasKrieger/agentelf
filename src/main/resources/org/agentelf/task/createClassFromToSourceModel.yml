@@ -2,7 +2,7 @@ name: createClassFromToSourceModel
 actions:
     - loadContext
     - addPromptOnlyClass
-    - callLargeLLM
+    - callLLM
     - removeMarkdownTags
     - setCreatedClass
     - saveClass

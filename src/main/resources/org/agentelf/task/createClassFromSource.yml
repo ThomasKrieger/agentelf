@@ -3,7 +3,7 @@ actions:
     - createPromptForClass
     - addAdditionalTypesToPrompt
     - loadContext
-    - callLargeLLM
+    - callLLM
     - removeMarkdownTags
     - saveClass
     - setCreatedClass

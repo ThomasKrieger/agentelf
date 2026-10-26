@@ -28,10 +28,10 @@ public class LoadSourceAndClassFolder {
     private final Path classMainDir;
     private final Path classTestDir;
 
-    public LoadSourceAndClassFolder(@Value("${src-main}") Path sourceMainDir,
-                                    @Value("${src-test}") Path sourceTestDir,
-                                    @Value("${class-main}") Path classMainDir,
-                                    @Value("${class-test}") Path classTestDir) {
+    public LoadSourceAndClassFolder(@Value("${src.main}") Path sourceMainDir,
+                                    @Value("${src.test}") Path sourceTestDir,
+                                    @Value("${class.main}") Path classMainDir,
+                                    @Value("${class.test}") Path classTestDir) {
         this.sourceMainDir = sourceMainDir;
         this.sourceTestDir = sourceTestDir;
         this.classMainDir = classMainDir;

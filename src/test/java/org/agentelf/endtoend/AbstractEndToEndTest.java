@@ -1,7 +1,6 @@
 package org.agentelf.endtoend;
 
 import org.agentelf.file.FileOutput;
-import org.agentelf.llm.CallLLMList;
 import org.agentelf.taskandaction.action.LoadContext;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,8 +17,7 @@ public abstract class AbstractEndToEndTest {
     @Autowired
     protected ApplicationContext applicationContext;
 
-    @MockitoBean
-    protected CallLLMList callLLMList;
+
 
     @MockitoBean
     protected LoadContext loadContext;

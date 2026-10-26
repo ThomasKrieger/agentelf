@@ -1,5 +1,6 @@
-context-dir: .agentelf/context
-src-main: src/main/java
-src-test: src/test/java
-class-main: target/classes
-class-test: target/test-classes
+src:
+  main: src/main/java
+  test: src/test/java
+class:
+  main: target/classes
+  test: target/test-classes

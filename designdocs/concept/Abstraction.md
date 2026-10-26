@@ -1,3 +1,13 @@
+Beispiele für Abstractionen 
+Instanz -> Class
+Class/Activity -> Modul/Scenario
+Function -> Eigensvhafzen von Functionen (Algebra, idempotent..)
+ADT -> Transformnationen von Algebras z.B. ADT -> Builder
+
+
+
+
+
 Abstraktion als funktion von 
 Detail -> Abstraktion
 

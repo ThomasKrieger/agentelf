@@ -6,6 +6,27 @@ combination of models for example fluid interfaces
 and state machines and abstract data types
 
 
+Reuse:
+Problemstellungen
+wie mit llm lösen?
+
+pojo
+
+
+
+prüfungen:
+translate to alloy
+use lambda calculus?
+datalog
+other?
+
+
+
+bei spring wird im service nur needed definiert nicht woher die daten kommen
+das ist ausserhalb
+
+
+
 variations berechnen und für tests verwenden
 
 

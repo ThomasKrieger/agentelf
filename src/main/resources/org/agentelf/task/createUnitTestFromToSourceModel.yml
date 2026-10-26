@@ -2,6 +2,6 @@ name: createUnitTestFromToSourceModel
 actions:
     - loadContext
     - addPromptOnlyClass
-    - callLargeLLM
+    - callLLM
     - removeMarkdownTags
     - saveTest

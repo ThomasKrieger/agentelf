@@ -1,13 +1,97 @@
+createTest und
+createClass auftrennen
 
-----
-FromSource implementation
+
+test modell:
+alternativen:
+   prompt
+   beispiel test (wie bei vmlens)
+   mitgeben was gemockt werden soll
+   erzeugen (adt, builder)
+   erkennen über pattern/art der klasse oder explizit spezifiziren
+   verwendung von bestehenden tests/test pattern?
+wahrscheinlich am besten in yaml mitgeben
+
+was will ich testen: function, multiple functions
+vielleicht erstmal getrenntes modell?
+ertmal alternativen dann wie spezifizieren
+
+yaml für stereotypen
+
+
+adt um stereotypes und test ergänzen
+
+
+
+
+
+Rust this is usually done with distinct types per state plus move semantics, e.g. fn open(self: File<Closed>) -> File<Open>. Plaid, Fugue and Obsidian are other typestate languages.
+
+
+usage model
+   declarative description how to use (and test) a class
+
+
+alternative zu yaml über übergabe parameter
+
+
+reverse e.g. yaml,json -> adt
+
+
+gemini batch call einbauen
+weitere modelle ausprobieren
+
+prüfen: adt -> builder automatisch erzeugen
+oder builder -> adt?
+selbe klassen namen andere bedeutung, andere struktur (nicht feldern sondern methoden...)
+
+
+modell/adt für transformationen
+
+
+state modell zum erzeugen von builder (adt basiert)
+
+
+model selection -> darstellungsproblme
+llm regeln defineiren
+bzw llm auswählen lassen welches modell gewählt wird
+
+
+llm <-> reuse
+bzw neue art des reuse
+da ja nicht libaries verwendet werden sondern kopiert werden
+reuse through copy
+reuse of desing ideas -> see no silver bullet
+reuse of design decisions, + how to use
+-> wie scope definieren, was wird genau wiederverwendet
+teil übernehem anderen teil weglassen (orthogonalität)
+
+
+
+
+
+builder für source code
+für
+    activity
+    state modell (builder/fluent)
+    adt
+
+source builder:
+    alle imports sammeln
+    regeln (prüfungen)
+    methoden aus mehreren teilen zusammen bauen z.B. für tests
+
+
+source -> model
+
+
 
     - callActionCreateUnitTestFromSource
 action für test
 
 
 ----
-GetFromTypeBuilder (sollte über action laufen ohne context)
+GetReferencedClassesFromTypeBuilder (sollte über action laufen ohne context)
 
 
 action für model
@@ -17,12 +101,8 @@ e2e test für model
 state model (adt)
 
 
----- per hand
-llm calls
-
 
 pattern sammeln
-nochmal buch anschauen paper
 pattern struktur überlegen
 wie am besten beschreiben (e.g. einfach call + standard exception handling?)
 automatic transformation constructor transformation

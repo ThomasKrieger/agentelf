@@ -2,6 +2,6 @@ name: createUnitTest
 actions:
     - loadContext
     - addPromptOnlyClass
-    - callLargeLLM
+    - callLLM
     - removeMarkdownTags
     - saveTest

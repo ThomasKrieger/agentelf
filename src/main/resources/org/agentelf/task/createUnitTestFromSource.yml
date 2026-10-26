@@ -3,6 +3,6 @@ actions:
     - loadContext
     - addPromptUnitTest
     - addPromptOnlyClass
-    - callLargeLLM
+    - callLLM
     - removeMarkdownTags
     - saveTest

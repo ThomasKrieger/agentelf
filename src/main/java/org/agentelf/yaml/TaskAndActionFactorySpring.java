@@ -1,5 +1,6 @@
 package org.agentelf.yaml;
 
+import org.agentelf.llm.LLMModelType;
 import org.agentelf.taskandaction.task.ActionWrapper;
 import org.agentelf.taskandaction.task.ActionWrapperBean;
 import org.agentelf.taskandaction.task.Task;
@@ -24,4 +25,11 @@ public class TaskAndActionFactorySpring implements TaskAndActionFactory  {
     public ActionWrapper createAction(String name) {
         return new ActionWrapperBean(beanFactory.getBean(name));
     }
+
+    @Override
+    public LLMModelType getLLMModelType(String name) {
+        return beanFactory.getBean(name, LLMModelType.class);
+    }
+
+
 }
