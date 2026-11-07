@@ -1,3 +1,12 @@
+A Funcion is either a 
+    Prompt
+    An activity e.g. a list of function calls
+    composition l = f(g(h)) and higher order functions
+    F A -> B = uses a, b, c,
+
+
+
+
 f: A -> B
 F: f -> g
 
@@ -12,7 +21,7 @@ F A -> B = uses a, b, c,
 dadurch eindeutig e
 defineirt wenn klar ist welche reihenfolge besteht
 
-imer möglichkeit explizit zu definieren:
+immer möglichkeit explizit zu definieren:
 l = f(g(h))
 
 

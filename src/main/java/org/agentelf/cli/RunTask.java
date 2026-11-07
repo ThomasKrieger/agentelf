@@ -31,9 +31,6 @@ public class RunTask {
 
     public void run(TaskVariables taskVariables) throws IOException {
         String taskName = taskVariables.getTask();
-
-
-
         TaskDescription taskDescription = taskMap.get(taskName);
         if (taskDescription == null) {
             System.err.println("Task not found: " + taskName);
@@ -45,7 +42,6 @@ public class RunTask {
                     "Task '" + taskName + "' not found. Available tasks: "
                             + String.join(", ", taskMap.keySet()));
         }
-
         RunVariables runVariables = TaskVariablesMapper.INSTANCE.toRunVariables(taskVariables);
         runVariables.setTaskMap(taskMap);
         runVariables.setTypeRepo(new TypeRepo());

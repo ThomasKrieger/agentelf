@@ -61,7 +61,7 @@ public class CreateFunction {
     public Type visitType(FunctionDeclarationParser.TypeContext typeContext) {
         Type type;
         if(typeContext.package_() == null) {
-            type =  typeRepo.getForSimpleName(currentPackage, typeContext.IDENTIFIER().getText());
+            type = typeRepo.getForSimpleName(currentPackage, typeContext.IDENTIFIER().getText());
         } else {
             type =  new ReferenceType(typeContext.package_().getText(),
                     typeContext.IDENTIFIER().getText());

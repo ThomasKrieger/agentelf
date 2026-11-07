@@ -5,6 +5,7 @@ import org.agentelf.api.Action;
 import org.agentelf.handle.MethodHandle;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.javaparser.JavaParserWrapper;
+import org.agentelf.model.function.MethodWithPrompt;
 import org.agentelf.model.tosource.ToSourceModel;
 import org.agentelf.model.tosource.TypeToSource;
 import org.agentelf.mustache.ApplyTemplate;
@@ -33,7 +34,7 @@ public class ForEachSourceModelCallCreateClass {
                                             TypeRepo typeRepo) throws Exception {
         for (ReferenceTypeHandle handle : toSourceModel.getAllTypeHandles()) {
             TypeToSource type = toSourceModel.getType(handle);
-            Map<MethodHandle, String> allMethods = type.getAllMethodsToBeImplemented(typeRepo.getReferenceTypeRepo(), PromptType.CreateClass);
+            Map<MethodHandle, MethodWithPrompt> allMethods = type.getAllMethodsToBeImplemented(typeRepo.getReferenceTypeRepo(), PromptType.CreateClass);
             if(! type.isAbstract(new JavaParserWrapper()) && ! allMethods.isEmpty()) {
                 RunVariables runVariables = new RunVariables();
                 runVariables.setTypeRepo(typeRepo);
@@ -41,13 +42,9 @@ public class ForEachSourceModelCallCreateClass {
                 runVariables.setToSourceModel(toSourceModel);
 
                 Map<String,Object> context = new HashMap<>();
-                context.put("name" , handle.fullQualifiedName());
-                context.put("methods" , allMethods.values());
-
-                // Use get all used Types insted prompt
-                // Use all methods, fields, and extended classes
-
-                String prompt = toSourceModel.asPrompt() +
+                context.put("fullQualifiedName" , handle.fullQualifiedName());
+                String prompt =
+                        type.withAllMethods(allMethods) +
                         applyTemplate.apply(context,"promptCreateClass.mustache");
                 runVariables.setPrompt(prompt);
                 runVariables.setClassName(handle.name());

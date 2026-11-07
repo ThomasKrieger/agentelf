@@ -3,47 +3,51 @@ package org.agentelf.model.tosource;
 import com.palantir.javapoet.*;
 import org.agentelf.handle.ReferenceTypeHandle;
 
-import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public class GetReferencedClassesFromTypeBuilder {
 
     public Set<ReferenceTypeHandle> getReferencedClasses(TypeSpec.Builder builder) {
-        return Collections.EMPTY_SET;
+        return collect(builder.build()).stream()
+                .filter(typeName -> typeName instanceof ClassName)
+                .map( typeName -> {
+                    ClassName className = (ClassName) typeName;
+                    return new ReferenceTypeHandle(className.packageName(),className.simpleName());
+                }).collect(Collectors.toSet());
     }
 
-    public static Set<TypeName> collect(TypeSpec type) {
+    public  Set<TypeName> collect(TypeSpec type) {
         Set<TypeName> result = new LinkedHashSet<>();
         collect(type, result);
         return result;
     }
 
-    private static void collect(
+    private  void collect(
             TypeSpec type, Set<TypeName> result) {
 
         addType(type.superclass(), result);
         type.superinterfaces().forEach(t -> addType(t, result));
         type.typeVariables().forEach(t -> addType(t, result));
-
         type.annotations().forEach(a -> addAnnotation(a, result));
 
         for (FieldSpec field : type.fieldSpecs()) {
             addType(field.type(), result);
-            field.annotations.forEach(a -> addAnnotation(a, result));
+            field.annotations().forEach(a -> addAnnotation(a, result));
         }
 
-        for (MethodSpec method : type.methodSpecs) {
-            addType(method.returnType, result);
-            method.parameters.forEach(p -> {
-                addType(p.type, result);
-                p.annotations.forEach(a -> addAnnotation(a, result));
+        for (MethodSpec method : type.methodSpecs()) {
+            addType(method.returnType(), result);
+            method.parameters().forEach(p -> {
+                addType(p.type(), result);
+                p.annotations().forEach(a -> addAnnotation(a, result));
             });
-            method.exceptions.forEach(t -> addType(t, result));
-            method.typeVariables.forEach(t -> addType(t, result));
-            method.annotations.forEach(a -> addAnnotation(a, result));
+            method.exceptions().forEach(t -> addType(t, result));
+            method.typeVariables().forEach(t -> addType(t, result));
+            method.annotations().forEach(a -> addAnnotation(a, result));
         }
-        type.typeSpecs.forEach(t -> collect(t, result));
+        type.typeSpecs().forEach(t -> collect(t, result));
     }
 
     private static void addAnnotation(

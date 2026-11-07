@@ -12,6 +12,17 @@ wie mit llm lösen?
 
 pojo
 
+stale data problem
+
+
+extension model
+
+operation:
+translate
+explain
+test
+check
+
 
 
 prüfungen:

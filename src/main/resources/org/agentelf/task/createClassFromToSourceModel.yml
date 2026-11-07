@@ -1,7 +1,7 @@
 name: createClassFromToSourceModel
 actions:
     - loadContext
-    - addPromptOnlyClass
+    - addAdditionalTypesToPrompt
     - callLLM
     - removeMarkdownTags
     - setCreatedClass

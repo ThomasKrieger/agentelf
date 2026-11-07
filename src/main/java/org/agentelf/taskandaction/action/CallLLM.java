@@ -22,7 +22,7 @@ public class CallLLM {
     }
 
     @Action(arguments = {"prompt"}, returnVariable = "llmResponse")
-    public String callLLM(String prompt) {
+    public String callLLM(String prompt) throws InterruptedException {
         return  taskAndActionFactory.getLLMModelType(type).call(model,prompt);
     }
 

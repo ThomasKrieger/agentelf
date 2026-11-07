@@ -1,7 +1,0 @@
-name: createUnitTest
-actions:
-    - loadContext
-    - addPromptOnlyClass
-    - callLLM
-    - removeMarkdownTags
-    - saveTest

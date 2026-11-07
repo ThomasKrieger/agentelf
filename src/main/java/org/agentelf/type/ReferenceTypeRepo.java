@@ -7,6 +7,7 @@ import org.agentelf.graph.InheritanceGraph;
 import org.agentelf.graph.MethodsToBeImplemented;
 import org.agentelf.handle.MethodHandle;
 import org.agentelf.handle.ReferenceTypeHandle;
+import org.agentelf.model.function.MethodWithPrompt;
 import org.agentelf.prompt.PromptType;
 import org.agentelf.type.referencetypedescription.FromSource;
 import org.agentelf.type.referencetypedescription.ReferenceTypeDescription;
@@ -100,17 +101,20 @@ public class ReferenceTypeRepo {
         handleToSource.get(handle).set(sootClass);
     }
 
-
     public void addInheritanceRelation(ReferenceTypeHandle superType,
                                        ReferenceTypeHandle subType) {
         inheritanceGraph.addInheritance(superType,subType);
+    }
+
+    public void addType(ReferenceTypeHandle type) {
+        inheritanceGraph.addType(type);
     }
 
     public ReferenceTypeDescription getModelOrSource(ReferenceTypeHandle handle) {
         return handleToSource.get(handle);
     }
 
-    public Map<MethodHandle,String> getAllMethodsToBeImplemented(ReferenceTypeHandle handle, PromptType promptType) {
+    public Map<MethodHandle, MethodWithPrompt> getAllMethodsToBeImplemented(ReferenceTypeHandle handle, PromptType promptType) {
         MethodsToBeImplemented methodsToBeImplemented = new MethodsToBeImplemented();
         inheritanceGraph.addToMethodsToBeImplemented(handle,methodsToBeImplemented,this,promptType);
         return methodsToBeImplemented.getMethodHandleToPrompt();

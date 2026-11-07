@@ -20,7 +20,7 @@ public class AddAdditionalTypesToPrompt {
                                        String prompt) throws IOException {
         ReferenceTypeHandle handle = new ReferenceTypeHandle(packageName,className);
         ReferenceTypeDescription type = typeRepo.getReferenceTypeRepo().getModelOrSource(handle);
-        StringBuilder promptBuilder = new StringBuilder(prompt);
+        StringBuilder promptBuilder = new StringBuilder();
         for(ReferenceTypeHandle referenced : type.getReferencedClasses()) {
             ReferenceTypeDescription referencedType = typeRepo.getReferenceTypeRepo().getModelOrSource(referenced);
             if(referencedType != null) {
@@ -28,6 +28,8 @@ public class AddAdditionalTypesToPrompt {
                         typeRepo.getReferenceTypeRepo())));
             }
         }
+        promptBuilder.append(System.lineSeparator());
+        promptBuilder.append(prompt);
         return promptBuilder.toString();
     }
 

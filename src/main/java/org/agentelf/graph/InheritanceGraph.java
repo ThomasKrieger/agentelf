@@ -18,6 +18,10 @@ public class InheritanceGraph {
     private final Graph<ReferenceTypeHandle, DefaultEdge> graph =
             new DirectedAcyclicGraph<>(DefaultEdge.class);
 
+    public void addType(ReferenceTypeHandle type) {
+        graph.addVertex(type);
+    }
+
     public void addInheritance(
             ReferenceTypeHandle superType,
             ReferenceTypeHandle subType) {

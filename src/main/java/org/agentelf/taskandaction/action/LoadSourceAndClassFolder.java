@@ -7,6 +7,7 @@ import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.javaparser.JavaParserWrapper;
 import org.agentelf.type.ReferenceTypeRepo;
 import org.agentelf.type.TypeRepo;
+import org.agentelf.type.UpdateTypeRepoWithClassesFromRuntime;
 import org.agentelf.type.referencetypedescription.FromSource;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -51,6 +52,7 @@ public class LoadSourceAndClassFolder {
         view.getClasses().forEach(sootClass -> {
             typeRepo.getReferenceTypeRepo().update(sootClass);
         });
+        new UpdateTypeRepoWithClassesFromRuntime().update(typeRepo.getReferenceTypeRepo());
     }
 
     private void processSrc(Path dir,

@@ -15,4 +15,8 @@ public record ReferenceTypeHandle(String packageName, String name) implements Ty
         return new SimpleName(name);
     }
 
+    @Override
+    public String returnValueForPrompt() {
+        return "null";
+    }
 }

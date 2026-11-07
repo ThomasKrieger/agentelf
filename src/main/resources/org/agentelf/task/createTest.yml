@@ -1,0 +1,4 @@
+name: createTest
+actions:
+    - loadSourceAndClassFolder
+    - callActionCreateUnitTestFromSource

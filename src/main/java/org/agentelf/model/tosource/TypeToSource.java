@@ -9,6 +9,7 @@ import org.agentelf.handle.MethodHandle;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.javaparser.CompilationUnitWrapper;
 import org.agentelf.javaparser.JavaParserWrapper;
+import org.agentelf.model.function.MethodWithPrompt;
 import org.agentelf.prompt.ProcessPrompt;
 import org.agentelf.prompt.PromptType;
 import org.agentelf.type.ReferenceTypeRepo;
@@ -25,7 +26,7 @@ public class TypeToSource implements ReferenceTypeDescription {
 
    private final ReferenceTypeHandle referenceTypeHandle;
    private final TypeSpec.Builder typeSpecBuilder;
-   private final Map<MethodHandle,String> methodHandleToPrompt = new HashMap<>();
+   private final Map<MethodHandle, MethodWithPrompt> methodHandleToPrompt = new HashMap<>();
    private CompilationUnit updatedSource;
    private String typePrompt;
    public TypeToSource(ReferenceTypeHandle referenceTypeHandle,
@@ -34,22 +35,14 @@ public class TypeToSource implements ReferenceTypeDescription {
        this.typeSpecBuilder = typeSpecBuilder;
    }
 
-   public Map<MethodHandle,String> getAllMethodsToBeImplemented(ReferenceTypeRepo referenceTypeRepo, PromptType promptType) {
-       Map<MethodHandle,String> fromSuperTypes =  referenceTypeRepo.getAllMethodsToBeImplemented(referenceTypeHandle,promptType);
+   public Map<MethodHandle,MethodWithPrompt> getAllMethodsToBeImplemented(ReferenceTypeRepo referenceTypeRepo, PromptType promptType) {
+       Map<MethodHandle,MethodWithPrompt> fromSuperTypes =  referenceTypeRepo.getAllMethodsToBeImplemented(referenceTypeHandle,promptType);
        fromSuperTypes.putAll(methodHandleToPrompt);
        return fromSuperTypes;
    }
 
    public boolean isAbstract(JavaParserWrapper javaParserWrapper) throws IOException {
-       return  toCompilationUnitWrapper(javaParserWrapper).isAbstract();
-   }
-
-   public boolean needsUnitTest(JavaParserWrapper javaParserWrapper) throws IOException {
-      CompilationUnitWrapper cu = toCompilationUnitWrapper(javaParserWrapper);
-      if(cu.isAbstract()) {
-         return false;
-      }
-      return cu.declaresMethods();
+       return toCompilationUnitWrapper(javaParserWrapper).isAbstract();
    }
 
    public String getSourceAsString() {
@@ -83,12 +76,21 @@ public class TypeToSource implements ReferenceTypeDescription {
 
    @Override
    public Set<ReferenceTypeHandle> getReferencedClasses() {
-      return Set.of();
+      return new GetReferencedClassesFromTypeBuilder().getReferencedClasses(typeSpecBuilder);
    }
 
    @Override
    public void set(JavaSootClass sootClass) {
 
+   }
+
+   public String withAllMethods(Map<MethodHandle, MethodWithPrompt> allMethods) {
+      for(MethodWithPrompt methodWithPrompt : allMethods.values()) {
+         methodWithPrompt.addToBuilder(typeSpecBuilder);
+      }
+      JavaFile javaFile = JavaFile.builder(referenceTypeHandle.packageName(),typeSpecBuilder.build())
+              .build();
+      return javaFile.toString();
    }
 
    private CompilationUnitWrapper toCompilationUnitWrapper(JavaParserWrapper javaParserWrapper) throws IOException {
@@ -99,6 +101,5 @@ public class TypeToSource implements ReferenceTypeDescription {
               .build();
       return  javaParserWrapper.parse(javaFile.toString());
    }
-
 
 }

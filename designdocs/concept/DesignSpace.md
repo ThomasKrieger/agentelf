@@ -1,3 +1,42 @@
+Die zu beantwortenden Fragen
+Was/Wo/Wie
+
+mappen bei
+Object Orinetierter Modellierung auf:
+Noun/Verb/Object
+
+oder bei Funktionaler Modellierung:
+Domäne/Function/Algebra
+
+Dazu kommen bei beiden:
+Abstractionslevel
+Context/Client
+Scope (z.B. ein service, Kombinatorik aus n Services...)
+Eigenschaften
+Nähe zur Solution Domäne vs Nähe zu Problem Domäne
+
+Die Dimensionen (bis auf Abstractionslevel, Eigenschaften, Scope)
+beinhalten:
+viele/Wenige Variationen
+Klar/einduetig/unklar
+
+Eigenschaften beinhaltet stateful/statess
+
+
+Aus der Ausprägung der Dimensionen ergeben sich dann:
+Art der Darstellung
+Design Pattern
+Technik
+ggf auch änderung der darstellung von funktional zu object orientiert und umgekhrt
+
+
+
+
+
+
+
+
+
 Bei sprachlicher Modellierung:
 Noun (Service, Clients)
 Verb

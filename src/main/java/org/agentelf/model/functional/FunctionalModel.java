@@ -3,11 +3,13 @@ package org.agentelf.model.functional;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.palantir.javapoet.TypeSpec;
 import org.agentelf.handle.ReferenceTypeHandle;
+import org.agentelf.javaparser.JavaParserWrapper;
 import org.agentelf.model.tosource.ToSourceModel;
 import org.agentelf.sourcebuilder.SourceBuilder;
 import org.agentelf.type.ReferenceTypeRepo;
 import org.agentelf.type.TypeRepo;
 
+import java.io.IOException;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -39,10 +41,10 @@ public record FunctionalModel(@JsonProperty("package") String packageName,
         }
     }
 
-    public void addFunctionsToSourceModel(TypeRepo typeRepo, ToSourceModel model) {
+    public void addFunctionsToSourceModel(TypeRepo typeRepo, ToSourceModel model, JavaParserWrapper javaParserWrapper) throws IOException {
         if(functions != null) {
             for(FunctionWithPromptFunctional function : functions) {
-                function.toFunction(packageName,typeRepo).addToSourceModelType(model);
+                function.toFunction(packageName,typeRepo).addToSourceModelType(model,javaParserWrapper);
             }
         }
     }
@@ -73,18 +75,11 @@ public record FunctionalModel(@JsonProperty("package") String packageName,
                 }
             }
         }
-    }
-
-    private void addUsageToRepo(ReferenceTypeRepo referenceTypeRepo) {
         if(immutables != null) {
             for(Immutable type : immutables) {
-                referenceTypeRepo.put(new ReferenceTypeHandle(packageName,type.name()));
-            }
-        }
-        if(variations != null) {
-            for(Variations type : variations) {
-                referenceTypeRepo.put(new ReferenceTypeHandle(packageName,type.name()));
+                referenceTypeRepo.addType(new ReferenceTypeHandle(packageName,type.name()));
             }
         }
     }
+
 }

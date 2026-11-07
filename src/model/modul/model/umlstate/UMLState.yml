@@ -1,0 +1,37 @@
+package: "org.agentelf.model.umlstate"
+variations:
+  - name: AbstractOrConcreteState
+    either:
+      - AbstractState
+      - State
+immutables:
+  - name: AbstractState
+    fields:
+      - type: Set<Transition>
+        name: transitions
+      - type: Set<StateMethod>
+        name: methods
+      - type: Set<AbstractState>
+        name: extendsState
+  - name: State
+    fields:
+      - type: Set<Transition>
+        name: transitions
+      - type: Set<StateMethod>
+        name: methods
+      - type: Set<AbstractState>
+        name: extendsState
+  - name: Transition
+    fields:
+      - type: String
+        name: trigger
+      - type: String
+        name: activity
+      - type: String
+        name: nextState
+  - name: StateMethod
+    fields:
+      - type: String
+        name: trigger
+      - type: String
+        name: activity

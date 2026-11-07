@@ -1,20 +1,94 @@
-createTest und
-createClass auftrennen
+state model (adt)
+abschliessen
 
+
+MetaType
+GenericType
+
+offen wie für state/fluid builder umsetzen?
+
+
+doku als report generierung:
+overview
+how is x used?
+
+
+dsl zum generieren der klassen über builder
+include mechanismus
+multiple groups -> similar to skills
+
+
+mixin + interface(trait)
+zwei unterschiedliche konzepte
+
+function composition
+
+
+fehlermeldung bei keiner gefundenen methode
+
+
+meta functions
+functions between data for example for test
+f# types
+e/r model
+
+schema for external data
+
+verschiedene arten von Klassen/Use Cases/Design Space
 
 test modell:
 alternativen:
-   prompt
-   beispiel test (wie bei vmlens)
-   mitgeben was gemockt werden soll
-   erzeugen (adt, builder)
-   erkennen über pattern/art der klasse oder explizit spezifiziren
-   verwendung von bestehenden tests/test pattern?
-wahrscheinlich am besten in yaml mitgeben
+   prompt: ggf mitgeben was gemockt werden soll (initial prompt) -> createTest
+   erzeugen (adt, builder) -> testModelToSource / ermöglicht auch tdd?
+   kann ergänzt werden um sourceToTestModel
+what to specify what to let open
+depends on the type of class to be tested
+and the type of test
+variations dokumentieren
+where to specify
+not so much about function calls but data generation
+different input output types and usage of methods -> usage model
+open session types?
+algebra?
+new conceptual model for test?
+abstraction based
+function based?
+classification based?
+first based on specific types?
+categorien der class under test basierend auf cateogien der klassen/modelle selber
+pro klasse/modell typ eigener test (so zusagen pro dimension)
+categories of abstractions als extra thema
+refactoring of tests
+wenn man weiss was man modelliert, welcher modell typ dann weiß man auch wie man testet?
+classification for test:
+statefull/stateless
+dependencies on other classes (service/orchestration)
+input -> output (graphs, strings simple types)
+wahrscheinlich doch getrennte classification nicht eins zu eins von modell?
+todo beispiele suchen
+wenn typ x -> verwende technik y
+mit einfacher technik starten -> wann funktioniert nicht/wie verbessern
+ertmal test und class trennen
+eigene prompts
+statische regeln erlernen (improvement...)
+eigenes modell insbesondere für refactoring
+input/output
+output 1 -> input 2
+auch für mocks
+
+
+
+prompt builder
+Context Builder
+incopapation to class builder (type builder)
+currently scope method
+later method parts
+could be that is is better to add it directyl inside/before the method
+-> part of source builder
+
 
 was will ich testen: function, multiple functions
-vielleicht erstmal getrenntes modell?
-ertmal alternativen dann wie spezifizieren
+
 
 yaml für stereotypen
 
@@ -22,10 +96,6 @@ yaml für stereotypen
 adt um stereotypes und test ergänzen
 
 
-
-
-
-Rust this is usually done with distinct types per state plus move semantics, e.g. fn open(self: File<Closed>) -> File<Open>. Plaid, Fugue and Obsidian are other typestate languages.
 
 
 usage model
@@ -86,19 +156,9 @@ source -> model
 
 
 
-    - callActionCreateUnitTestFromSource
-action für test
 
 
-----
-GetReferencedClassesFromTypeBuilder (sollte über action laufen ohne context)
 
-
-action für model
-e2e test für model
-
-
-state model (adt)
 
 
 

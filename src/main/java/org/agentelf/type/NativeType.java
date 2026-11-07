@@ -50,4 +50,8 @@ public class NativeType implements Type, TypeHandle {
         this.isArray = true;
     }
 
+    @Override
+    public String returnValueForPrompt() {
+        return nativeTypeEnum.getUndefinedValue();
+    }
 }
