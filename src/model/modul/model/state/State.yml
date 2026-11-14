@@ -1,4 +1,4 @@
-package: "org.agentelf.model.umlstate"
+package: "org.agentelf.model.state"
 variations:
   - name: AbstractOrConcreteState
     either:

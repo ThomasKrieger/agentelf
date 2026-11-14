@@ -1,12 +1,14 @@
-package org.agentelf.model.functional;
+package org.agentelf.model;
 
 import com.palantir.javapoet.TypeName;
 import lombok.AllArgsConstructor;
 import org.agentelf.model.function.FunctionDeclarationParser;
+import org.agentelf.model.functional.CreateFunction;
+import org.agentelf.model.functional.ParserFactory;
 import org.agentelf.type.TypeRepo;
 
 @AllArgsConstructor
-public class FunctionalTypeToJavapoetType {
+public class ModelTypeToJavapoetType {
 
     private final TypeRepo typeRepo;
 

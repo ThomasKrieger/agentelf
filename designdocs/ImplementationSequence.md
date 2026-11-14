@@ -1,11 +1,50 @@
 state model (adt)
 abschliessen
 
+uml type diagram um struktur/verantwortungen zu dokumentieren
+wie einzelne klassen definieren:
+state diagram
+... offen/klären
 
-MetaType
-GenericType
 
-offen wie für state/fluid builder umsetzen?
+test
+
+external view/modules
+
+update mechanism
+
+
+include/uses bei modellen
+
+
+offen: wie einzelne klassen spzefizieren?
+komplexe klassen vs uml type modell
++ inside/outside?
+
+
+
+adt -> builder basierend auf templates
+model zu model transformation
+
+compiler fehler für refactoring benutzen
+
+erstmal prompt/template based
+nicht sequence diagram nachbilden!
+eher macro + template + prompt
+sequence gut für dokumentation nicht gut zur code generierung
+sequence diagram (ohne loops..) vielleicht mit macros?
+
+offen:
+activity diagram
+bpmn diagrams
+für services?
+
+support für crc like design
+(responsibility + collaboration)
+
+wie previous state konfigurierbar machen + state machine
+wie erzeugen?
+
 
 
 doku als report generierung:
@@ -13,7 +52,14 @@ overview
 how is x used?
 
 
-dsl zum generieren der klassen über builder
+bestehndes projekt
+beispiel deka bank
+tabelle, feld, wert
+TableFieldDescription -> mehrere (ADT based)
+llm aufrufe integrieren
+
+
+
 include mechanismus
 multiple groups -> similar to skills
 
@@ -24,7 +70,7 @@ zwei unterschiedliche konzepte
 function composition
 
 
-fehlermeldung bei keiner gefundenen methode
+wenn keine methode zugeordnet wurde utility klasse erzeugen (static?)
 
 
 meta functions
@@ -93,10 +139,6 @@ was will ich testen: function, multiple functions
 yaml für stereotypen
 
 
-adt um stereotypes und test ergänzen
-
-
-
 
 usage model
    declarative description how to use (and test) a class
@@ -108,8 +150,6 @@ alternative zu yaml über übergabe parameter
 reverse e.g. yaml,json -> adt
 
 
-gemini batch call einbauen
-weitere modelle ausprobieren
 
 prüfen: adt -> builder automatisch erzeugen
 oder builder -> adt?
@@ -160,8 +200,6 @@ source -> model
 
 
 
-
-
 pattern sammeln
 pattern struktur überlegen
 wie am besten beschreiben (e.g. einfach call + standard exception handling?)
@@ -182,7 +220,6 @@ replacement of builder?
 one interface for diagram/source code?
 
 
-Action AddSourceAndClassFolder
 Builder erweitern add needed classes to prompt for model
 
 llm calls umbauen
@@ -257,6 +294,10 @@ and we aad the classes using bynary class code from class
 and jar
 need to get all needed classes
 
+llm um klassen/modelle aus anderen daten zu erzeugen: siehe deka bank
+vielleicht für user stories
+vielleicht für modell aus source code
+nicht so sehr für neue modelle
 
 
 
@@ -328,16 +369,6 @@ an welchen stellen flexibilität
 task struktur welche aktionen werden ausgeführt?
 wie wird context zusammengebaut
 
-self improvement:
-    potential to change
-    potential to measure success
-    rate success
-    benchmark erzeugen
-    wobei der agent genauso wie das ergebnis software ist
-    sollten selbe techniken verwendet werden?
-    würde für spezifische agenten für jedes softeare projekt sprechen
-    eigentlich keine anderen techniken notwendig, sinnvoll
-    d.h.agent sollte über modell erzeugt werden
 
 
 deka
@@ -1913,18 +1944,3 @@ Integratoon Tests...
 Examples...
 
 perhaps possibility for complex/multple combined refactorings
-
-
-use case 
-problem frames models
-why should a technology model suddenly work because of llm?
-the most specific model possible 
-not ontology but rather relational model
-not always use a graph
-not necesseraly an datalog database if sql is enough
-
-
-
-
-
-

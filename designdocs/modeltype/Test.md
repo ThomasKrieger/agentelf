@@ -2,6 +2,9 @@ zwei fälle:
     from source
     from modell (description what to test)
 
+Start with from Source
+
+
 
 Test Types:
     Unit Tests

@@ -6,6 +6,9 @@ combination of models for example fluid interfaces
 and state machines and abstract data types
 
 
+mathematische struktur/proofs für uml/ontology
+
+
 Reuse:
 Problemstellungen
 wie mit llm lösen?
