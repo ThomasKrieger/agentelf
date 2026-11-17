@@ -3,21 +3,25 @@ variations:
   - name: AbstractOrConcreteState
     either:
       - AbstractState
-      - State
+      - Class
 immutables:
   - name: AbstractState
     fields:
+      - type: List<FieldDeclaration>
+        name: fields
       - type: Set<Transition>
         name: transitions
-      - type: Set<StateMethod>
+      - type: Set<TypeMethod>
         name: methods
       - type: Set<AbstractState>
         name: extendsState
-  - name: State
+  - name: Class
     fields:
+      - type: List<FieldDeclaration>
+        name: fields
       - type: Set<Transition>
         name: transitions
-      - type: Set<StateMethod>
+      - type: Set<TypeMethod>
         name: methods
       - type: Set<AbstractState>
         name: extendsState
@@ -29,9 +33,9 @@ immutables:
         name: activity
       - type: String
         name: nextState
-  - name: StateMethod
+  - name: TypeMethod
     fields:
       - type: String
-        name: trigger
+        name: declaration
       - type: String
-        name: activity
+        name: prompt

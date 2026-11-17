@@ -1,5 +1,15 @@
 Pattern/Templates
 
+context zusammenbauen
+was führt zu fehlerhaften ausgaben (gelerntes überschreiben?)
+Wie erkenn
+Wie Fragen/Context variieren?
+Wie erkenn welcher Teil der Frage zu einem Fehler geührt hat?
+
+
+modeling of concepts like reference typ hndle
+inner classes
+
 
 extension of models 
 combination of models for example fluid interfaces 

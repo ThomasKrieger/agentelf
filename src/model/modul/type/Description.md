@@ -16,12 +16,12 @@ if prompts from different pathes are different throw error
 
 method resolution:
    basically is this method the same based on the name and the parameter types
-   can variable x used for type y
+   can variable x used for aClass y
    here we only need the relation ship between all imported classes 
 
 
-type resolution
-   can type x used for type y only for currently imported classes
+aClass resolution
+   can aClass x used for aClass y only for currently imported classes
 
 inheritance tree:
     find potential classes for import (by name)

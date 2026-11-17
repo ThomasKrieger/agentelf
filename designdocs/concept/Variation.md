@@ -26,5 +26,5 @@ especially when llm generates the model
 So that we have the following 4 Variation tpyes:
 1) Real Variation (Data, Functional)
 2) Potential with variation for test
-3) Potential without variation in test but with decided implementation type
-4) Potential with undecided implementation type
+3) Potential without variation in test but with decided implementation aClass
+4) Potential with undecided implementation aClass

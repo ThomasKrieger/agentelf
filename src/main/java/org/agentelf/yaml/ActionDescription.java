@@ -2,7 +2,7 @@ package org.agentelf.yaml;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import lombok.Data;
-import org.agentelf.taskandaction.task.ActionWrapper;
+import org.agentelf.task.task.ActionWrapper;
 
 @Data
 public class ActionDescription {

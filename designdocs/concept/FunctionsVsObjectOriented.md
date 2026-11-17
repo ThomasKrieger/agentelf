@@ -12,7 +12,7 @@ Verben nicht so interessant
 inhomogene Struktur/ unterschiedliche verben für unterschiedliche Arten von objekten
 einzelne klasse Interface based/ methoden
 schwer grammatik/algebra zu defineiren
-uml type diagramm beziehung einzelner klassen untereinander (sein/nicht verben basiert)
+uml aClass diagramm beziehung einzelner klassen untereinander (sein/nicht verben basiert)
 möglcihlkeit aufrufe (verben) basierend auf activity diagramm
 schwierig für code generierung
 + Kann state abbilden

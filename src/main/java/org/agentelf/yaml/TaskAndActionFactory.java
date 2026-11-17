@@ -1,8 +1,8 @@
 package org.agentelf.yaml;
 
 import org.agentelf.llm.LLMModelType;
-import org.agentelf.taskandaction.task.ActionWrapper;
-import org.agentelf.taskandaction.task.Task;
+import org.agentelf.task.task.ActionWrapper;
+import org.agentelf.task.task.Task;
 
 public interface TaskAndActionFactory {
 

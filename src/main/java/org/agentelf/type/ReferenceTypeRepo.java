@@ -33,7 +33,7 @@ public class ReferenceTypeRepo {
     /**
      * ReferenceTypeDescription
      *      used for getting not implemented classes
-     *      lookup from types which are not known to the llm
+     *      lookup from classes which are not known to the llm
      *
      *  ReferenceTypeDescription : FromSource | TypeToSource | FromClass
      *

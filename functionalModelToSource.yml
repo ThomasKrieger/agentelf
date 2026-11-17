@@ -1,2 +1,2 @@
 task:    functionalModelToSource
-path:  "src/model/modul/model/umlstate/UMLState.yml"
+path:  "src/model/modul/model/state/Class.yml"

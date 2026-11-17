@@ -1,3 +1,19 @@
+was testen (scope):
+unit test
+end to end 
+integrations test
+...
+
+wie testen
+art der zu testenden klasse
+
+
+unit test: 
+was mocken
+problem eingabe daten/test builder...
+ggf combinatorik (mehrere methoden hintereinander)
+
+
 zwei fälle:
     from source
     from modell (description what to test)

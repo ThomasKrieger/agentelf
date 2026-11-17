@@ -3,7 +3,7 @@ we have multiple types of task pipielines:
    multipleElements: TransformModell
 
 
-All Variables are store in one class independent of the type
+All Variables are store in one class independent of the aClass
 Later we can use a map for this
 
 Model Processing:

@@ -7,6 +7,13 @@ A Function is either a
     data flow?
 
 
+open if we have f(interface) how to define if we need one generic
+function or a function for each variant
+
+open: visitor pattern as generic sequence diagram ?
+or builder syle without sequence diagram?
+
+
 f( A ) : V
 
 for functions scala notation -> look and kotlin for another notation

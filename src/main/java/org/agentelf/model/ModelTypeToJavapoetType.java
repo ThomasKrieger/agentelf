@@ -2,6 +2,7 @@ package org.agentelf.model;
 
 import com.palantir.javapoet.TypeName;
 import lombok.AllArgsConstructor;
+import lombok.Getter;
 import org.agentelf.model.function.FunctionDeclarationParser;
 import org.agentelf.model.functional.CreateFunction;
 import org.agentelf.model.functional.ParserFactory;
@@ -10,6 +11,7 @@ import org.agentelf.type.TypeRepo;
 @AllArgsConstructor
 public class ModelTypeToJavapoetType {
 
+    @Getter
     private final TypeRepo typeRepo;
 
     /**

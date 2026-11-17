@@ -11,7 +11,7 @@ uses createUnitTestFromToSourceModel
 
 we have the following cases:
 1) implementClass: Prompt on complete class, perhaps use update model, open if this is useful later on? add propmt-> method in yaml wich should be implemented?
-2) adt, abstract data type: activity: the model knows wich methods should be implemented and wich are rule bases
+2) adt, abstract data aClass: activity: the model knows wich methods should be implemented and wich are rule bases
 
 
 

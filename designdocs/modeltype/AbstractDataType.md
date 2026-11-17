@@ -1,4 +1,4 @@
-abstract data type: verhalten von kombination von n aufrufen:
+abstract data aClass: verhalten von kombination von n aufrufen:
 get put vs put get..
 get only...
 

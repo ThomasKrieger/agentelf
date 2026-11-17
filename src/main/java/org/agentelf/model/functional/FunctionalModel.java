@@ -18,7 +18,7 @@ import java.util.Set;
 public record FunctionalModel(@JsonProperty("package") String packageName,
                               List<Variations> variations,
                               List<Immutable> immutables,
-                              List<FunctionWithPromptFunctional> functions) {
+                              List<FunctionWithPrompt> functions) {
 
     public void addToBuilder(SourceBuilder sourceBuilder,
                              ModelTypeToJavapoetType modelTypeToJavapoetType) {
@@ -44,8 +44,8 @@ public record FunctionalModel(@JsonProperty("package") String packageName,
 
     public void addFunctionsToSourceModel(TypeRepo typeRepo, ToSourceModel model, JavaParserWrapper javaParserWrapper) throws IOException {
         if(functions != null) {
-            for(FunctionWithPromptFunctional function : functions) {
-                function.toFunction(packageName,typeRepo).addToSourceModelType(model,javaParserWrapper);
+            for(FunctionWithPrompt function : functions) {
+                function.toFunction(packageName,typeRepo).addAsFunction(model,javaParserWrapper);
             }
         }
     }

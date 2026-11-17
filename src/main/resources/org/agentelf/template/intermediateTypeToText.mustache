@@ -7,7 +7,7 @@ package {{packageName}};
 {{#annotations}}
     {{.}}
 {{/annotations}}
-public {{type}} {{name}}
+public {{aClass}} {{name}}
 {{#extendsType}}
 extends {{extendsType}}
 {{/extendsType}}
@@ -29,7 +29,7 @@ private {{labelForTemplate}} {{name}};
     {{/annotations}}
     public {{returnType.labelForTemplate}} {{name}} (
     {{#parameterList}}
-        {{type.labelForTemplate}} {{name}}
+        {{aClass.labelForTemplate}} {{name}}
     {{/parameterList}},
     )
 {{/allMethods}}

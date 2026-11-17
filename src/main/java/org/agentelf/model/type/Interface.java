@@ -1,0 +1,35 @@
+package org.agentelf.model.type;
+
+import com.palantir.javapoet.TypeSpec;
+import org.agentelf.javaparser.JavaParserWrapper;
+import org.agentelf.model.ModelTypeToJavapoetType;
+import org.agentelf.model.tosource.ToSourceModel;
+import org.agentelf.sourcebuilder.SourceBuilder;
+import org.agentelf.type.TypeRepo;
+
+import java.io.IOException;
+import java.util.List;
+
+public record Interface(String name,
+                        String prompt,
+                        List<TypeMethod> methods) {
+
+    public void addToBuilder(String packageName,
+                             SourceBuilder sourceBuilder,
+                             ModelTypeToJavapoetType modelTypeToJavapoetType) {
+        TypeSpec.Builder typeBuilder = sourceBuilder.newInterface(packageName, name);
+        if(prompt != null) {
+            typeBuilder.addJavadoc(prompt);
+        }
+    }
+
+    public void addMethodsToSourceModel(String packageName, TypeRepo typeRepo, ToSourceModel model, JavaParserWrapper javaParserWrapper) throws IOException {
+        if (methods != null) {
+            for (TypeMethod method : methods) {
+                method.addToSourceModelType(packageName, name, typeRepo, model,javaParserWrapper);
+            }
+        }
+    }
+
+
+}

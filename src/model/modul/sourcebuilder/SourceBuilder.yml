@@ -1,0 +1,30 @@
+package: "org.agentelf.model.sourcebuilder"
+interfaces:
+  - name: TypeBuilder
+    methods:
+      - declaration: SourceAndReferencedTypeHandles build()
+classes:
+  - name: SourceBuilder
+    methods:
+      - declaration: ClassBuilder newClass(ReferenceTypeHandle handle)
+        prompt: creates and returns a new ClassBuilder
+  - name: RecordBuilder
+    methods:
+      - declaration:
+        prompt:
+  - name: ClassBuilder
+    methods:
+      - declaration:
+        prompt:
+  - name: InterfaceBuilder
+    methods:
+      - declaration:
+        prompt:
+  - name: MethodBuilder
+    methods:
+      - declaration:
+        prompt:
+  - name: MethodBodyBuilder
+    methods:
+      - declaration:
+        prompt:

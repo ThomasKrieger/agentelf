@@ -2,6 +2,7 @@ package org.agentelf.model.functional;
 
 import com.palantir.javapoet.MethodSpec;
 import com.palantir.javapoet.TypeSpec;
+import org.agentelf.model.FieldDeclaration;
 import org.agentelf.model.ModelTypeToJavapoetType;
 import org.agentelf.sourcebuilder.SourceBuilder;
 

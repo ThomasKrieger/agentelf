@@ -1,9 +1,9 @@
 package org.agentelf.yaml;
 
 import org.agentelf.llm.LLMModelType;
-import org.agentelf.taskandaction.task.ActionWrapper;
-import org.agentelf.taskandaction.task.ActionWrapperBean;
-import org.agentelf.taskandaction.task.Task;
+import org.agentelf.task.task.ActionWrapper;
+import org.agentelf.task.task.ActionWrapperBean;
+import org.agentelf.task.task.Task;
 import org.springframework.beans.factory.BeanFactory;
 import org.springframework.stereotype.Component;
 

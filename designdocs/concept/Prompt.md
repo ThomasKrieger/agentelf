@@ -1,3 +1,9 @@
+BuildContext:
+f( A, B , C ) -> Context
+Variation of A,B, C definieren
+
+
+
 Design Space
 Größe
     Einzelne Tasks: z.B. für vmlens 

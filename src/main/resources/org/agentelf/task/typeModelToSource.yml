@@ -1,0 +1,6 @@
+name: functionalModelToSource
+actions:
+    - loadTypeModel
+    - loadSourceAndClassFolder
+    - typeModelToSourceModel
+    - forEachSourceModelCallCreateClass

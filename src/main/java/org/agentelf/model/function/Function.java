@@ -20,7 +20,7 @@ public record Function(String name,
                        List<FunctionArgument> arguments,
                        Type returnType) {
 
-    public void addToSourceModelType(ToSourceModel toSourceModel, JavaParserWrapper javaParserWrapper) throws IOException {
+    public void addAsFunction(ToSourceModel toSourceModel, JavaParserWrapper javaParserWrapper) throws IOException {
         if(! arguments.isEmpty()) {
             List<FunctionArgument> boundArguments = arguments.subList(1, arguments.size());
             FunctionArgument firstArgument = arguments.getFirst();
@@ -28,8 +28,7 @@ public record Function(String name,
                 TypeToSource model = toSourceModel.getType(handle);
                 if(firstArgument.type().toHandle().equals(model.getReferenceTypeHandle())) {
                     model.getMethodHandleToPrompt().put(new MethodHandle(
-                            name,
-                                    boundArguments.stream().map(FunctionArgument::type).map(Type::toHandle).toList(),
+                            name, boundArguments.stream().map(FunctionArgument::type).map(Type::toHandle).toList(),
                             returnType.toHandle()),
                                     new MethodWithPrompt(name,prompt,documentation,boundArguments,returnType));
                     if(model.isAbstract(javaParserWrapper)) {
@@ -39,6 +38,23 @@ public record Function(String name,
                     }
                 }
             }
+        }
+    }
+
+    public void addAsMethod(ReferenceTypeHandle typeHandle,
+                            ToSourceModel toSourceModel,
+                            JavaParserWrapper javaParserWrapper) throws IOException {
+
+        TypeToSource model = toSourceModel.getType(typeHandle);
+        model.getMethodHandleToPrompt().put(new MethodHandle(
+                        name,
+                        arguments.stream().map(FunctionArgument::type).map(Type::toHandle).toList(),
+                        returnType.toHandle()),
+                new MethodWithPrompt(name, prompt, documentation, arguments, returnType));
+        if (model.isAbstract(javaParserWrapper)) {
+            MethodSpec.Builder methodBuilder = createBuilder(name, arguments, returnType);
+            methodBuilder.addModifiers(Modifier.ABSTRACT);
+            model.getTypeSpecBuilder().addMethod(methodBuilder.build());
         }
     }
 

@@ -1,10 +1,141 @@
 state model (adt)
-abschliessen
+abschliesen
 
-uml type diagram um struktur/verantwortungen zu dokumentieren
+tests für alle Klassen prüfen + Tests generieren
+Verschiedene Methoden ausprobieren
+
+
+ToSource beinhaltet halle methoden -> zu ADT um die Funktion zu bauen
+und den SourceBuilder
+SourceBuilder nur verwantwortlich um methoden und klassen über java poet zu bauen
+und alle typen zurückzugeben
+
+ToSource hat im wesentlichn die Aufgabe methoden den Typen zu zuodnen
+daher die Frage ob man das wirklich vorher über das type modell macht?
+Vielleicht auch ToSource -> serialierung als TypeModel
+
+
+
+model für toSource
+toTest...
+
+sequence diagram
+-> reihenfolge
+aufteilung der funktionen
+start bei action
+
+
+Support für inner classes like:
+TypeSpec.Builder
+
+Constructor
+   erstmal über add comment
+static methods
+creation
+ToSource und JavaPoet über einen Builder erzeugen
+Annotations
+implements
+später state machine/buider über stereotyp -> benötigt method stereotypes 
+wenn state machine
+macht aClass modell mit interfaces und classes... wirklich sinn?
+behandlung von abstract class und class extends class:
+wahrscheinlich später bie refactoring benötigt?
+erstmal weglassen
+extends external class (string)
+wenn als ziel von transformation vielleicht anderes format für declaration 
+mixin support?
+
+statt umltypes ontology?
+
+
+check lombok builder
+to create models through llm+
+or better use yaml?
+use action for this
+
+
+combine multiple tasks
+
+
+imports
+mixins 
+sowohl bei adt als auch state
+include on method and class ebener
+um dateien oder klassen in den context aufzunehemen
+
+
+MethodBodyBuilder:
+addMethodCall
+for composing method calls (complete rule based)
+open for sequence diagram (only include?)
+variable binding
+literals for example for tests
+
+
+
+higher order functions:
+beispiel actions
+mathematische strukturen?
+typen von functionen?
+apply
+signatur der methoden vorgegeben
+
+
+refactoring:
+besser Source -> Source -> ggf Model
+oder Source -> Model -> Model -> Source?
+für context vielleicht auch automatic include of static methods
+delombok?
+
+
+
+modell für function decomposition
+f(A,B,C) =   calculate( get(A) )
+higher order functions are simply functions which have function as input parameter
+or output parameter
+macros are also higher order functions which get applied during code generation
+
+
+createUnitTest
+types:
+calculteType Action
+createPrompt Action
+
+
+uml aClass diagram um struktur/verantwortungen zu dokumentieren
 wie einzelne klassen definieren:
 state diagram
 ... offen/klären
+
+
+building prompts:
+usage model
+selection/templates for test
+category
+welche infos habe ich:
+modell
+class (für test)
+
+AbstractState/Interfaces für State
+erfordert InheritanceGraph
+oder stereotype create interface for x...
+stereotype: model -> ToSource
+und dann apply toSource
+or operations bzw action: createInterface: a, b, c
+
+
+Code Generation with Report:
+Model -> Source
+Source -> Model
+diff Model and if o.k. update
+
+
+
+overview:
+when to use which model?
+not one or n standard models
+but many types of models
+where are missing models?
 
 
 test
@@ -18,8 +149,21 @@ include/uses bei modellen
 
 
 offen: wie einzelne klassen spzefizieren?
-komplexe klassen vs uml type modell
+komplexe klassen vs uml aClass modell
 + inside/outside?
+
+
+pattern/template/stereotyp
+wir verwenden keine templates sondern builder und transformationen
+und llm prompts 
+pattern machen wahrscheinlich als adt sinn
+erzeuugt über llm
+über stereotypen können pattern ausgewähtl werden z.B.
+service -> annotation x
+pattern können für usage modell verwendet werden
+erkennen von pattern über bestehende modelle
+transformation von pattern zu template über llm
+
 
 
 
@@ -88,8 +232,8 @@ alternativen:
    erzeugen (adt, builder) -> testModelToSource / ermöglicht auch tdd?
    kann ergänzt werden um sourceToTestModel
 what to specify what to let open
-depends on the type of class to be tested
-and the type of test
+depends on the aClass of class to be tested
+and the aClass of test
 variations dokumentieren
 where to specify
 not so much about function calls but data generation
@@ -126,7 +270,7 @@ auch für mocks
 
 prompt builder
 Context Builder
-incopapation to class builder (type builder)
+incopapation to class builder (aClass builder)
 currently scope method
 later method parts
 could be that is is better to add it directyl inside/before the method
@@ -443,7 +587,7 @@ unbekannte Klassen
 zusätzliche Dateien
 Template für Test
 n schritte
-algebraic data type
+algebraic data aClass
 functionales modell
 oder activity diagramm
 einschränken so dass nur eine methode/klasse erzeugt wird
@@ -554,7 +698,7 @@ z.B. activity <-> name
 types to source for llm
 import statements auswerten und diese hinzufügen
 bei CompilationUnitWrapper jeweils den haupt namen
-um main type zu bestimmen
+um main aClass zu bestimmen
 
 filter abhängig ob von source oder adt, anderes modell
 bzw existing ist ja bekann sollte keineneuen klassen und methoden von aussen hinzukommen
@@ -778,7 +922,7 @@ benötigte actions auflisten
 support for arrays
 
 test modell
-interface/abstract data type modell/modul
+interface/abstract data aClass modell/modul
 simple class vs complex modul
 
 TypeRepo -> defaultPackage
@@ -796,7 +940,7 @@ stereotypes
 tosource design
 
 no test/ art der unit tests über stereotypes
-type/type resolution/
+aClass/aClass resolution/
 opoen stereotypes in classes/tags (meta data?)
 commands?
 
@@ -818,7 +962,7 @@ function definition:
     prompt
 adt?
 auflösung (bestimmung function, welche methoden für welche klassen)
-type repo
+aClass repo
 
 existing/source code -> tosource model
 vielleicht mit prompt annotation
@@ -852,7 +996,7 @@ away
 for resolution 
 
 
-type zu abstract type (generischer)
+aClass zu abstract aClass (generischer)
 auch für module allerdings hier internal/external
 
 
@@ -906,9 +1050,9 @@ abstractions, views as function?
 
 wahrscheinlich wird implementClass am anfang recht häufig benutzt?
 prompt über annotation
-alternative zu type model
+alternative zu aClass model
 prompt über annotation
-wie type model erweitern, verbessern?
+wie aClass model erweitern, verbessern?
 wenn man mit uml diagramm startet direkt classes erzeugen
 welche fragen bei types nicht beantworten?
 oder besser abstract data types?
@@ -1028,7 +1172,7 @@ oder deka bank cucumber zu erzeugen
 
 
 
-vielleicht source block für type -> mit java parser parsen
+vielleicht source block für aClass -> mit java parser parsen
 und daraus tosource erzeugen
 für arbitrary constructor...
 source übernehmen
@@ -1047,20 +1191,20 @@ erst bei update refactoren mehrere modelle notwendig
 Type -> Source
     1) hinzufügen existing classes
 TypeRepo -> ReferenceTypeRepo
-if not a primitive type
+if not a primitive aClass
 TypeRepo manuell
 ReferenceTypeRepo manuell
 InitializeReferenceTypeRepo (Action)
-generieren über type
+generieren über aClass
     3) prompt templates (search)
     5) inheritance
     wir können hier auch functions erzeugen (selbe technik wie bei functions und activity)
     interesting for example for visitor -> ADT
-erweitern type:
+erweitern aClass:
     zwei arten von methoden
       1) von llm generieren
       2) nicht von llm generieren da existing oder generiert über rule based mechanism
-This type of method:
+This aClass of method:
 public SaveClass(FileOutput fileOutput, @Value("${src-main}") Path targetDir) {
 this.fileOutput = fileOutput;
 this.targetDir = targetDir;
@@ -1120,7 +1264,7 @@ model adt records
 builder erzeugen
 
 model functions records
-type resolution binding für function calls
+aClass resolution binding für function calls
    macros
 
 
@@ -1251,7 +1395,7 @@ models for architecture/layers/components
 MethodHanlde: when equals, what infos needed
     when to infer the types -> TypeHandle conversion?
     use TypeHanldle? 
-    how to inject type mapping?
+    how to inject aClass mapping?
 TypeRepo
 MethodRepo
    -> thransforms a java parsed method to an method handle
@@ -1280,7 +1424,7 @@ activity
            as macros
       antlr for other cases (only call.. without binding...)
    variable resolution
-   type resolution
+   aClass resolution
    add parameter to method
          for generation?
    create method call
@@ -1290,7 +1434,7 @@ activity
        sourcebuilder 
    algorithm for activity -> source model
     imports in models
-type
+aClass
     inheritance
     add annotation
     add documentation
@@ -1350,7 +1494,7 @@ The biggest conceptual problem: AOP optimizes for locality of code, not locality
 
 
 variable resolution
-type resolution
+aClass resolution
 
 when to use algebaric data types when absrtract data types
 
@@ -1362,7 +1506,7 @@ field handle
 
 
 für tests klassen typen und arten der tests aufschreiben + wie tests beschreinben
-bezug zu bestehnden modellen -> activity diagram type diagram
+bezug zu bestehnden modellen -> activity diagram aClass diagram
 sprezifische testarten je nach modell!
 
 vielleicht auch noch modell/test modell für abstract data types?
@@ -1440,8 +1584,8 @@ GeneratedType -> setDocumentaion
 
 
 
-first type resolution for method calls
-second type checking
+first aClass resolution for method calls
+second aClass checking
 
 import
 
@@ -1452,18 +1596,18 @@ support for scripting/kotlin
 
 
 variable resolution
-type resolution
+aClass resolution
 
 
 
 prompt extra package
 graph or relation package
       key 
-      link type (inheritance...)
+      link aClass (inheritance...)
       how to build
 file reader?
     encapsulate file sytem access
-detect type?
+detect aClass?
      basically a detecting file, yaml and also per types potential actions
      xml, json, yaml...
 
@@ -1681,7 +1825,7 @@ how to try model?
 parameter widening
 
 
-+ functional (adt, very type based, functions)
++ functional (adt, very aClass based, functions)
 gadt?
 
 foreach? functional? (maps...)
@@ -1733,7 +1877,7 @@ I would probably use Single-Value Value Object if you want the distinction to be
 2. Composite Value Object
 
 One important distinction: Money is often considered a value object even though it might only have two fields (amount, currency). The distinction is therefore not really about the number of fields, but about whether the object's state is atomic or composite from the domain's perspective.
-If you're designing a Java type hierarchy or DSL, I'd use Scalar/Atomic Domain Type vs. Composite Domain Type if the distinction is important to your model.
+If you're designing a Java aClass hierarchy or DSL, I'd use Scalar/Atomic Domain Type vs. Composite Domain Type if the distinction is important to your model.
 
 
 Data:
@@ -1782,7 +1926,7 @@ intermediate model calculate all methods
 Inheritance tree
 prompt inheritance prompt resolution
 -> by intermediate model
-type resolution
+aClass resolution
 -> by intermediate model
     
 
@@ -1858,7 +2002,7 @@ which questions to answer?
 extend class
 logging
 
-type resolution
+aClass resolution
    primitive types
    java.lang... (known types from github)
       open when to include, blacklist based

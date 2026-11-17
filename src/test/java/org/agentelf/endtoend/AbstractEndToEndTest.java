@@ -1,7 +1,7 @@
 package org.agentelf.endtoend;
 
 import org.agentelf.file.FileOutput;
-import org.agentelf.taskandaction.action.LoadContext;
+import org.agentelf.action.LoadContext;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;

@@ -1,10 +1,10 @@
 package org.agentelf.cli;
 
 import lombok.AllArgsConstructor;
-import org.agentelf.taskandaction.RunVariables;
-import org.agentelf.taskandaction.task.Task;
-import org.agentelf.taskandaction.task.TaskVariables;
-import org.agentelf.taskandaction.task.TaskVariablesMapper;
+import org.agentelf.task.RunVariables;
+import org.agentelf.task.task.Task;
+import org.agentelf.task.task.TaskVariables;
+import org.agentelf.task.task.TaskVariablesMapper;
 import org.agentelf.type.TypeRepo;
 import org.agentelf.yaml.GenericParser;
 import org.agentelf.yaml.TaskAndActionFactorySpring;
