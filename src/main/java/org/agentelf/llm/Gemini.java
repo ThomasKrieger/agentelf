@@ -6,6 +6,9 @@ import dev.langchain4j.model.chat.response.ChatResponse;
 import dev.langchain4j.model.googleai.GoogleAiGeminiChatModel;
 import org.springframework.stereotype.Component;
 
+import java.time.Duration;
+import java.time.temporal.ChronoUnit;
+
 @Component
 public class Gemini implements LLMModelType {
 
@@ -15,10 +18,12 @@ public class Gemini implements LLMModelType {
         this.apiKey = System.getenv("GEMINI_API_KEY");
     }
 
-    public String call(String modelName, String prompt) {
+    public String call(String modelName, String prompt,long timeout, int maxRetries) {
         GoogleAiGeminiChatModel model = GoogleAiGeminiChatModel.builder()
                 .apiKey(apiKey)
                 .modelName(modelName)
+                .timeout(Duration.of(timeout, ChronoUnit.MILLIS))
+                .maxRetries(maxRetries)
                 .build();
         System.out.println(prompt);
         System.out.println(modelName);

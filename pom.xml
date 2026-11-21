@@ -22,7 +22,7 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-dependencies</artifactId>
                 <version>3.5.0</version>
-                <aClass>pom</aClass>
+                <type>pom</type>
                 <scope>import</scope>
             </dependency>
         </dependencies>

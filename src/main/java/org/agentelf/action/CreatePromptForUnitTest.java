@@ -16,11 +16,12 @@ public class CreatePromptForUnitTest extends CreatePromptAbstract {
         super(applyTemplate);
     }
 
-    @Action(arguments = {"packageName","className", "typeRepo"}, returnVariable = "prompt")
+    @Action(arguments = {"packageName","className", "prompt" , "typeRepo"}, returnVariable = "prompt")
     public String createPromptForClass(String packageName,
                                        String className,
+                                       String prompt,
                                        TypeRepo typeRepo) throws IOException {
-        return super.createPrompt(packageName,className, PromptType.CreateTest ,typeRepo.getReferenceTypeRepo());
+        return super.createPrompt(packageName,className, prompt, PromptType.CreateTest ,typeRepo.getReferenceTypeRepo());
     }
 
 }

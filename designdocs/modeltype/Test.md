@@ -1,14 +1,38 @@
-was testen (scope):
+scope:
 unit test
 end to end 
 integrations test
 ...
 
 wie testen
-art der zu testenden klasse
-
+abhängig von art der zu testenden klasse
 
 unit test: 
+Erzeugen:
+Default Prompt
+Eigener Prompt
+Prompt mit verweisen (Templates)
+pattern based (create pre condition post condition.. model bases)
+
+Ziele:
+Einfach
+Input/Output und beziehungen zu erkennen
+Test, prüfung des design der klasse
+hohe testabdeckung
+test bei nuer Klasse
+Regressionstest bie refactoring
+Refactoring bei refactoring der zugrunde liegenden klasse
+-> teilweise erreichbar durch pattern
+
+
+Unit tests zeigen welche input daten es gibt
+und die beziehung zwichen input zu output
+-> Beziehung zu abstrakten, high level regeln, konzepten
+
+
+
+
+
 was mocken
 problem eingabe daten/test builder...
 ggf combinatorik (mehrere methoden hintereinander)

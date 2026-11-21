@@ -23,3 +23,11 @@ Ein Quell Modell wird jeweils als ADT modelliertz
 Ein Ziel Modell jeweils als Builder
 
 
+# Modeling verbs
+
+We have two types. Service/Noun oriented like BPMN or Sequence Diagram
+and function oriented like data flow or my functional model
+
+open activity and other types?
+
+

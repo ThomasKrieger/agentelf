@@ -19,7 +19,7 @@ public class CreatePromptForClass extends CreatePromptAbstract {
     public String createPromptForClass(String packageName,
                                           String className,
                                           TypeRepo typeRepo) throws IOException {
-       return super.createPrompt(packageName,className, PromptType.CreateClass ,typeRepo.getReferenceTypeRepo());
+       return super.createPrompt(packageName,className, "", PromptType.CreateClass ,typeRepo.getReferenceTypeRepo());
     }
 
 }

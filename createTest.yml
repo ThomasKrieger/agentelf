@@ -1,0 +1,3 @@
+task:    createTest
+package: org.agentelf.sourcebuilder
+class: InterfaceBuilder

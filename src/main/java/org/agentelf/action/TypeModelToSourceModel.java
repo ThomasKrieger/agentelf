@@ -5,7 +5,7 @@ import org.agentelf.api.Action;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.javaparser.JavaParserWrapper;
 import org.agentelf.model.ModelTypeToJavapoetType;
-import org.agentelf.model.type.TypeModel;
+import org.agentelf.model.type.Package;
 import org.agentelf.model.tosource.ToSourceModel;
 import org.agentelf.model.tosource.TypeToSource;
 import org.agentelf.sourcebuilder.ReferenceTypeHandleAndSource;
@@ -22,11 +22,11 @@ import java.util.Map;
 public class TypeModelToSourceModel {
 
     @Action(arguments = {"model", "typeRepo"}, returnVariable = "toSourceModel")
-    public ToSourceModel functionalModelToSourceModel(TypeModel model, TypeRepo typeRepo) throws IOException {
+    public ToSourceModel functionalModelToSourceModel(Package model, TypeRepo typeRepo) throws IOException {
         log.info("model: [{}]", model);
         ModelTypeToJavapoetType modelTypeToJavapoetType = new ModelTypeToJavapoetType(typeRepo);
         SourceBuilder sourceBuilder = new SourceBuilder();
-        model.addToBuilder(sourceBuilder, modelTypeToJavapoetType);
+        model.addToBuilder(sourceBuilder, modelTypeToJavapoetType,typeRepo.getReferenceTypeRepo());
 
         Map<ReferenceTypeHandle, TypeToSource> handleToModel = new HashMap<>();
         for(ReferenceTypeHandleAndSource elem : sourceBuilder.build()) {

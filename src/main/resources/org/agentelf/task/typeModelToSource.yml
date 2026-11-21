@@ -1,4 +1,4 @@
-name: functionalModelToSource
+name: typeModelToSource
 actions:
     - loadTypeModel
     - loadSourceAndClassFolder

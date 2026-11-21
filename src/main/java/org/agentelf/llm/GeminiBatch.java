@@ -23,7 +23,7 @@ public class GeminiBatch implements LLMModelType {
     }
 
     @Override
-    public String call(String modelName, String prompt) throws InterruptedException {
+    public String call(String modelName, String prompt,long timeout,int maxRetries) throws InterruptedException {
         GoogleAiGeminiBatchChatModel model =
                 GoogleAiGeminiBatchChatModel.builder()
                         .apiKey(apiKey)

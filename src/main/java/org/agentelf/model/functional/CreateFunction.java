@@ -63,7 +63,8 @@ public class CreateFunction {
         if(typeContext.package_() == null) {
             type = typeRepo.getForSimpleName(currentPackage, typeContext.IDENTIFIER().getText());
         } else {
-            type =  new ReferenceType(typeContext.package_().getText(),
+            String packageWithPointAtEnd = typeContext.package_().getText();
+            type =  new ReferenceType(packageWithPointAtEnd.substring(0,packageWithPointAtEnd.length()-1),
                     typeContext.IDENTIFIER().getText());
         }
         if(typeContext.generic() != null) {

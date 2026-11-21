@@ -1,8 +1,62 @@
-state model (adt)
-abschliesen
+fields hinzufügen
 
 tests für alle Klassen prüfen + Tests generieren
 Verschiedene Methoden ausprobieren
+
+handling from
+java.lang.reflect
+Interface Type
+
+better name for Type
+
+
+create model:
+method, felder usw über soot
+wenn man source ins model hinzufügen will benötigt man javaparser
+soot kann man eigentlich auch für die prüfung der felder/methoden usw verwenden.
+Macht wahrscheinlich sinn ein ToModel package zu verwenden
+
+
+
+
+
+
+variationen bei sequence diagrammen
+
+prompt erzeugung für die unterschiedlichen Arten:
+hierfür sequence diagramm + variationen
+Test
+   bei test reicht es wahrscheinloch wenn prompt nicht vorhsanen einen satz zu erzeugen
+Class From Model
+(From source macht wahscheinlich erstmla keinen sinn)
+report
++ tests
+mit all den vorgelagerten teilen load context, icludes...
+
+pattern für tests
+
+update mechanismus
+
+
+model aus classes erzeugen
+query mechanismus für java code?
+
+bei Test path auswerten
+path:  "/Users/thomas/workspace/agentelf/src/main/java/org/agentelf/sourcebuilder/ClassBuilder.java"
+
+
+bei includes klassen erkennen und benötigte andere Klassen hinzufügen
+(templates)
+
+
+Dokumentation warum:
+regeln machen sinn basierend auf warum
+wenn hohe variablitität dann wende regel x an
+d.h. man kann diese gründe als eigenschaften formulieren + anwendung regel
+ggf überschreibung von regel mit begründung?
+einfach warum zu beschreiben hat nur relativ wenig operative auswirkung
+
+
 
 
 ToSource beinhaltet halle methoden -> zu ADT um die Funktion zu bauen
@@ -14,6 +68,24 @@ ToSource hat im wesentlichn die Aufgabe methoden den Typen zu zuodnen
 daher die Frage ob man das wirklich vorher über das type modell macht?
 Vielleicht auch ToSource -> serialierung als TypeModel
 
+
+bei context erzeugen
+
+
+Abbildung gemeinsame Funktionalität:
+über Interface default methods
+im Interface list aus getter/setter for field
+verzicht auf abstract classes
+oder needed fields
+
+
+error handling
+
+packages:
+  - name
+für report?
+speziell für types
+  - 2 arten e.g. package + packagelist
 
 
 model für toSource

@@ -7,8 +7,8 @@ import org.springframework.stereotype.Component;
 @Slf4j
 public class Dummy implements LLMModelType  {
     @Override
-    public String call(String modelName, String prompt) throws InterruptedException {
+    public String call(String modelName, String prompt,long timeout, int maxRetries) throws InterruptedException {
         log.info("prompt: [{}]", prompt);
-        return "DUMMY";
+        throw new RuntimeException("processing stopped");
     }
 }

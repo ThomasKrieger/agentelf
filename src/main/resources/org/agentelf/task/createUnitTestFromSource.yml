@@ -1,8 +1,9 @@
 name: createUnitTestFromSource
 actions:
     - loadContext
-    - addPromptUnitTest
-    - addPromptOnlyClass
+    - loadIncludes
+    - createPromptForUnitTest
+    - addAdditionalTypesToPrompt
     - callLLM
     - removeMarkdownTags
     - saveTest

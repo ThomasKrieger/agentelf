@@ -42,7 +42,7 @@ public class TypeRepo {
                 return new ReferenceType(handle.packageName(),handle.name());
             }
             if(handle.packageName().startsWith("java.util") ||
-                    handle.packageName().startsWith("java.lang")) {
+                    handle.packageName().equals("java.lang")) {
                 return new ReferenceType(handle.packageName(),handle.name());
             }
         }

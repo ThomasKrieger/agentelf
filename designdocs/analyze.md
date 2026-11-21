@@ -11,6 +11,11 @@ modeling of concepts like reference typ hndle
 inner classes
 
 
+reasoning about responsibility 
+modeling reponsibilty
+using reponsibilty for genarting code
+
+
 extension of models 
 combination of models for example fluid interfaces 
 and state machines and abstract data types

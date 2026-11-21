@@ -1,30 +1,16 @@
-package: "org.agentelf.model.sourcebuilder"
-interfaces:
-  - name: TypeBuilder
+package: "org.agentelf.sourcebuilder"
+classes:
+  - name: InterfaceBuilder
+    fields:
+      - type: Set<ReferenceTypeHandle>
+        name: referencedTypes
+      - type: com.palantir.javapoet.TypeSpec.Builder
+        name: builder
     methods:
       - declaration: SourceAndReferencedTypeHandles build()
-classes:
-  - name: SourceBuilder
-    methods:
-      - declaration: ClassBuilder newClass(ReferenceTypeHandle handle)
-        prompt: creates and returns a new ClassBuilder
-  - name: RecordBuilder
-    methods:
-      - declaration:
-        prompt:
-  - name: ClassBuilder
-    methods:
-      - declaration:
-        prompt:
-  - name: InterfaceBuilder
-    methods:
-      - declaration:
-        prompt:
-  - name: MethodBuilder
-    methods:
-      - declaration:
-        prompt:
-  - name: MethodBodyBuilder
-    methods:
-      - declaration:
-        prompt:
+        prompt: Creates a SourceAndReferencedTypeHandles
+      - declaration: void addAbstractMethod(String name, List<FunctionArgument> boundArguments, org.agentelf.type.Type returnType)
+        prompt: > 
+                   create an com.palantir.javapoet.MethodSpec.Builder for an abstract method 
+                   add boundArguments as arguments and returnType as return type
+                   add boundArguments and returnType to referencedTypes

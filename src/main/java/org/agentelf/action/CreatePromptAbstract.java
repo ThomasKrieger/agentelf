@@ -20,11 +20,12 @@ public abstract class CreatePromptAbstract {
 
     protected String createPrompt(String packageName,
                                   String className,
+                                  String prompt,
                                   PromptType promptType,
                                   ReferenceTypeRepo referenceTypeRepo) throws IOException {
         ReferenceTypeHandle handle = new ReferenceTypeHandle(packageName,className);
         ReferenceTypeDescription description = referenceTypeRepo.getModelOrSource(handle);
-        String prompt = description.asSourceOrWithPrompt(new ProcessPrompt(promptType,referenceTypeRepo));
+         prompt = prompt  + System.lineSeparator() + description.asSourceOrWithPrompt(new ProcessPrompt(promptType,referenceTypeRepo));
         return  prompt + System.lineSeparator() + createInitialPrompt(packageName,className,promptType) + System.lineSeparator();
     }
 

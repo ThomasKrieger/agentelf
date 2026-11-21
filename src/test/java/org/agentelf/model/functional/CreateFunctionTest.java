@@ -61,7 +61,8 @@ public class CreateFunctionTest {
         Type result = createFunction.visitType(parser.type());
 
         // Verify
-        assertTrue(result instanceof ReferenceType);
+        assertInstanceOf(ReferenceType.class, result);
+        assertEquals("java.util", ((ReferenceType) result).getPackageName());
         assertEquals("List", result.simpleName());
     }
 

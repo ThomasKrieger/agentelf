@@ -1,6 +1,7 @@
 package org.agentelf.model.type;
 
 import com.palantir.javapoet.TypeSpec;
+import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.javaparser.JavaParserWrapper;
 import org.agentelf.model.ModelTypeToJavapoetType;
 import org.agentelf.model.tosource.ToSourceModel;
@@ -12,7 +13,7 @@ import java.util.List;
 
 public record Interface(String name,
                         String prompt,
-                        List<TypeMethod> methods) {
+                        List<TypeMethod> methods) implements ModelType  {
 
     public void addToBuilder(String packageName,
                              SourceBuilder sourceBuilder,
@@ -32,4 +33,8 @@ public record Interface(String name,
     }
 
 
+    @Override
+    public ReferenceTypeHandle getHandle(String packageName) {
+        return new ReferenceTypeHandle(packageName,name);
+    }
 }
