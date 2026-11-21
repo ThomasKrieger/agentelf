@@ -4,6 +4,12 @@ end to end
 integrations test
 ...
 
+
+in der ersten iteration über prompts umsetzen
+danach einer der da immer sehr einfache struktur 
+interessant das über template umzusetzen
+
+
 wie testen
 abhängig von art der zu testenden klasse
 

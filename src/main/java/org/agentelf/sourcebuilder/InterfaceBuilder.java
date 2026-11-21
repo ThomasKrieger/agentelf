@@ -20,7 +20,7 @@ public class InterfaceBuilder {
   private final Builder builder;
 
   public InterfaceBuilder(ReferenceTypeHandle referenceTypeHandle) {
-    this.builder = TypeSpec.classBuilder(referenceTypeHandle.name());
+    this.builder = TypeSpec.interfaceBuilder(referenceTypeHandle.name());
     builder.addModifiers(Modifier.PUBLIC);
     this.packageName = referenceTypeHandle.packageName();
   }

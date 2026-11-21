@@ -1,0 +1,7 @@
+package org.example.pkg;
+
+import java.lang.String;
+
+public interface MyGeneratedInterface {
+  String getText();
+}

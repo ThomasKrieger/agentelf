@@ -1,9 +1,0 @@
-name: createClassFromSource
-actions:
-    - createPromptForClass
-    - addAdditionalTypesToPrompt
-    - loadContext
-    - callLLM
-    - removeMarkdownTags
-    - saveClass
-    - setCreatedClass

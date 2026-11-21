@@ -55,7 +55,7 @@ public class ForEachSourceModelCallCreateClass {
                 type.update(runVariables.getCreatedClass());
                 typeRepo.getReferenceTypeRepo().put(handle,runVariables.getCreatedClass());
             } else {
-                saveClass.saveClass(type.getSourceAsString(),handle.packageName(), handle.name());
+                saveClass.saveClass(type.getSourceAsString(),handle.packageName(), handle.name(),false);
             }
         }
     }

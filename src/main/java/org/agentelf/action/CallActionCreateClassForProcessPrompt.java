@@ -9,29 +9,33 @@ import org.agentelf.yaml.TaskAndActionFactory;
 import org.agentelf.yaml.TaskDescription;
 import org.springframework.stereotype.Component;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 
 @Component
 @RequiredArgsConstructor
-public class CallActionCreateUnitTestFromSource {
+public class CallActionCreateClassForProcessPrompt {
 
     private final TaskAndActionFactory taskAndActionFactory;
 
-    @Action(arguments = {"packageName", "className","prompt", "taskMap", "typeRepo" , "includes"})
-    public void callActionCreateClassFromSource(String packageName,
+    @Action(arguments = {"packageName", "className","prompt", "taskMap", "typeRepo" , "includes" , "test"})
+    public void callActionCreateClassForProcessPrompt(String packageName,
                                                 String className,
                                                 String prompt,
                                                 Map<String, TaskDescription> taskMap,
                                                 TypeRepo typeRepo,
-                                                List<String> includes) throws Exception {
+                                                List<String> includes,
+                                                boolean test) throws Exception {
         RunVariables runVariables = new RunVariables();
         runVariables.setTypeRepo(typeRepo);
         runVariables.setPrompt(prompt);
         runVariables.setIncludes(includes);
         runVariables.setClassName(className);
         runVariables.setPackageName(packageName);
-        TaskDescription taskDescription = taskMap.get("createUnitTestFromSource");
+        runVariables.setProcessedTypes(new HashSet<>());
+        runVariables.setTest(test);
+        TaskDescription taskDescription = taskMap.get("createClass");
         Task task = taskDescription.build(taskAndActionFactory);
         task.execute(runVariables);
     }

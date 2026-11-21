@@ -1,9 +1,0 @@
-name: createUnitTestFromSource
-actions:
-    - loadContext
-    - loadIncludes
-    - createPromptForUnitTest
-    - addAdditionalTypesToPrompt
-    - callLLM
-    - removeMarkdownTags
-    - saveTest

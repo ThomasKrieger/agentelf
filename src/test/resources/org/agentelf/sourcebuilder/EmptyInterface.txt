@@ -1,0 +1,4 @@
+package org.example.pkg;
+
+public interface MyGeneratedInterface {
+}

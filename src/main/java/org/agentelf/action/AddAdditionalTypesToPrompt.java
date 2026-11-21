@@ -9,23 +9,29 @@ import org.agentelf.type.referencetypedescription.ReferenceTypeDescription;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
+import java.util.HashSet;
+import java.util.Set;
 
 @Component
 public class AddAdditionalTypesToPrompt {
 
-    @Action(arguments = {"packageName","className", "typeRepo","prompt"}, returnVariable = "prompt")
-    public String addAdditionalTypesToPrompt(String packageName,
-                                       String className,
-                                       TypeRepo typeRepo,
-                                       String prompt) throws IOException {
-        ReferenceTypeHandle handle = new ReferenceTypeHandle(packageName,className);
-        ReferenceTypeDescription type = typeRepo.getReferenceTypeRepo().getModelOrSource(handle);
+    @Action(arguments = {"processedTypes","typeRepo","prompt"}, returnVariable = "prompt")
+    public String addAdditionalTypesToPrompt(Set<ReferenceTypeHandle> processedTypes,
+                                             TypeRepo typeRepo,
+                                             String prompt) throws IOException {
         StringBuilder promptBuilder = new StringBuilder();
-        for(ReferenceTypeHandle referenced : type.getReferencedClasses()) {
-            ReferenceTypeDescription referencedType = typeRepo.getReferenceTypeRepo().getModelOrSource(referenced);
-            if(referencedType != null) {
-                promptBuilder.append(referencedType.asSourceOrWithPrompt(new ProcessPrompt(PromptType.None,
-                        typeRepo.getReferenceTypeRepo())));
+        Set<ReferenceTypeHandle> alreadyAdded = new HashSet<>(processedTypes);
+        for (ReferenceTypeHandle handle : processedTypes) {
+            ReferenceTypeDescription type = typeRepo.getReferenceTypeRepo().getModelOrSource(handle);
+            for (ReferenceTypeHandle referenced : type.getReferencedClasses()) {
+                if (!alreadyAdded.contains(referenced)) {
+                    alreadyAdded.add(referenced);
+                    ReferenceTypeDescription referencedType = typeRepo.getReferenceTypeRepo().getModelOrSource(referenced);
+                    if (referencedType != null) {
+                        promptBuilder.append(referencedType.asSourceOrWithPrompt(new ProcessPrompt(PromptType.None,
+                                typeRepo.getReferenceTypeRepo())));
+                    }
+                }
             }
         }
         promptBuilder.append(System.lineSeparator());

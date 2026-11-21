@@ -1,13 +1,65 @@
-fields hinzufügen
+to model für types
+pattern für test
+funktionen über pattern, ablauf
+    algebraisch..
+    a, b, c
+
+default method in interfaces
+needsFields bei Interfaces
+
+end to end test wahrscheinlich am besten über eigenes projekt
+wobei das auch schwierig ist insbesondere wenn man mehrere yaml files/tasks ausprobieren will
+vielleicht eigenes maven plugin das n mal ein jar ausführt von der commando zeile?
+und zwei konfigs checkClass insted save (date name im task
+und noop for llm
+oder in tasks zwei properties check against
+llm prompt
+class file ? propably not necessary?
+
 
 tests für alle Klassen prüfen + Tests generieren
-Verschiedene Methoden ausprobieren
+
+
+change:
+createModel
+invalidate dependent tests
+edit prompts
+support for refactoring -> änderungen im modell in source nachziehen
+
+
 
 handling from
 java.lang.reflect
 Interface Type
 
 better name for Type
+
+
+remove
+ProcessPrompt
+look at
+forEachSourceModelCallCreateClass
+process dokumentieren, als actions (high granular)
+Basic Process:
+MdelToSource
+For each Model
+createPrompt (all methods, class)
+add additional Classes
+add additional Prompt (only on class)
+call llm
+
+
+
+klären welches modell für method calls
+functionale aufteilung#
+macht es sinn actions zu modellieren?
+
+
+
+the problem we currently hav is that we can not process 
+the prompt
+e.g. includes inside the prompt
+
 
 
 create model:

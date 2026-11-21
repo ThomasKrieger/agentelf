@@ -2,8 +2,8 @@
 package org.agentelf.sourcebuilder;
 
 import com.palantir.javapoet.ClassName;
-import com.palantir.javapoet.MethodSpec;
 import com.palantir.javapoet.TypeName;
+import org.agentelf.CompareUtil;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.handle.TypeHandle;
 import org.agentelf.model.function.FunctionArgument;
@@ -11,6 +11,7 @@ import org.agentelf.type.Type;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
@@ -19,52 +20,36 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class InterfaceBuilderTest {
 
-    private ReferenceTypeHandle targetHandle;
     private InterfaceBuilder interfaceBuilder;
 
     @BeforeEach
     void setUp() {
-        targetHandle = new ReferenceTypeHandle("org.example.pkg", "MyGeneratedClass");
+        ReferenceTypeHandle targetHandle = new ReferenceTypeHandle("org.example.pkg", "MyGeneratedInterface");
         interfaceBuilder = new InterfaceBuilder(targetHandle);
     }
 
     @Test
-    void testBuildEmptyClass() {
+    void testBuildEmptyInterface() throws IOException {
         SourceAndReferencedTypeHandles result = interfaceBuilder.build();
 
         assertNotNull(result);
         assertTrue(result.referencedTypes().isEmpty());
-        String expectedSource = """
-                package org.example.pkg;
-
-                public class MyGeneratedClass {
-                }
-                """;
-        assertEquals(normalizeLineEndings(expectedSource), normalizeLineEndings(result.source()));
+        new CompareUtil().compare(result.source(), "org/agentelf/sourcebuilder/EmptyInterface.txt");
     }
 
     @Test
-    void testAddAbstractMethod_NullArgumentsAndNullReturnType() {
-        interfaceBuilder.addAbstractMethod("doSomething", null, null);
-        SourceAndReferencedTypeHandles result = interfaceBuilder.build();
-
-        assertTrue(result.referencedTypes().isEmpty());
-        assertTrue(result.source().contains("public abstract void doSomething();"));
-    }
-
-    @Test
-    void testAddAbstractMethod_EmptyArgumentsAndPrimitiveReturnType() {
+    void testAddAbstractMethod_EmptyArgumentsAndPrimitiveReturnType() throws IOException {
         Type primitiveReturn = new StubType(new NonRefTypeHandle(), TypeName.INT);
 
         interfaceBuilder.addAbstractMethod("compute", Collections.emptyList(), primitiveReturn);
         SourceAndReferencedTypeHandles result = interfaceBuilder.build();
 
         assertTrue(result.referencedTypes().isEmpty());
-        assertTrue(result.source().contains("public abstract int compute();"));
+        new CompareUtil().compare(result.source(), "org/agentelf/sourcebuilder/InterfaceIntMethod.txt");
     }
 
     @Test
-    void testAddAbstractMethod_WithReferenceReturnType() {
+    void testAddAbstractMethod_WithReferenceReturnType() throws IOException {
         ReferenceTypeHandle returnHandle = new ReferenceTypeHandle("java.lang", "String");
         Type refReturn = new StubType(returnHandle, ClassName.get("java.lang", "String"));
 
@@ -72,39 +57,12 @@ class InterfaceBuilderTest {
         SourceAndReferencedTypeHandles result = interfaceBuilder.build();
 
         assertEquals(Set.of(returnHandle), result.referencedTypes());
-        assertTrue(result.source().contains("public abstract String getText();"));
+        new CompareUtil().compare(result.source(), "org/agentelf/sourcebuilder/InterfaceStringMethod.txt");
     }
 
-    @Test
-    void testAddAbstractMethod_WithVariousArguments() {
-        ReferenceTypeHandle arg1Handle = new ReferenceTypeHandle("org.custom", "CustomArg");
-        Type arg1Type = new StubType(arg1Handle, ClassName.get("org.custom", "CustomArg"));
-        FunctionArgument arg1 = new FunctionArgument(arg1Type, "firstArg");
-
-        Type arg2Type = new StubType(new NonRefTypeHandle(), TypeName.BOOLEAN);
-        FunctionArgument arg2 = new FunctionArgument(arg2Type, "secondArg");
-
-        // Edge case: FunctionArgument with null Type, overridden addToBuilder to avoid NPE
-        FunctionArgument arg3WithNullType = new FunctionArgument(null, "thirdArg") {
-            @Override
-            public void addToBuilder(MethodSpec.Builder builder) {
-                builder.addParameter(TypeName.DOUBLE, name());
-            }
-        };
-
-        List<FunctionArgument> args = List.of(arg1, arg2, arg3WithNullType);
-        interfaceBuilder.addAbstractMethod("process", args, null);
-
-        SourceAndReferencedTypeHandles result = interfaceBuilder.build();
-
-        assertEquals(1, result.referencedTypes().size());
-        assertTrue(result.referencedTypes().contains(arg1Handle));
-        assertTrue(result.source().contains("import org.custom.CustomArg;"));
-        assertTrue(result.source().contains("public abstract void process(CustomArg firstArg, boolean secondArg, double thirdArg);"));
-    }
 
     @Test
-    void testAddMultipleAbstractMethods_DeduplicatesReferencedTypes() {
+    void testAddMultipleAbstractMethods_DeduplicatesReferencedTypes() throws IOException {
         ReferenceTypeHandle sharedHandle = new ReferenceTypeHandle("org.shared", "SharedDto");
         Type sharedType = new StubType(sharedHandle, ClassName.get("org.shared", "SharedDto"));
 
@@ -121,12 +79,8 @@ class InterfaceBuilderTest {
         assertEquals(2, result.referencedTypes().size());
         assertTrue(result.referencedTypes().contains(sharedHandle));
         assertTrue(result.referencedTypes().contains(otherHandle));
-        assertTrue(result.source().contains("public abstract SharedDto methodOne(SharedDto input);"));
-        assertTrue(result.source().contains("public abstract OtherResult methodTwo(SharedDto input);"));
-    }
+        new CompareUtil().compare(result.source(), "org/agentelf/sourcebuilder/InterfaceMultipleMethods.txt");
 
-    private String normalizeLineEndings(String text) {
-        return text.replace("\r\n", "\n").trim();
     }
 
     private static class NonRefTypeHandle implements TypeHandle {

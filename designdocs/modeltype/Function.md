@@ -7,6 +7,10 @@ A Function is either a
     data flow?
 
 
+would be good if this could also created in reverse
+
+
+
 open if we have f(interface) how to define if we need one generic
 function or a function for each variant
 

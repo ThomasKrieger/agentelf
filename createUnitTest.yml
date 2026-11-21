@@ -1,0 +1,11 @@
+task:    processPrompt
+package: org.agentelf.sourcebuilder
+class: InterfaceBuilderTest
+test: true
+prompt: > 
+     create a unit test for InterfaceBuilder
+     Test each method
+     Include all edge cases
+     Output exactly one compilable Java class and nothing else.
+includes:
+  - /Users/thomas/workspace/agentelf/src/main/java/org/agentelf/sourcebuilder/InterfaceBuilder.java

@@ -1,4 +1,0 @@
-name: implementClass
-actions:
-    - loadSourceAndClassFolder
-    - callActionCreateClassFromSource
