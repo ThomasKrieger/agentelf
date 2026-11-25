@@ -1,10 +1,9 @@
 A Function is either a 
     Prompt
-    A sequence
-    composition l = f(g(h)) and higher order functions and macros
-    F A -> B = uses a, b, c,
-    Activity diagram?
-    data flow?
+    Prompt and includes/calls/java statements
+    Pattern
+  
+
 
 
 would be good if this could also created in reverse

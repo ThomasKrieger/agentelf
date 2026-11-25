@@ -4,7 +4,7 @@ import com.palantir.javapoet.MethodSpec;
 import lombok.AllArgsConstructor;
 
 @AllArgsConstructor
-public class MethodBodyBuilder {
+public class MethodBuilder {
 
     private final MethodSpec.Builder builder;
 

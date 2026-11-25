@@ -3,4 +3,4 @@ actions:
     - loadTypeModel
     - loadSourceAndClassFolder
     - typeModelToSourceModel
-    - forEachSourceModelCallCreateClass
+    - callCreateClassForSourceModel

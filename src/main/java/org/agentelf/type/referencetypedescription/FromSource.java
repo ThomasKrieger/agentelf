@@ -6,7 +6,6 @@ import lombok.Getter;
 import lombok.Setter;
 import org.agentelf.graph.MethodsToBeImplemented;
 import org.agentelf.handle.ReferenceTypeHandle;
-import org.agentelf.prompt.ProcessPrompt;
 import sootup.core.jimple.common.Value;
 import sootup.core.jimple.common.constant.ClassConstant;
 import sootup.core.jimple.common.constant.MethodHandle;
@@ -46,11 +45,11 @@ public class FromSource implements ReferenceTypeDescription {
     }
 
     @Override
-    public void addToMethodsToBeImplemented(MethodsToBeImplemented methodsToBeImplemented, ProcessPrompt processPrompt) {
+    public void addToMethodsToBeImplemented(MethodsToBeImplemented methodsToBeImplemented) {
     }
 
     @Override
-    public String asSourceOrWithPrompt(ProcessPrompt processPrompt) {
+    public String asSource() {
         return compilationUnit.toString();
     }
 

@@ -4,7 +4,7 @@ interfaces:
     methods:
       - declaration: SourceAndReferencedTypeHandles build()
       - declaration: void addAbstractMethod(String name,List<FunctionArgument> boundArguments,ModelType returnType)
-      - declaration: MethodBodyBuilder addMethod(String name,List<FunctionArgument> boundArguments,ModelType returnType)
+      - declaration: MethodBuilder addMethod(String name,List<FunctionArgument> boundArguments,ModelType returnType)
 classes:
   - name: SourceBuilder
     methods:
@@ -26,7 +26,7 @@ classes:
     methods:
       - declaration:
         prompt:
-  - name: MethodBodyBuilder
+  - name: MethodBuilder
     methods:
       - declaration:
         prompt:

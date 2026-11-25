@@ -1,5 +1,6 @@
 package org.agentelf.sourcebuilder;
 
+import com.palantir.javapoet.FieldSpec;
 import com.palantir.javapoet.JavaFile;
 import com.palantir.javapoet.MethodSpec;
 import com.palantir.javapoet.TypeSpec;
@@ -9,17 +10,16 @@ import org.agentelf.model.function.FunctionArgument;
 import org.agentelf.type.Type;
 
 import javax.lang.model.element.Modifier;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
+
 
 public class ClassBuilder {
 
   private final Set<ReferenceTypeHandle> referencedTypes = new HashSet<>();
   private final Builder builder;
   private final String packageName;
-  private final List<MethodSpec.Builder> pendingMethodBuilders = new ArrayList<>();
+  private final List<FieldSpec.Builder> pendingFieldBuilders = new LinkedList<>();
+  private final List<MethodSpec.Builder> pendingMethodBuilders = new LinkedList<>();
 
   public ClassBuilder(ReferenceTypeHandle referenceTypeHandle) {
     this.builder = TypeSpec.classBuilder(referenceTypeHandle.name());
@@ -28,14 +28,15 @@ public class ClassBuilder {
   }
 
   public void addField(Type type, String name) {
+      type.toReferenceType().ifPresent( referenceType ->  referencedTypes.add(referenceType.toHandle()));
       builder.addField(type.toJavapoet(), name, Modifier.PRIVATE);
   }
 
-  public MethodBodyBuilder addMethod(String name, List<FunctionArgument> boundArguments,
-      Type returnType) {
+  public MethodBuilder addMethod(String name, List<FunctionArgument> boundArguments,
+                                 Type returnType) {
     MethodSpec.Builder methodBuilder = createMethodBuilder(name, boundArguments, returnType);
     pendingMethodBuilders.add(methodBuilder);
-    return new MethodBodyBuilder(methodBuilder);
+    return new MethodBuilder(methodBuilder);
   }
 
   public SourceAndReferencedTypeHandles build() {

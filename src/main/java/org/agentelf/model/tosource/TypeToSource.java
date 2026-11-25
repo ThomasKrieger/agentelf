@@ -10,8 +10,6 @@ import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.javaparser.CompilationUnitWrapper;
 import org.agentelf.javaparser.JavaParserWrapper;
 import org.agentelf.model.function.MethodWithPrompt;
-import org.agentelf.prompt.ProcessPrompt;
-import org.agentelf.prompt.PromptType;
 import org.agentelf.type.ReferenceTypeRepo;
 import org.agentelf.type.referencetypedescription.ReferenceTypeDescription;
 import sootup.java.core.JavaSootClass;
@@ -20,6 +18,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Function;
 
 @Data
 public class TypeToSource implements ReferenceTypeDescription {
@@ -29,14 +28,15 @@ public class TypeToSource implements ReferenceTypeDescription {
    private final Map<MethodHandle, MethodWithPrompt> methodHandleToPrompt = new HashMap<>();
    private CompilationUnit updatedSource;
    private String typePrompt;
+
    public TypeToSource(ReferenceTypeHandle referenceTypeHandle,
                        TypeSpec.Builder typeSpecBuilder) {
       this.referenceTypeHandle = referenceTypeHandle;
        this.typeSpecBuilder = typeSpecBuilder;
    }
 
-   public Map<MethodHandle,MethodWithPrompt> getAllMethodsToBeImplemented(ReferenceTypeRepo referenceTypeRepo, PromptType promptType) {
-       Map<MethodHandle,MethodWithPrompt> fromSuperTypes =  referenceTypeRepo.getAllMethodsToBeImplemented(referenceTypeHandle,promptType);
+   public Map<MethodHandle,MethodWithPrompt> getAllMethodsToBeImplemented(ReferenceTypeRepo referenceTypeRepo) {
+       Map<MethodHandle,MethodWithPrompt> fromSuperTypes =  referenceTypeRepo.getAllMethodsToBeImplemented(referenceTypeHandle);
        fromSuperTypes.putAll(methodHandleToPrompt);
        return fromSuperTypes;
    }
@@ -64,13 +64,12 @@ public class TypeToSource implements ReferenceTypeDescription {
    }
 
    @Override
-   public void addToMethodsToBeImplemented(MethodsToBeImplemented methodsToBeImplemented,
-                                           ProcessPrompt processPrompt) {
+   public void addToMethodsToBeImplemented(MethodsToBeImplemented methodsToBeImplemented) {
       methodHandleToPrompt.forEach(methodsToBeImplemented::add);
    }
 
    @Override
-   public String asSourceOrWithPrompt(ProcessPrompt processPrompt) {
+   public String asSource() {
       return getSourceAsString();
    }
 
@@ -84,11 +83,12 @@ public class TypeToSource implements ReferenceTypeDescription {
 
    }
 
-   public String withAllMethods(Map<MethodHandle, MethodWithPrompt> allMethods) {
+   public String withAllMethods(Map<MethodHandle, MethodWithPrompt> allMethods, Function<String,String> processPrompt) {
+       TypeSpec.Builder builder = typeSpecBuilder.build().toBuilder();
       for(MethodWithPrompt methodWithPrompt : allMethods.values()) {
-         methodWithPrompt.addToBuilder(typeSpecBuilder);
+         methodWithPrompt.addToBuilder(builder,processPrompt);
       }
-      JavaFile javaFile = JavaFile.builder(referenceTypeHandle.packageName(),typeSpecBuilder.build())
+      JavaFile javaFile = JavaFile.builder(referenceTypeHandle.packageName(),builder.build())
               .build();
       return javaFile.toString();
    }

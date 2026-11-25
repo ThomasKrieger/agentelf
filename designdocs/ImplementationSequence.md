@@ -1,8 +1,125 @@
-to model für types
-pattern für test
-funktionen über pattern, ablauf
-    algebraisch..
-    a, b, c
+builder abschlieesen (insbesondere annotationen)
+darauf basierend:
+testModelToSource
+
+
+multi step pipelines
+combine pipelines
+
+rename Function to FunctionModel
+and also method ...
+
+
+
+tdd modell
+start simple
+we propably do not have so many cases?
+as part of type
+similar to type
+
+tdd modell similar to toSource
+Modell propably only intermediate?
+
+
+ToSource serialisierbar machen
+lösung für n LLM Aufrufe serialiseien problem finden
+
+
+
+rückgabe formate von llm klären
+
+
+
+
+pattern/template:
+generate classes though builder
+
+
+
+
+concepts auflisten
+mapping auf klassen
+wie kann es bei erzeugen von tests und
+klassen helfen?
+zwei richtungen modell -> concept
+concept -> modell
+perhaps only necessary for second demension
+or what is modeled in multiple parts
+based on ontology but propablyalso on algebra (properties of functions)
+builder for models
+e.g. high level -> low level model -> source code
+small steps
+
+
+
+
+
+   multiple calls?
+
+   test
+     calls
+
+
+
+
+test modell
+given varitation
+when variations
+then variation
+
+-> java test modell
+
+
+using tdd is propably less effort than first implemtation
+and then test generation
+
+
+
+method
+   existing?
+or simply missing no prompt
+
+call:
+  - method:
+    class
+    prompt
+
+  - function:
+
+
+ToSouce
+  Update
+     set initial
+     when set final no update 
+
+  New
+
+
+
+
+
+sequence diagramme auch für tests nutzen?
+macht das sinn
+wie könnte dasaussehen?
+
+
+
+type resolution:
+   als sequence diagram
+   -> update mechanism basierend auf java parser
+   -> add method to x
+   offen wie call (wie modelieren?)
+
+
+
+process by prompt erlaubt eruegen des prompt als vorstufe
+
+sourcebuilder also for update
+dow we need merge?
+
+add given when then
+extend test?
+
 
 default method in interfaces
 needsFields bei Interfaces
@@ -19,6 +136,26 @@ class file ? propably not necessary?
 
 tests für alle Klassen prüfen + Tests generieren
 
+TypeToSource:
+public String withAllMethods(Map<MethodHandle, MethodWithPrompt> allMethods) {
+for(MethodWithPrompt methodWithPrompt : allMethods.values()) {
+methodWithPrompt.addToBuilder(typeSpecBuilder);
+}
+JavaFile javaFile = JavaFile.builder(referenceTypeHandle.packageName(),typeSpecBuilder.build())
+.build();
+return javaFile.toString();
+}
+requires a recreate of the source builder (copy during build)
+or use  toBuilder()
+to methods:
+getSourceForCreate
+getSourceForInfo
+
+
+
+
+
+
 
 change:
 createModel
@@ -32,7 +169,7 @@ handling from
 java.lang.reflect
 Interface Type
 
-better name for Type
+better name for Type -> javatype
 
 
 remove

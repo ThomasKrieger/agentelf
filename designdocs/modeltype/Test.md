@@ -4,6 +4,8 @@ end to end
 integrations test
 ...
 
+later parametrized tests
+
 
 in der ersten iteration über prompts umsetzen
 danach einer der da immer sehr einfache struktur 
@@ -15,10 +17,30 @@ abhängig von art der zu testenden klasse
 
 unit test: 
 Erzeugen:
-Default Prompt
-Eigener Prompt
-Prompt mit verweisen (Templates)
-pattern based (create pre condition post condition.. model bases)
+Eigener Prompt mit includes
+pattern based (create pre condition post condition.. model bases):
+Basis Strutkur
+Given
+When
+Then
+
+we create n methods with this structure:
+Given
+When
+Then
+each of those blocks is either java or a prompt
+
+Given: list of options
+When: List of options
+
+Then: prompt/
+function based of given/when?
+does it make sense to support tables similar to fitnesse?
+
+
+
+
+
 
 Ziele:
 Einfach

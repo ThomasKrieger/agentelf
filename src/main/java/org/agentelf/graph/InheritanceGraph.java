@@ -2,8 +2,6 @@ package org.agentelf.graph;
 
 
 import org.agentelf.handle.ReferenceTypeHandle;
-import org.agentelf.prompt.ProcessPrompt;
-import org.agentelf.prompt.PromptType;
 import org.agentelf.type.ReferenceTypeRepo;
 import org.jgrapht.Graph;
 import org.jgrapht.graph.DefaultEdge;
@@ -40,12 +38,10 @@ public class InheritanceGraph {
      */
     public void addToMethodsToBeImplemented(ReferenceTypeHandle subtype,
                                             MethodsToBeImplemented methodsToBeImplemented,
-                                            ReferenceTypeRepo referenceTypeRepo,
-                                            PromptType promptType) {
+                                            ReferenceTypeRepo referenceTypeRepo) {
         Set<ReferenceTypeHandle> suoerTypeSet = allSuperTypes(subtype);
         for(ReferenceTypeHandle referenceTypeHandle : suoerTypeSet) {
-            referenceTypeRepo.getModelOrSource(referenceTypeHandle).addToMethodsToBeImplemented(methodsToBeImplemented,
-                    new ProcessPrompt(promptType,referenceTypeRepo));
+            referenceTypeRepo.getModelOrSource(referenceTypeHandle).addToMethodsToBeImplemented(methodsToBeImplemented);
         }
     }
 

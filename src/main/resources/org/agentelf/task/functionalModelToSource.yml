@@ -3,4 +3,4 @@ actions:
     - loadFunctionalModel
     - loadSourceAndClassFolder
     - functionalModelToSourceModel
-    - forEachSourceModelCallCreateClass
+    - callCreateClassForSourceModel

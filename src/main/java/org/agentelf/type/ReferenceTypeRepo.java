@@ -8,7 +8,6 @@ import org.agentelf.graph.MethodsToBeImplemented;
 import org.agentelf.handle.MethodHandle;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.model.function.MethodWithPrompt;
-import org.agentelf.prompt.PromptType;
 import org.agentelf.type.referencetypedescription.FromSource;
 import org.agentelf.type.referencetypedescription.ReferenceTypeDescription;
 import sootup.java.core.JavaSootClass;
@@ -114,9 +113,9 @@ public class ReferenceTypeRepo {
         return handleToSource.get(handle);
     }
 
-    public Map<MethodHandle, MethodWithPrompt> getAllMethodsToBeImplemented(ReferenceTypeHandle handle, PromptType promptType) {
+    public Map<MethodHandle, MethodWithPrompt> getAllMethodsToBeImplemented(ReferenceTypeHandle handle) {
         MethodsToBeImplemented methodsToBeImplemented = new MethodsToBeImplemented();
-        inheritanceGraph.addToMethodsToBeImplemented(handle,methodsToBeImplemented,this,promptType);
+        inheritanceGraph.addToMethodsToBeImplemented(handle,methodsToBeImplemented,this);
         return methodsToBeImplemented.getMethodHandleToPrompt();
     }
 

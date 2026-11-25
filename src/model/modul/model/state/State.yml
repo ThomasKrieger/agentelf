@@ -39,3 +39,6 @@ immutables:
         name: declaration
       - type: String
         name: prompt
+functions:
+  - declaration: void apply(AbstractOrConcreteState AbstractOrConcreteState)
+    prompt: do something

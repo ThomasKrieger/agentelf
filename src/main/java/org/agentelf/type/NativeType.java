@@ -6,6 +6,7 @@ import lombok.EqualsAndHashCode;
 import org.agentelf.handle.TypeHandle;
 
 import java.util.List;
+import java.util.Optional;
 
 @EqualsAndHashCode
 public class NativeType implements Type, TypeHandle {
@@ -48,6 +49,11 @@ public class NativeType implements Type, TypeHandle {
     @Override
     public void setIsArray() {
         this.isArray = true;
+    }
+
+    @Override
+    public Optional<ReferenceType> toReferenceType() {
+        return Optional.empty();
     }
 
     @Override

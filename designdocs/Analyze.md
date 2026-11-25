@@ -7,8 +7,19 @@ Wie Fragen/Context variieren?
 Wie erkenn welcher Teil der Frage zu einem Fehler geührt hat?
 
 
-modeling of concepts like reference typ hndle
+modeling of concepts like reference typ handle
 inner classes
+
+
+
+logik/algebra:
+quickcheck
+für test und reasoning über types...
+logik + types = ontology wahrscheinlich durch übersetzen?
+source, type -> logik über llm
+logik/algebra -> test regelbasiert
+ausserhalb tests? für generierung/erzeugung von types?
+
 
 
 reasoning about responsibility 
@@ -42,12 +53,28 @@ test
 check
 
 
+concepts:
+   wie modellierung
+   wie beziehung zu modellen?
+intermediate models 
+    -> beibehalten?
+    -> wo speichern?
+    -> wie updaten?
+basis frage welche teile bilden source of truth?
+wahrscheinlich alles was regel basiert generiert wird kann gelöscht werden
+
 
 prüfungen:
 translate to alloy
 use lambda calculus?
 datalog
 other?
+
+zeitalter der Daten vorbei
+interfernece über llm
+jetzt darstellung der pattern ähnlich lean
+und regel prüfungen/prüfbarkeit?
+
 
 
 

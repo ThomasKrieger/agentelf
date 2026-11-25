@@ -6,9 +6,9 @@ import com.palantir.javapoet.ParameterizedTypeName;
 import com.palantir.javapoet.TypeName;
 import lombok.Getter;
 import org.agentelf.handle.ReferenceTypeHandle;
-import org.agentelf.handle.TypeHandle;
 
 import java.util.List;
+import java.util.Optional;
 
 @Getter
 public class ReferenceType implements Type {
@@ -27,9 +27,11 @@ public class ReferenceType implements Type {
     }
 
     @Override
-    public TypeHandle toHandle() {
+    public ReferenceTypeHandle toHandle() {
         return new ReferenceTypeHandle(packageName,name);
     }
+
+
 
     @Override
     public TypeName toJavapoet() {
@@ -54,6 +56,11 @@ public class ReferenceType implements Type {
     public void addGenerics(List<Type> generics) {
         this.generics = generics;
 
+    }
+
+    @Override
+    public Optional<ReferenceType> toReferenceType() {
+        return Optional.of(this);
     }
 
     @Override

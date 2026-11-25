@@ -1,4 +1,4 @@
 name: processPrompt
 actions:
     - loadSourceAndClassFolder
-    - callActionCreateClassForProcessPrompt
+    - callCreateClassForProcessPrompt

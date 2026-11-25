@@ -1,2 +1,2 @@
-task:    typeModelToSource
+task:    typeModelToSourceWithoutLLM
 path:  "/Users/thomas/workspace/agentelf/src/model/modul/sourcebuilder/SourceBuilder.yml"

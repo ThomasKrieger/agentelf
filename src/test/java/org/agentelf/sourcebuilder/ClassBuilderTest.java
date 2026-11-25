@@ -1,11 +1,10 @@
 package org.agentelf.sourcebuilder;
 
-import com.palantir.javapoet.ClassName;
-import com.palantir.javapoet.TypeName;
 import org.agentelf.CompareUtil;
 import org.agentelf.handle.ReferenceTypeHandle;
-import org.agentelf.handle.TypeHandle;
 import org.agentelf.model.function.FunctionArgument;
+import org.agentelf.type.NativeType;
+import org.agentelf.type.ReferenceType;
 import org.agentelf.type.Type;
 import org.junit.jupiter.api.Test;
 
@@ -14,6 +13,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 
+import static org.agentelf.type.NativeTypeEnum.INT;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ClassBuilderTest {
@@ -30,7 +30,7 @@ class ClassBuilderTest {
     void addMethodWithNullArgumentsAndNullReturnTypeDefaultsToVoidAndNoParameters() throws IOException {
         ClassBuilder classBuilder = new ClassBuilder(new ReferenceTypeHandle("sample" , "SampleClassVoid"));
 
-        MethodBodyBuilder bodyBuilder = classBuilder.addMethod("doWork", null, null);
+        MethodBuilder bodyBuilder = classBuilder.addMethod("doWork", null, null);
         assertNotNull(bodyBuilder);
 
         SourceAndReferencedTypeHandles result = classBuilder.build();
@@ -41,10 +41,9 @@ class ClassBuilderTest {
     @Test
     void addMethodWithEmptyArgumentsAndNonReferenceReturnTypeDoesNotCollectReferencedTypes() throws IOException {
         ClassBuilder classBuilder = new ClassBuilder(new ReferenceTypeHandle("sample" , "SampleClassInt"));
-        TypeHandle primitiveHandle = () -> "0";
-        Type intType = stubType(TypeName.INT, primitiveHandle);
+        Type intType = new NativeType(INT);
 
-        MethodBodyBuilder bodyBuilder = classBuilder.addMethod("getCount", Collections.emptyList(), intType);
+        MethodBuilder bodyBuilder = classBuilder.addMethod("getCount", Collections.emptyList(), intType);
         assertNotNull(bodyBuilder);
 
         SourceAndReferencedTypeHandles result = classBuilder.build();
@@ -53,24 +52,21 @@ class ClassBuilderTest {
         new CompareUtil().compare(result.source(), "org/agentelf/sourcebuilder/SampleClassInt.txt");
     }
 
-
-
-
     @Test
     void addMethodWithReferenceReturnTypeAndMixedArgumentsCollectsOnlyReferenceTypes() throws IOException {
         ClassBuilder classBuilder = new ClassBuilder(new ReferenceTypeHandle("sample" , "SampleClassObjects"));
         ReferenceTypeHandle stringHandle = new ReferenceTypeHandle("java.lang", "String");
         ReferenceTypeHandle listHandle = new ReferenceTypeHandle("java.util", "List");
-        Type stringType = stubType(ClassName.get("java.lang", "String"), stringHandle);
-        Type listType = stubType(ClassName.get("java.util", "List"), listHandle);
-        Type intType = stubType(TypeName.INT, null);
+        Type stringType = new ReferenceType("java.lang", "String");
+        Type listType = new ReferenceType("java.util", "List");
+        Type intType =  new NativeType(INT);
 
         List<FunctionArgument> arguments = List.of(
                 FunctionArgument.builder().type(listType).name("items").build(),
                 FunctionArgument.builder().type(intType).name("index").build()
         );
 
-        MethodBodyBuilder bodyBuilder = classBuilder.addMethod("findItem", arguments, stringType);
+        MethodBuilder bodyBuilder = classBuilder.addMethod("findItem", arguments, stringType);
         assertNotNull(bodyBuilder);
 
         SourceAndReferencedTypeHandles result = classBuilder.build();
@@ -82,8 +78,7 @@ class ClassBuilderTest {
     @Test
     void addIntField() throws IOException {
         ClassBuilder classBuilder = new ClassBuilder(new ReferenceTypeHandle("sample" , "SampleClassFieldInt"));
-        TypeHandle primitiveHandle = () -> "0";
-        Type intType = stubType(TypeName.INT, primitiveHandle);
+        Type intType = new NativeType(INT);
 
         classBuilder.addField(intType , "myIntField" );
 
@@ -97,42 +92,17 @@ class ClassBuilderTest {
     void addObjectField() throws IOException {
         ClassBuilder classBuilder = new ClassBuilder(new ReferenceTypeHandle("sample" , "SampleClassFieldString"));
         ReferenceTypeHandle stringHandle = new ReferenceTypeHandle("java.lang", "String");
-        Type stringType = stubType(ClassName.get("java.lang", "String"), stringHandle);
+        Type stringType =new ReferenceType("java.lang", "String");
 
         classBuilder.addField(stringType , "myStringield" );
 
         SourceAndReferencedTypeHandles result = classBuilder.build();
 
-        assertTrue(result.referencedTypes().isEmpty());
+        assertEquals(Set.of(stringHandle), result.referencedTypes());
         new CompareUtil().compare(result.source(), "org/agentelf/sourcebuilder/SampleClassFieldString.txt");
     }
 
 
 
-    private static Type stubType(TypeName typeName, TypeHandle typeHandle) {
-        return new Type() {
-            @Override
-            public TypeHandle toHandle() {
-                return typeHandle;
-            }
 
-            @Override
-            public TypeName toJavapoet() {
-                return typeName;
-            }
-
-            @Override
-            public String simpleName() {
-                return typeName.toString();
-            }
-
-            @Override
-            public void addGenerics(List<Type> generics) {
-            }
-
-            @Override
-            public void setIsArray() {
-            }
-        };
-    }
 }

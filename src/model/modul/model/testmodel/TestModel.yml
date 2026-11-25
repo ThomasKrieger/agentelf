@@ -1,0 +1,17 @@
+package: "org.agentelf.model.testmodel"
+variations:
+  - name: TestStep
+    either:
+      - JavaTestStep
+      - TestPrompt
+      - TestComment
+immutables:
+  - name: TestMethod
+    fields:
+      - type: String
+        name: name
+      - type: List<TestStep>
+        name: steps
+functions:
+  - declaration: void apply(AbstractOrConcreteState AbstractOrConcreteState)
+    prompt: do something
