@@ -30,6 +30,6 @@ public class RunVariables extends TaskOrRunVariables {
     // for call task
     private Map<String, TaskDescription> taskMap;
 
-    // For Intermediate Model processing
+    // For Intermediate AgentelfModel processing
     private List<TypeToSource> intermediateTypeList;
 }

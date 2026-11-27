@@ -1,9 +1,6 @@
 package org.agentelf.sourcebuilder;
 
-import com.palantir.javapoet.FieldSpec;
-import com.palantir.javapoet.JavaFile;
-import com.palantir.javapoet.MethodSpec;
-import com.palantir.javapoet.TypeSpec;
+import com.palantir.javapoet.*;
 import com.palantir.javapoet.TypeSpec.Builder;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.model.function.FunctionArgument;
@@ -32,7 +29,8 @@ public class ClassBuilder {
       builder.addField(type.toJavapoet(), name, Modifier.PRIVATE);
   }
 
-  public MethodBuilder addMethod(String name, List<FunctionArgument> boundArguments,
+  public MethodBuilder addMethod(String name,
+                                 List<FunctionArgument> boundArguments,
                                  Type returnType) {
     MethodSpec.Builder methodBuilder = createMethodBuilder(name, boundArguments, returnType);
     pendingMethodBuilders.add(methodBuilder);

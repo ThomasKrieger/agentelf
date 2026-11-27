@@ -1,3 +1,4 @@
+type: functional
 package: "org.agentelf.model.state"
 variations:
   - name: AbstractOrConcreteState

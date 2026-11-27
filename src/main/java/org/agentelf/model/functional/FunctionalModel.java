@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.palantir.javapoet.TypeSpec;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.javaparser.JavaParserWrapper;
+import org.agentelf.model.AgentelfModel;
 import org.agentelf.model.ModelTypeToJavapoetType;
 import org.agentelf.model.tosource.ToSourceModel;
 import org.agentelf.sourcebuilder.SourceBuilder;
@@ -15,10 +16,11 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-public record FunctionalModel(@JsonProperty("package") String packageName,
+public record FunctionalModel(String type,
+                              @JsonProperty("package") String packageName,
                               List<Variations> variations,
                               List<Immutable> immutables,
-                              List<FunctionWithPrompt> functions) {
+                              List<FunctionWithPrompt> functions) implements AgentelfModel {
 
     public void addToBuilder(SourceBuilder sourceBuilder,
                              ModelTypeToJavapoetType modelTypeToJavapoetType) {
@@ -40,9 +42,10 @@ public record FunctionalModel(@JsonProperty("package") String packageName,
                 impl.addSuperinterface(notYet.parent());
             }
         }
+
     }
 
-    public void addFunctionsToSourceModel(TypeRepo typeRepo, ToSourceModel model, JavaParserWrapper javaParserWrapper) throws IOException {
+    public void addPromptAndFunctionsOrMethodsToSourceModel(TypeRepo typeRepo, ToSourceModel model, JavaParserWrapper javaParserWrapper) throws IOException {
         if(functions != null) {
             for(FunctionWithPrompt function : functions) {
                 function.toFunction(packageName,typeRepo).addAsFunction(model,javaParserWrapper);

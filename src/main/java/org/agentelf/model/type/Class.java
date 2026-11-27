@@ -31,11 +31,15 @@ public record Class(String name,
         }
     }
 
-    public void addMethodsToSourceModel(String packageName, TypeRepo typeRepo, ToSourceModel model, JavaParserWrapper javaParserWrapper) throws IOException {
+    public void addPromptAndMethodsToSourceModel(String packageName, TypeRepo typeRepo, ToSourceModel model, JavaParserWrapper javaParserWrapper) throws IOException {
         if (methods != null) {
             for (TypeMethod method : methods) {
                 method.addToSourceModelType(packageName, name, typeRepo, model,javaParserWrapper);
             }
+        }
+        if(prompt != null) {
+            ReferenceTypeHandle handle = new ReferenceTypeHandle(packageName,name);
+            model.getType(handle).setTypePrompt(prompt);
         }
     }
 

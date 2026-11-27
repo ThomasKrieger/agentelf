@@ -1,16 +1,25 @@
+type: type
 package: "org.agentelf.sourcebuilder"
 classes:
-  - name: InterfaceBuilder
+  - name: MethodBodyBuilder
+    prompt: has a final field com.palantir.javapoet.MethodSpec.Builder builder. Method addStatements delegates to the builder
+  - name: MethodBuilder
     fields:
-      - type: Set<ReferenceTypeHandle>
-        name: referencedTypes
-      - type: com.palantir.javapoet.TypeSpec.Builder
+      - type: com.palantir.javapoet.MethodSpec.Builder
         name: builder
     methods:
-      - declaration: SourceAndReferencedTypeHandles build()
-        prompt: Creates a SourceAndReferencedTypeHandles
-      - declaration: void addAbstractMethod(String name, List<FunctionArgument> boundArguments, org.agentelf.type.Type returnType)
-        prompt: > 
-                   create an com.palantir.javapoet.MethodSpec.Builder for an abstract method 
-                   add boundArguments as arguments and returnType as return type
-                   add boundArguments and returnType to referencedTypes
+      - declaration: com.palantir.javapoet.MethodSpec build()
+        prompt: Creates a MethodSpec by adding pendingAnnotationBuilder
+      - declaration: com.palantir.javapoet.AnnotationSpecd.Builder  addAnnotation(com.palantir.javapoet.TypeName annotationType)
+        prompt: create an AnnotationBuilder and add it to the pendingAnnotationBuilder using AnnotationSpec.Builder
+      - declaration: Optional<MethodBodyBuilder> methodMethodBodyBuilder()
+        prompt: return the MethodBodyBuilder stored in a final field
+  - name: AbstractMethodBuilder
+    fields:
+      - type: com.palantir.javapoet.MethodSpec.Builder
+        name: builder
+    methods:
+      - declaration: com.palantir.javapoet.MethodSpec build()
+        prompt: Creates a MethodSpec by adding pendingAnnotationBuilder
+      - declaration: com.palantir.javapoet.AnnotationSpecd.Builder addAnnotation(com.palantir.javapoet.TypeName annotationType)
+        prompt: create an AnnotationBuilder and add it to the pendingAnnotationBuilder using AnnotationSpec.Builder

@@ -1,6 +1,6 @@
-name: typeModelToSource
+name: modelToSource
 actions:
-    - loadTypeModel
+    - loadModel
     - loadSourceAndClassFolder
-    - typeModelToSourceModel
+    - agentelfModelToSourceModel
     - callCreateClassForSourceModel

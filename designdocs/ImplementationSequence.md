@@ -1,6 +1,41 @@
-builder abschlieesen (insbesondere annotationen)
-darauf basierend:
-testModelToSource
+builder abschliessen 
+annotationen für methods (test)
+prompt pro class
+
+
+WithAnnotationBuilder
+
+
+
+MethodBuilder
+AbstractMethodBuilder
+
+
+jar einlesen
+package lookup
+TypeRepo beschreiben:
+package lookup
+resolve classes
+
+
+
+private void addConstructor() {
+MethodSpec.Builder constructor = MethodSpec.constructorBuilder()
+.addModifiers(Modifier.PUBLIC);
+
+    for (FieldSpec field : fields) {
+      constructor.addParameter(field.type, field.name);
+      constructor.addStatement("this.$N = $N", field.name, field.name);
+    }
+
+    builder.addMethod(constructor.build());
+}
+
+
+RecordBuilder -> kopieren
+
+
+
 
 
 multi step pipelines
@@ -9,6 +44,13 @@ combine pipelines
 rename Function to FunctionModel
 and also method ...
 
+Klären sequence Modell/funktionale Modelle 
+für testfälle
+wie generieren: source -> model
+für codegenerierung
+
+
+wie beschreiben was getestet wird vs wie getestet wird
 
 
 tdd modell
@@ -21,8 +63,12 @@ tdd modell similar to toSource
 Modell propably only intermediate?
 
 
-ToSource serialisierbar machen
-lösung für n LLM Aufrufe serialiseien problem finden
+macht es sinn stärker auf bdd/cucumber zu setzen
+step funktionen erzeugen lassen und dann tests schreiben
+da ja code schreiben einfacher wird?
+propably works good with usage model
+
+
 
 
 

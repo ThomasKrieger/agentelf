@@ -24,7 +24,7 @@ import java.util.function.Function;
 public class TypeToSource implements ReferenceTypeDescription {
 
    private final ReferenceTypeHandle referenceTypeHandle;
-   private final TypeSpec.Builder typeSpecBuilder;
+   private TypeSpec.Builder typeSpecBuilder;
    private final Map<MethodHandle, MethodWithPrompt> methodHandleToPrompt = new HashMap<>();
    private CompilationUnit updatedSource;
    private String typePrompt;
@@ -39,6 +39,10 @@ public class TypeToSource implements ReferenceTypeDescription {
        Map<MethodHandle,MethodWithPrompt> fromSuperTypes =  referenceTypeRepo.getAllMethodsToBeImplemented(referenceTypeHandle);
        fromSuperTypes.putAll(methodHandleToPrompt);
        return fromSuperTypes;
+   }
+
+   public boolean hasTypePrompt() {
+      return (typePrompt != null && !typePrompt.isBlank());
    }
 
    public boolean isAbstract(JavaParserWrapper javaParserWrapper) throws IOException {
@@ -83,12 +87,15 @@ public class TypeToSource implements ReferenceTypeDescription {
 
    }
 
+   public void resetTypeSpecBuilder(TypeSpec.Builder typeSpecBuilder) {
+      this.typeSpecBuilder = typeSpecBuilder;
+   }
+
    public String withAllMethods(Map<MethodHandle, MethodWithPrompt> allMethods, Function<String,String> processPrompt) {
-       TypeSpec.Builder builder = typeSpecBuilder.build().toBuilder();
       for(MethodWithPrompt methodWithPrompt : allMethods.values()) {
-         methodWithPrompt.addToBuilder(builder,processPrompt);
+         methodWithPrompt.addToBuilder(typeSpecBuilder,processPrompt);
       }
-      JavaFile javaFile = JavaFile.builder(referenceTypeHandle.packageName(),builder.build())
+      JavaFile javaFile = JavaFile.builder(referenceTypeHandle.packageName(),typeSpecBuilder.build())
               .build();
       return javaFile.toString();
    }

@@ -32,19 +32,11 @@ public class CallCreateClassForSourceModel {
     public void callCreateClassForSourceModel(ToSourceModel toSourceModel,
                                             Map<String, TaskDescription> taskMap,
                                             TypeRepo typeRepo) throws Exception {
-        for (ReferenceTypeHandle handle : toSourceModel.getAllTypeHandles()) {
-            TypeToSource type = toSourceModel.getType(handle);
-            Map<MethodHandle, MethodWithPrompt> allMethods = type.getAllMethodsToBeImplemented(typeRepo.getReferenceTypeRepo());
-            if(! type.isAbstract(new JavaParserWrapper()) && ! allMethods.isEmpty()) {
-                type.setUpdatedSource( new JavaParserWrapper().parse(
-                type.withAllMethods(allMethods,CallCreateClassForSourceModel::replacePrompt)).getCompilationUnit());
-            }
-         }
 
         for (ReferenceTypeHandle handle : toSourceModel.getAllTypeHandles()) {
             TypeToSource type = toSourceModel.getType(handle);
             Map<MethodHandle, MethodWithPrompt> allMethods = type.getAllMethodsToBeImplemented(typeRepo.getReferenceTypeRepo());
-            if(! type.isAbstract(new JavaParserWrapper()) && ! allMethods.isEmpty()) {
+            if(! type.isAbstract(new JavaParserWrapper()) && ! ( allMethods.isEmpty()|| type.hasTypePrompt())) {
                 RunVariables runVariables = new RunVariables();
                 runVariables.setTypeRepo(typeRepo);
                 runVariables.setCurrentType(type);
@@ -75,8 +67,6 @@ public class CallCreateClassForSourceModel {
         return in;
     }
 
-    public static String replacePrompt(String in) {
-        return "Do not implement this method";
-    }
+
 
 }

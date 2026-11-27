@@ -38,7 +38,7 @@ public class FunctionalModelToSourceModel {
             typeRepo.getReferenceTypeRepo().put(elem.handle(),typeToSource);
         }
         ToSourceModel toSourceModel =  new ToSourceModel(handleToModel);
-        model.addFunctionsToSourceModel(typeRepo,toSourceModel, new JavaParserWrapper());
+        model.addPromptAndFunctionsOrMethodsToSourceModel(typeRepo,toSourceModel, new JavaParserWrapper());
         return toSourceModel;
     }
 

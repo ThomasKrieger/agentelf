@@ -14,7 +14,8 @@ public record MethodWithPrompt(String name,
                                List<FunctionArgument> arguments,
                                Type returnType) {
 
-    public void addToBuilder(TypeSpec.Builder typeSpecBuilder, java.util.function.Function<String,String> processPrompt) {
+    public void addToBuilder(TypeSpec.Builder typeSpecBuilder,
+                             java.util.function.Function<String,String> processPrompt) {
         MethodSpec.Builder methodBuilder = createBuilder(name,arguments,returnType);
         methodBuilder.addComment(processPrompt.apply(prompt));
         methodBuilder.addStatement("return " + returnType.toHandle().returnValueForPrompt());

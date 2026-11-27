@@ -1,0 +1,23 @@
+package org.agentelf.action;
+
+import org.agentelf.api.Action;
+import org.agentelf.model.AgentelfModel;
+import org.agentelf.yaml.AgentelfModelParser;
+import org.springframework.stereotype.Component;
+
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+
+@Component
+public class LoadModel {
+
+    @Action(arguments = {"modelPath"},
+            returnVariable = "model")
+    public AgentelfModel loadStateModel(String modelPath) throws IOException {
+        try(InputStream stream = new FileInputStream(modelPath)) {
+            return new AgentelfModelParser().load(stream);
+        }
+    }
+
+}

@@ -13,3 +13,9 @@ nicht nur source code/ source code zu fein granular/ nicht immer die beste darst
 
 
 Build your own harness -> modularity/changeability of agent
+
+
+Code is for humans
+-> einfach und verständlich
+
+

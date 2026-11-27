@@ -1,6 +1,0 @@
-name: functionalModelToSourceWithoutLLLM
-actions:
-    - loadFunctionalModel
-    - loadSourceAndClassFolder
-    - functionalModelToSourceModel
-    - saveToSourceModel
