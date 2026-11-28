@@ -4,4 +4,8 @@ import java.lang.String;
 
 public class SampleClassFieldString {
   private String myStringield;
+
+  public SampleClassFieldString(String myStringield) {
+    this.myStringield = myStringield;
+  }
 }

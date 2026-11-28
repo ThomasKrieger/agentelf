@@ -21,9 +21,6 @@ public record Class(String name,
                              SourceBuilder sourceBuilder,
                              ModelTypeToJavapoetType modelTypeToJavapoetType) {
         TypeSpec.Builder typeBuilder = sourceBuilder.newClass(packageName, name);
-        if(prompt != null) {
-            typeBuilder.addJavadoc(prompt);
-        }
         if (fields != null) {
             for (FieldDeclaration field : fields) {
                 field.addToBuilder(packageName, typeBuilder, modelTypeToJavapoetType);

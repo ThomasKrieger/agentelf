@@ -10,13 +10,13 @@ import javax.lang.model.element.Modifier;
 import java.util.*;
 
 
-public class ClassBuilder {
+public class ClassBuilder implements WithReferencedTypes {
 
   private final Set<ReferenceTypeHandle> referencedTypes = new HashSet<>();
   private final Builder builder;
   private final String packageName;
-  private final List<FieldSpec.Builder> pendingFieldBuilders = new LinkedList<>();
   private final List<MethodSpec.Builder> pendingMethodBuilders = new LinkedList<>();
+  private final List<FieldSpec> fields = new LinkedList<>();
 
   public ClassBuilder(ReferenceTypeHandle referenceTypeHandle) {
     this.builder = TypeSpec.classBuilder(referenceTypeHandle.name());
@@ -25,8 +25,11 @@ public class ClassBuilder {
   }
 
   public void addField(Type type, String name) {
-      type.toReferenceType().ifPresent( referenceType ->  referencedTypes.add(referenceType.toHandle()));
-      builder.addField(type.toJavapoet(), name, Modifier.PRIVATE);
+    type.toReferenceType().ifPresent(referenceType -> referencedTypes.add(referenceType.toHandle()));
+    FieldSpec field = FieldSpec.builder(
+            type.toJavapoet(), name, Modifier.PRIVATE).build();
+    fields.add(field);
+    builder.addField(field);
   }
 
   public MethodBuilder addMethod(String name,
@@ -34,17 +37,35 @@ public class ClassBuilder {
                                  Type returnType) {
     MethodSpec.Builder methodBuilder = createMethodBuilder(name, boundArguments, returnType);
     pendingMethodBuilders.add(methodBuilder);
-    return new MethodBuilder(methodBuilder);
+    return new MethodBuilder(methodBuilder,this);
   }
 
   public SourceAndReferencedTypeHandles build() {
     for (MethodSpec.Builder methodBuilder : pendingMethodBuilders) {
       builder.addMethod(methodBuilder.build());
     }
+    addConstructor();
     pendingMethodBuilders.clear();
     JavaFile javaFile = JavaFile.builder(packageName,builder.build())
             .build();
     return new SourceAndReferencedTypeHandles(javaFile.toString(), referencedTypes);
+  }
+
+  @Override
+  public void add(ReferenceTypeHandle referenceTypeHandle) {
+    referencedTypes.add(referenceTypeHandle);
+  }
+
+  private void addConstructor() {
+    if (!fields.isEmpty()) {
+      MethodSpec.Builder constructor = MethodSpec.constructorBuilder()
+              .addModifiers(Modifier.PUBLIC);
+      for (FieldSpec field : fields) {
+        constructor.addParameter(field.type(), field.name());
+        constructor.addStatement("this.$N = $N", field.name(), field.name());
+      }
+      builder.addMethod(constructor.build());
+    }
   }
 
   private MethodSpec.Builder createMethodBuilder(String name, List<FunctionArgument> boundArguments,
@@ -69,4 +90,5 @@ public class ClassBuilder {
       referencedTypes.add(referenceTypeHandle);
     }
   }
+
 }

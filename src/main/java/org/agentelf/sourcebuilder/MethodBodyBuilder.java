@@ -1,7 +1,18 @@
 package org.agentelf.sourcebuilder;
 
-/**
- * has a final field com.palantir.javapoet.MethodSpec.Builder builder. Method addStatements delegates to the builder
- */
+import com.palantir.javapoet.MethodSpec;
+
 public class MethodBodyBuilder {
+
+    private final MethodSpec.Builder builder;
+
+    public MethodBodyBuilder(MethodSpec.Builder builder) {
+        this.builder = builder;
+    }
+
+    public MethodBodyBuilder addStatement(String format, Object... args) {
+        builder.addStatement(format, args);
+        return this;
+    }
+
 }

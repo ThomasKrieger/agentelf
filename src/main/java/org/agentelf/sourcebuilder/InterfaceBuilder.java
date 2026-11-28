@@ -10,14 +10,16 @@ import org.agentelf.type.Type;
 
 import javax.lang.model.element.Modifier;
 import java.util.HashSet;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 
-public class InterfaceBuilder {
+public class InterfaceBuilder implements WithReferencedTypes{
 
   private final Set<ReferenceTypeHandle> referencedTypes = new HashSet<>();
   private final String packageName;
   private final Builder builder;
+  private final List<MethodSpec.Builder> pendingMethodBuilders = new LinkedList<>();
 
   public InterfaceBuilder(ReferenceTypeHandle referenceTypeHandle) {
     this.builder = TypeSpec.interfaceBuilder(referenceTypeHandle.name());
@@ -25,7 +27,7 @@ public class InterfaceBuilder {
     this.packageName = referenceTypeHandle.packageName();
   }
 
-  public void addAbstractMethod(String name, List<FunctionArgument> boundArguments,
+  public AbstractMethodBuilder addAbstractMethod(String name, List<FunctionArgument> boundArguments,
       Type returnType) {
     MethodSpec.Builder methodBuilder = MethodSpec.methodBuilder(name)
         .addModifiers(Modifier.PUBLIC, Modifier.ABSTRACT);
@@ -44,10 +46,19 @@ public class InterfaceBuilder {
         referencedTypes.add(refHandle);
       }
     }
-    builder.addMethod(methodBuilder.build());
+    pendingMethodBuilders.add(methodBuilder);
+    return new AbstractMethodBuilder(methodBuilder,this);
+  }
+
+  @Override
+  public void add(ReferenceTypeHandle referenceTypeHandle) {
+    referencedTypes.add(referenceTypeHandle);
   }
 
   public SourceAndReferencedTypeHandles build() {
+    for (MethodSpec.Builder methodBuilder : pendingMethodBuilders) {
+      builder.addMethod(methodBuilder.build());
+    }
     JavaFile javaFile = JavaFile.builder(packageName,builder.build())
             .build();
     return new SourceAndReferencedTypeHandles(javaFile.toString(), referencedTypes);

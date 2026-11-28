@@ -19,3 +19,43 @@ Code is for humans
 -> einfach und verständlich
 
 
+reuse as much as possible
+known techniques
+tdd/bdd
+ontology
+frameworks
+living documentaion
+
+
+easy stuff becomes much less effort
+combination of tests
+tests bqsed on cucumber
+testutil
+
+tests become much larger -> one projects
+more classes more infrastrucure for tests
+more stuff needed to be tested
+
+normalisation
+typical pattern in tests and in the source code
+since most stuff will be created most stuff will follow the same 
+patterns
+
+
+Von der idee her startet man mit klarer modellierung
+und exliziten regeln/depencies
+mann kann auc neue regeln aus den bestehnden daten erlernen
+und durxh trennung/refactorin mit change einfacher ändern
+sollte man neue software mit höherere komplexität umsetzen können
+unterschiedliche techniken/mixture aus verschieden techniken
+ausgewogene lösung (nicht 500 test)
+normalisierte/pattern based techniken
+bestehnde techniken z.B refactoring und change trennen
+offen tdd?
+neue techniken: cucumber tests refactoring
+
+
+
+
+
+

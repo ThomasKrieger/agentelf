@@ -1,14 +1,67 @@
-builder abschliessen 
-annotationen für methods (test)
-prompt pro class
+RecordBuilder -> kopieren
+builder einbauen
+GetReferencedClassesFromTypeBuilder entfernen
+
+rename Function to FunctionModel
+and also method ...
+rename type...
+
+gherkin tests
+unit tests mit tables (parametrized tests)
+von llm tabelle über tags oder multiline erzeugen lassen
+und dann in md tabelle oder csv.. umwandeln (gut lesbares format)
+neue projekt struktur
+auch regelbasiert erzeugen?
+aktuelle these:
+gherkin tests für komplexe klassen und csv md tabellen basiert
+diese gherkin tests und tabellen über llm erzeugen lassen
+und step funktionen erzeugen
+macht die tests leicht lesbar
+gleichzeitig wenig aufwand diese zu erzeugen
+-> defineiren der prompts
+erstmal über prompts, regelbasiert später
+interesaanst dabei waht to include
 
 
-WithAnnotationBuilder
 
 
+endtoend test
+eigenes projekt 
+nicht als agent jar sondern über unit test -> wird nicht funktionieren?
+könnte sogar in bestehenden projekt funtkionieren
+nur dass ich test klassen dann im projekt habe
+später kann man auch einen eigen maven task verwenden
+extra beans für llm sufruf und für das speichern
+am besten erwarteten prompt aus test utils zusammenbauen e.g. erwarttung
+aus source builder + model... ?
 
-MethodBuilder
-AbstractMethodBuilder
+
+logging
+error handling
+validation
+-> crosscutting design
+
+
+plan modell plan erzeugen
+
+
+sequence diagramme/funktionale diagramme
+wie umsetzen
+auch für gherkin tests?
+using tdd is propably less effort than first implemtation
+and then test generation
+sequence diagramme auch für tests nutzen?
+macht das sinn
+wie könnte dasaussehen?
+
+
+prompt aucb bei immutables
+
+
+type umbenennen
+TypeRepo aufteilen import calculation and source for
+llm auftrennen?
+
 
 
 jar einlesen
@@ -19,38 +72,24 @@ resolve classes
 
 
 
-private void addConstructor() {
-MethodSpec.Builder constructor = MethodSpec.constructorBuilder()
-.addModifiers(Modifier.PUBLIC);
-
-    for (FieldSpec field : fields) {
-      constructor.addParameter(field.type, field.name);
-      constructor.addStatement("this.$N = $N", field.name, field.name);
-    }
-
-    builder.addMethod(constructor.build());
-}
+usage model
+depenency usage for gherkin tests
+improvement usage for code generation
 
 
-RecordBuilder -> kopieren
 
-
+Builder as pattern
 
 
 
 multi step pipelines
 combine pipelines
 
-rename Function to FunctionModel
-and also method ...
 
 Klären sequence Modell/funktionale Modelle 
 für testfälle
 wie generieren: source -> model
 für codegenerierung
-
-
-wie beschreiben was getestet wird vs wie getestet wird
 
 
 tdd modell
@@ -67,14 +106,6 @@ macht es sinn stärker auf bdd/cucumber zu setzen
 step funktionen erzeugen lassen und dann tests schreiben
 da ja code schreiben einfacher wird?
 propably works good with usage model
-
-
-
-
-
-rückgabe formate von llm klären
-
-
 
 
 pattern/template:
@@ -97,30 +128,6 @@ e.g. high level -> low level model -> source code
 small steps
 
 
-
-
-
-   multiple calls?
-
-   test
-     calls
-
-
-
-
-test modell
-given varitation
-when variations
-then variation
-
--> java test modell
-
-
-using tdd is propably less effort than first implemtation
-and then test generation
-
-
-
 method
    existing?
 or simply missing no prompt
@@ -131,22 +138,6 @@ call:
     prompt
 
   - function:
-
-
-ToSouce
-  Update
-     set initial
-     when set final no update 
-
-  New
-
-
-
-
-
-sequence diagramme auch für tests nutzen?
-macht das sinn
-wie könnte dasaussehen?
 
 
 
@@ -178,28 +169,6 @@ und noop for llm
 oder in tasks zwei properties check against
 llm prompt
 class file ? propably not necessary?
-
-
-tests für alle Klassen prüfen + Tests generieren
-
-TypeToSource:
-public String withAllMethods(Map<MethodHandle, MethodWithPrompt> allMethods) {
-for(MethodWithPrompt methodWithPrompt : allMethods.values()) {
-methodWithPrompt.addToBuilder(typeSpecBuilder);
-}
-JavaFile javaFile = JavaFile.builder(referenceTypeHandle.packageName(),typeSpecBuilder.build())
-.build();
-return javaFile.toString();
-}
-requires a recreate of the source builder (copy during build)
-or use  toBuilder()
-to methods:
-getSourceForCreate
-getSourceForInfo
-
-
-
-
 
 
 

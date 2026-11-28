@@ -4,11 +4,44 @@ context zusammenbauen
 was führt zu fehlerhaften ausgaben (gelerntes überschreiben?)
 Wie erkenn
 Wie Fragen/Context variieren?
-Wie erkenn welcher Teil der Frage zu einem Fehler geührt hat?
+Wie erkenn welcher Teil der Frage zu einem Fehler geführt hat?
 
 
 modeling of concepts like reference typ handle
 inner classes
+
+what are the facts:
+tests
+model source code
+depending of the task at hand
+
+
+neue vs bestehnde techniken
+code gen neu/Tdd bestehend...
+
+
+extending agentelf?
+
+
+planning modell
+which steps necessary for x
+
+
+prüfung der einzelnen checks
+e.g. cucumber test manuell
+struktur automasiert...
+unit test für cucumber manuell
+reports (diff verbessern)...
+was ist llm basiert was regelbasiert?
+
+
+
+Modellierung der Modelle
+welche modelle sind orthogonnaö
+welche operatioen sind orthogonal
+e.g. änderung von operagion x ändert nicht an dem datenmmodell
+vieleicht auch das al regeln explizit machen
+
 
 
 

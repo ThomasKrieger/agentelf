@@ -36,7 +36,7 @@ public class CallCreateClassForSourceModel {
         for (ReferenceTypeHandle handle : toSourceModel.getAllTypeHandles()) {
             TypeToSource type = toSourceModel.getType(handle);
             Map<MethodHandle, MethodWithPrompt> allMethods = type.getAllMethodsToBeImplemented(typeRepo.getReferenceTypeRepo());
-            if(! type.isAbstract(new JavaParserWrapper()) && ! ( allMethods.isEmpty()|| type.hasTypePrompt())) {
+            if(! type.isAbstract(new JavaParserWrapper()) && ( (! allMethods.isEmpty()) || type.hasTypePrompt())) {
                 RunVariables runVariables = new RunVariables();
                 runVariables.setTypeRepo(typeRepo);
                 runVariables.setCurrentType(type);
@@ -46,7 +46,8 @@ public class CallCreateClassForSourceModel {
                 context.put("fullQualifiedName" , handle.fullQualifiedName());
                 String prompt =
                         type.withAllMethods(allMethods,CallCreateClassForSourceModel::noOp) +
-                        applyTemplate.apply(context,"promptCreateClass.mustache");
+                                type.getTypePrompt()+
+                         applyTemplate.apply(context,"promptCreateClass.mustache");
                 runVariables.setPrompt(prompt);
                 runVariables.setProcessedTypes(new HashSet<>());
                 runVariables.getProcessedTypes().add(handle);

@@ -1,6 +1,5 @@
 package org.agentelf.model.type;
 
-import com.palantir.javapoet.TypeSpec;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.javaparser.JavaParserWrapper;
 import org.agentelf.model.ModelTypeToJavapoetType;
@@ -18,10 +17,7 @@ public record Interface(String name,
     public void addToBuilder(String packageName,
                              SourceBuilder sourceBuilder,
                              ModelTypeToJavapoetType modelTypeToJavapoetType) {
-        TypeSpec.Builder typeBuilder = sourceBuilder.newInterface(packageName, name);
-        if(prompt != null) {
-            typeBuilder.addJavadoc(prompt);
-        }
+        sourceBuilder.newInterface(packageName, name);
     }
 
     public void addPromptAndMethodsToSourceModel(String packageName, TypeRepo typeRepo, ToSourceModel model, JavaParserWrapper javaParserWrapper) throws IOException {

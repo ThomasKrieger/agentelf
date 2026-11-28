@@ -12,10 +12,11 @@ public class CompareUtil {
     public void compare(String newText, String path) throws IOException {
         try (InputStream inputStream = this.getClass().getClassLoader().getResourceAsStream(path)) {
             List<String> newLines = newText.lines().toList();
-            List<String> oldLines = new String(
-                    inputStream.readAllBytes(),
-                    StandardCharsets.UTF_8
-            ).lines().toList();
+
+            String oldText = new String(inputStream.readAllBytes(),
+            StandardCharsets.UTF_8);
+
+            List<String> oldLines =oldText.lines().toList();
             int maxLines = Math.max(oldLines.size(), newLines.size());
             boolean different = false;
 
@@ -24,17 +25,18 @@ public class CompareUtil {
                 String newLine = i < newLines.size() ? newLines.get(i) : null;
                 if (!Objects.equals(oldLine, newLine)) {
                     different = true;
-
-                    System.err.println("Difference at line " + (i + 1));
-                    System.err.println("Old: " + oldLine);
-                    System.err.println("New: " + newLine);
-                    System.err.println();
                 }
             }
 
             if (different) {
+                System.err.println("old text:");
+                System.err.println("-------------------------------------");
+                System.err.println(oldText);
+                System.err.println("-------------------------------------");
                 System.err.println("new text:");
+                System.err.println("-------------------------------------");
                 System.err.println(newText);
+                System.err.println("-------------------------------------");
                 fail("files are different");
             }
         }

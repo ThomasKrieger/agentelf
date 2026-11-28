@@ -45,6 +45,10 @@ public class TypeToSource implements ReferenceTypeDescription {
       return (typePrompt != null && !typePrompt.isBlank());
    }
 
+   public String getTypePrompt() {
+      return typePrompt == null ? "" :  typePrompt + System.lineSeparator();
+   }
+
    public boolean isAbstract(JavaParserWrapper javaParserWrapper) throws IOException {
        return toCompilationUnitWrapper(javaParserWrapper).isAbstract();
    }

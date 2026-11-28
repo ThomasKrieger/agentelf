@@ -4,7 +4,57 @@ end to end
 integrations test
 ...
 
+
+arten von tests:
+unit test über default prompt (ganz einfache funktionen/klassen)
+ggf ein unit test pro methode
+später
+
+
+über eigenen prompt
+ebenfalls für einfache klassen
+aktuell umgesetzt
+
+
+testtreiber 
+und parametrized tests (tables)
+
+
+gherkin tests
+
+
+bei testtreiber und gherkin tests können die tests auch über llm
+oder andere tools generiert werden
+wobei hier die änderungs/updatre problematik entsteht e.g. wenn über llm
+100 testgenerieert wurden und dann llm neu generiert
+müssen alle geprüft werden
+
+
+ziel muss es sein die tests schnell lesen zu können 
+und schnell zu verstehen/zu prüfen
+Daher darf es auch nicht zu viele tests gegeben
+relativ high level
+-> hierfür gibt es techniken z.B, szenario grundrisse
+-> ähnlich bei java normalisierte pattern based struktur
+offen: wie am besten modellieren
+wahracheinlich man hat n eingabe daten und generiert dafür dann einen paramterisierten test
+vielleicht führt das auch dazu dass man kombinatori tsts mit gherkin
+oder unit tests verbindet um nicht soviel testdaten generieren zu müssen?
+oder einzelne gherkin tests generieren lassen um kombinatorik zu testen?
+wahrscheinlich geschickter -> ähnlich wie source code generiereung
+
+
+
+
+sollte wahrscheinlich zu einer ausgewogen struktur führen
+
+
+
+
 later parametrized tests
+
+
+alternative sind template basierte tests
 
 
 in der ersten iteration über prompts umsetzen
