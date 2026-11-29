@@ -43,6 +43,11 @@ e.g. änderung von operagion x ändert nicht an dem datenmmodell
 vieleicht auch das al regeln explizit machen
 
 
+do we need tests against llms
+to see what context/prompt works best
+propably checxk papers for techniques
+
+
 
 
 logik/algebra:
@@ -52,7 +57,6 @@ logik + types = ontology wahrscheinlich durch übersetzen?
 source, type -> logik über llm
 logik/algebra -> test regelbasiert
 ausserhalb tests? für generierung/erzeugung von types?
-
 
 
 reasoning about responsibility 

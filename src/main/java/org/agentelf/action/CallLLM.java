@@ -1,11 +1,13 @@
 package org.agentelf.action;
 
+import lombok.extern.slf4j.Slf4j;
 import org.agentelf.api.Action;
 import org.agentelf.yaml.TaskAndActionFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 @Component
+@Slf4j
 public class CallLLM {
 
     private final String type;
@@ -29,6 +31,7 @@ public class CallLLM {
 
     @Action(arguments = {"prompt"}, returnVariable = "llmResponse")
     public String callLLM(String prompt) throws InterruptedException {
+        log.info("prompt: [{}]", prompt);
         return taskAndActionFactory.getLLMModelType(type).call(model, prompt, timeout, maxRetries);
     }
 

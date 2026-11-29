@@ -25,11 +25,7 @@ public class Gemini implements LLMModelType {
                 .timeout(Duration.of(timeout, ChronoUnit.MILLIS))
                 .maxRetries(maxRetries)
                 .build();
-        System.out.println(prompt);
-        System.out.println(modelName);
         ChatResponse response = model.chat(ChatRequest.builder().messages(UserMessage.from(prompt)).build());
-        System.out.println(response.tokenUsage());
-        System.out.println(response.aiMessage().text());
         return response.aiMessage().text();
     }
 

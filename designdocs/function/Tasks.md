@@ -1,44 +1,10 @@
-we have multiple types of task pipielines:
-   single element: createClass
-   multipleElements: TransformModell
+Tasks and Subtask
 
+a task can be easily seperated in multiple sub tasks when
+it is a linear process for example create model and then create classes
 
-All Variables are store in one class independent of the aClass
-Later we can use a map for this
+transformation of multiple elements for example one model is still open
 
-Model Processing:
-modelFile load
-
-
-
-open composite models in one folder
-processing order?
-list of models?
-
-
-model -> classTextMap (Type Handle)
-modelList foreach create class
-modelList foreach create test
-
-
-
-Start:
-Object model the loaded model
-
-task: createClassTextMap
-task foreach createClassFromModel/createTest
-(includes create prompt)
-
-
-
-
-open: Exception Handling:
-ActionWrapperBean
-} catch (IllegalAccessException | InvocationTargetException | NoSuchMethodException e) {
-throw new RuntimeException(e);
-}
-
-as the call is by using reflection, we need to handle InvocationTargetException here
 
 
 logging/messages/help

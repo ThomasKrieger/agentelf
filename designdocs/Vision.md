@@ -56,6 +56,21 @@ neue techniken: cucumber tests refactoring
 
 
 
+modelle struktur
+mathematik über modelle
+sprachliche tests
+pattern
+normalisierung
+es war zu erwarten dass nicht eine technik sonden n techniken verwendet werden
+llm als interferene engining
+no machine learning techniques necessary
+das ist auch die idee von leaning theorie
+wir brauchen ein a priori modell und tatsachen und können dann das modell
+befüllen
+neue modelle, regeln erlernen ist nicht notwendog
+eher theoretisch interessant
+
+
 
 
 

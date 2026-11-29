@@ -23,6 +23,35 @@ und parametrized tests (tables)
 gherkin tests
 
 
+rule based creation of gherkin and tables and tests
+
+
+Test Design Space:
+What to test
+Scope
+state
+algebraic
+-> sollte zu orthogonalen test führen
+Design Space abhängig vom Scope:
+Enfachste ene Methode:
+Art der Objecte (Variabilität) und String, Objecttrees (z.B. Template..)
+Aufruf anderere Methoden innerhlab der Methode
+z.B. logging
+testen von crosscutting?
+State Methode oder ohne State?
+
+
+dann Methoden Einer Klasse (State)
+
+
+dann Module
+
+
+
+
+
+
+
 bei testtreiber und gherkin tests können die tests auch über llm
 oder andere tools generiert werden
 wobei hier die änderungs/updatre problematik entsteht e.g. wenn über llm

@@ -6,6 +6,20 @@ rename Function to FunctionModel
 and also method ...
 rename type...
 
+
+write-to
+  test
+  source
+  model
+  class
+  ...
+
+
+multi project jeweils ein eigener .agentelf folder
+
+
+
+
 gherkin tests
 unit tests mit tables (parametrized tests)
 von llm tabelle über tags oder multiline erzeugen lassen
@@ -20,8 +34,16 @@ macht die tests leicht lesbar
 gleichzeitig wenig aufwand diese zu erzeugen
 -> defineiren der prompts
 erstmal über prompts, regelbasiert später
-interesaanst dabei waht to include
+interesaanst dabei what to include
+grouping of step functions
+modell für step functions
 
+
+refactoring/uodate support planen
+modell typen (type vs adt was fehlt noch)
+was wofür verwenden?
+
+wirklich plan oder modell?
 
 
 
@@ -263,7 +285,7 @@ einfach warum zu beschreiben hat nur relativ wenig operative auswirkung
 
 
 
-ToSource beinhaltet halle methoden -> zu ADT um die Funktion zu bauen
+ToSource beinhaltet alle methoden -> zu ADT um die Funktion zu bauen
 und den SourceBuilder
 SourceBuilder nur verwantwortlich um methoden und klassen über java poet zu bauen
 und alle typen zurückzugeben
