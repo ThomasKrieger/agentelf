@@ -1,4 +1,4 @@
-package org.agentelf.type;
+package org.agentelf.javatype;
 
 import com.palantir.javapoet.ArrayTypeName;
 import com.palantir.javapoet.ClassName;
@@ -11,14 +11,14 @@ import java.util.List;
 import java.util.Optional;
 
 @Getter
-public class ReferenceType implements Type {
+public class ReferenceType implements JavaType {
 
     @Getter
     private final String packageName;
     @Getter
     private final String name;
     private boolean isArray;
-    private List<Type> generics;
+    private List<JavaType> generics;
 
     public ReferenceType(String packageName,
                          String name) {
@@ -39,7 +39,7 @@ public class ReferenceType implements Type {
         if(generics != null) {
             typeName = ParameterizedTypeName.get(
                     ClassName.get(packageName,name) ,
-                    generics.stream().map(Type::toJavapoet).toList().toArray(new TypeName[0]));
+                    generics.stream().map(JavaType::toJavapoet).toList().toArray(new TypeName[0]));
         }
         if(isArray) {
             typeName =  ArrayTypeName.of(typeName);
@@ -53,7 +53,7 @@ public class ReferenceType implements Type {
     }
 
     @Override
-    public void addGenerics(List<Type> generics) {
+    public void addGenerics(List<JavaType> generics) {
         this.generics = generics;
 
     }

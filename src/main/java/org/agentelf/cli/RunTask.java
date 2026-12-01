@@ -1,11 +1,11 @@
 package org.agentelf.cli;
 
 import lombok.AllArgsConstructor;
+import org.agentelf.javatype.JavaTypeRepo;
 import org.agentelf.task.RunVariables;
 import org.agentelf.task.task.Task;
 import org.agentelf.task.task.TaskVariables;
 import org.agentelf.task.task.TaskVariablesMapper;
-import org.agentelf.type.TypeRepo;
 import org.agentelf.yaml.GenericParser;
 import org.agentelf.yaml.TaskAndActionFactorySpring;
 import org.agentelf.yaml.TaskDescription;
@@ -44,7 +44,7 @@ public class RunTask {
         }
         RunVariables runVariables = TaskVariablesMapper.INSTANCE.toRunVariables(taskVariables);
         runVariables.setTaskMap(taskMap);
-        runVariables.setTypeRepo(new TypeRepo());
+        runVariables.setTypeRepo(new JavaTypeRepo());
 
         Task task = taskDescription.build(taskAndActionFactorySpring);
         task.execute(runVariables);

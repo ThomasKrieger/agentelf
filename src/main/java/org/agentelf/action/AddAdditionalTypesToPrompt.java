@@ -2,8 +2,8 @@ package org.agentelf.action;
 
 import org.agentelf.api.Action;
 import org.agentelf.handle.ReferenceTypeHandle;
-import org.agentelf.type.TypeRepo;
-import org.agentelf.type.referencetypedescription.ReferenceTypeDescription;
+import org.agentelf.javatype.JavaTypeRepo;
+import org.agentelf.javatype.referencetypedescription.ReferenceTypeDescription;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
@@ -15,7 +15,7 @@ public class AddAdditionalTypesToPrompt {
 
     @Action(arguments = {"processedTypes","typeRepo","prompt"}, returnVariable = "prompt")
     public String addAdditionalTypesToPrompt(Set<ReferenceTypeHandle> processedTypes,
-                                             TypeRepo typeRepo,
+                                             JavaTypeRepo typeRepo,
                                              String prompt) throws IOException {
         StringBuilder promptBuilder = new StringBuilder();
         Set<ReferenceTypeHandle> alreadyAdded = new HashSet<>(processedTypes);

@@ -3,7 +3,7 @@ potentially variable bindings and aa list of sub activities/ statements
 or a prompt
 and a test
 documentation can always be availabele
-perhaps aClass llm list? at leas for parser?
+perhaps aClassModel llm list? at leas for parser?
 
 each statement is either a
 method call

@@ -4,7 +4,7 @@ variations:
   - name: AbstractOrConcreteState
     either:
       - AbstractState
-      - Class
+      - ClassModel
 immutables:
   - name: AbstractState
     fields:
@@ -16,7 +16,7 @@ immutables:
         name: methods
       - type: Set<AbstractState>
         name: extendsState
-  - name: Class
+  - name: ClassModel
     fields:
       - type: List<FieldDeclaration>
         name: fields

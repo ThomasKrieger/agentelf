@@ -2,17 +2,17 @@ package org.agentelf.model;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import org.agentelf.javatype.JavaTypeRepo;
 import org.agentelf.model.function.FunctionDeclarationParser;
 import org.agentelf.model.functional.CreateFunction;
 import org.agentelf.model.functional.ParserFactory;
-import org.agentelf.type.Type;
-import org.agentelf.type.TypeRepo;
+import org.agentelf.javatype.JavaType;
 
 @AllArgsConstructor
 public class ModelTypeToJavapoetType {
 
     @Getter
-    private final TypeRepo typeRepo;
+    private final JavaTypeRepo typeRepo;
 
     /**
      * search the type in the following places:
@@ -22,7 +22,7 @@ public class ModelTypeToJavapoetType {
      * 4) in other jars which are part of the project
      *
      */
-    public Type toJavapoetType(String usedFromPackageName, String type) {
+    public JavaType toJavapoetType(String usedFromPackageName, String type) {
         FunctionDeclarationParser parser = new ParserFactory().create(type);
         return new CreateFunction(typeRepo,usedFromPackageName).visitType(parser.type());
     }

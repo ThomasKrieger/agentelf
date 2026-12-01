@@ -3,9 +3,9 @@ package org.agentelf.model.functional;
 
 import org.agentelf.model.function.FunctionDeclarationLexer;
 import org.agentelf.model.function.FunctionDeclarationParser;
-import org.agentelf.type.ReferenceType;
-import org.agentelf.type.Type;
-import org.agentelf.type.TypeRepo;
+import org.agentelf.javatype.ReferenceType;
+import org.agentelf.javatype.JavaType;
+import org.agentelf.javatype.JavaTypeRepo;
 import org.antlr.v4.runtime.CharStream;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
@@ -15,15 +15,15 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-public class CreateFunctionTest {
+public class CreateFunctionModelTest {
 
-    private TypeRepo typeRepo;
+    private JavaTypeRepo typeRepo;
     private CreateFunction createFunction;
     private final String CURRENT_PACKAGE = "org.agentelf.test";
 
     @BeforeEach
     void setUp() {
-        typeRepo = mock(TypeRepo.class);
+        typeRepo = mock(JavaTypeRepo.class);
         createFunction = new CreateFunction(typeRepo, CURRENT_PACKAGE);
     }
 
@@ -36,11 +36,11 @@ public class CreateFunctionTest {
         FunctionDeclarationParser parser = new FunctionDeclarationParser(tokens);
 
         // Prepare mock type
-        Type mockType = mock(Type.class);
+        JavaType mockType = mock(JavaType.class);
         when(typeRepo.getForSimpleName(CURRENT_PACKAGE, "String")).thenReturn(mockType);
 
         // Execute
-        Type result = createFunction.visitType(parser.type());
+        JavaType result = createFunction.visitType(parser.type());
 
         // Verify
         assertNotNull(result);
@@ -58,7 +58,7 @@ public class CreateFunctionTest {
         FunctionDeclarationParser parser = new FunctionDeclarationParser(tokens);
 
         // Execute
-        Type result = createFunction.visitType(parser.type());
+        JavaType result = createFunction.visitType(parser.type());
 
         // Verify
         assertInstanceOf(ReferenceType.class, result);
@@ -76,14 +76,14 @@ public class CreateFunctionTest {
         CommonTokenStream tokens = new CommonTokenStream(lexer);
         FunctionDeclarationParser parser = new FunctionDeclarationParser(tokens);
 
-        Type mapType = mock(Type.class);
-        Type stringType = mock(Type.class);
+        JavaType mapType = mock(JavaType.class);
+        JavaType stringType = mock(JavaType.class);
 
         when(typeRepo.getForSimpleName(eq(CURRENT_PACKAGE), eq("Map"))).thenReturn(mapType);
         when(typeRepo.getForSimpleName(eq(CURRENT_PACKAGE), eq("String"))).thenReturn(stringType);
 
         // Execute
-        Type result = createFunction.visitType(parser.type());
+        JavaType result = createFunction.visitType(parser.type());
 
         // Verify
         verify(mapType).addGenerics(anyList());
@@ -99,11 +99,11 @@ public class CreateFunctionTest {
         CommonTokenStream tokens = new CommonTokenStream(lexer);
         FunctionDeclarationParser parser = new FunctionDeclarationParser(tokens);
 
-        Type intType = mock(Type.class);
+        JavaType intType = mock(JavaType.class);
         when(typeRepo.getForSimpleName(CURRENT_PACKAGE, "Integer")).thenReturn(intType);
 
         // Execute
-        Type result = createFunction.visitType(parser.type());
+        JavaType result = createFunction.visitType(parser.type());
 
         // Verify
         verify(intType).setIsArray();

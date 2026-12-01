@@ -1,7 +1,7 @@
 package org.agentelf.action;
 
 import org.agentelf.api.Action;
-import org.agentelf.model.type.TypeModel;
+import org.agentelf.model.typemodel.TypeModel;
 import org.agentelf.yaml.GenericParser;
 import org.springframework.stereotype.Component;
 

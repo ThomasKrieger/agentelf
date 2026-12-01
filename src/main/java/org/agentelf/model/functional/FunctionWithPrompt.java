@@ -1,16 +1,16 @@
 package org.agentelf.model.functional;
 
-import org.agentelf.model.function.Function;
+import org.agentelf.javatype.JavaTypeRepo;
+import org.agentelf.model.function.FunctionModel;
 import org.agentelf.model.function.FunctionDeclarationParser;
-import org.agentelf.type.TypeRepo;
 
 public record FunctionWithPrompt(String declaration,
                                  String prompt,
                                  String documentation) {
 
-    public Function toFunction(String defaultPackage, TypeRepo typeRepo) {
+    public FunctionModel toFunction(String defaultPackage, JavaTypeRepo typeRepo) {
         FunctionDeclarationParser parser = new ParserFactory().create(declaration);
-        Function.FunctionBuilder builder = new CreateFunction(typeRepo,defaultPackage).visitFunctionDeclaration(parser.functionDeclaration());
+        FunctionModel.FunctionModelBuilder builder = new CreateFunction(typeRepo,defaultPackage).visitFunctionDeclaration(parser.functionDeclaration());
         builder.prompt(prompt);
         builder.documentation(documentation);
         return builder.build();

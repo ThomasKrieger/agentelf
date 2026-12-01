@@ -5,9 +5,9 @@ import org.agentelf.CompareUtil;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.handle.TypeHandle;
 import org.agentelf.model.function.FunctionArgument;
-import org.agentelf.type.NativeType;
-import org.agentelf.type.ReferenceType;
-import org.agentelf.type.Type;
+import org.agentelf.javatype.NativeType;
+import org.agentelf.javatype.ReferenceType;
+import org.agentelf.javatype.JavaType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -16,10 +16,10 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 
-import static org.agentelf.type.NativeTypeEnum.INT;
+import static org.agentelf.javatype.NativeTypeEnum.INT;
 import static org.junit.jupiter.api.Assertions.*;
 
-class InterfaceBuilderTest {
+class InterfaceModelBuilderTest {
 
     private InterfaceBuilder interfaceBuilder;
 
@@ -40,7 +40,7 @@ class InterfaceBuilderTest {
 
     @Test
     void testAddAbstractMethod_EmptyArgumentsAndPrimitiveReturnType() throws IOException {
-        Type primitiveReturn = new NativeType(INT);
+        JavaType primitiveReturn = new NativeType(INT);
 
         interfaceBuilder.addAbstractMethod("compute", Collections.emptyList(), primitiveReturn);
         String result = interfaceBuilder.build();
@@ -52,7 +52,7 @@ class InterfaceBuilderTest {
     @Test
     void testAddAbstractMethod_WithReferenceReturnType() throws IOException {
         ReferenceTypeHandle returnHandle = new ReferenceTypeHandle("java.lang", "String");
-        Type refReturn = new ReferenceType("java.lang", "String");
+        JavaType refReturn = new ReferenceType("java.lang", "String");
 
         interfaceBuilder.addAbstractMethod("getText", null, refReturn);
         String result = interfaceBuilder.build();
@@ -65,10 +65,10 @@ class InterfaceBuilderTest {
     @Test
     void testAddMultipleAbstractMethods_DeduplicatesReferencedTypes() throws IOException {
         ReferenceTypeHandle sharedHandle = new ReferenceTypeHandle("org.shared", "SharedDto");
-        Type sharedType = new ReferenceType("org.shared", "SharedDto");
+        JavaType sharedType = new ReferenceType("org.shared", "SharedDto");
 
         ReferenceTypeHandle otherHandle = new ReferenceTypeHandle("org.other", "OtherResult");
-        Type otherType = new ReferenceType("org.other", "OtherResult");
+        JavaType otherType = new ReferenceType("org.other", "OtherResult");
 
         FunctionArgument arg = new FunctionArgument(sharedType, "input");
 

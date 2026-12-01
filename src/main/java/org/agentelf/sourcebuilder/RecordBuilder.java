@@ -8,7 +8,7 @@ import com.palantir.javapoet.TypeSpec.Builder;
 import lombok.Getter;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.model.function.FunctionArgument;
-import org.agentelf.type.Type;
+import org.agentelf.javatype.JavaType;
 
 import javax.lang.model.element.Modifier;
 import java.util.*;
@@ -28,14 +28,14 @@ public class RecordBuilder implements WithReferencedTypes, JavaTypeBuilder, Conc
     this.packageName = referenceTypeHandle.packageName();
   }
 
-  public void addField(Type type, String name) {
+  public void addField(JavaType type, String name) {
     type.toReferenceType().ifPresent(referenceType -> referencedTypes.add(referenceType.toHandle()));
     recordConstructor.addParameter( type.toJavapoet(), name);
   }
 
   public MethodBuilder addMethod(String name,
                                  List<FunctionArgument> boundArguments,
-                                 Type returnType) {
+                                 JavaType returnType) {
     MethodSpec.Builder methodBuilder = createMethodBuilder(name, boundArguments, returnType);
     pendingMethodBuilders.add(methodBuilder);
     return new MethodBuilder(methodBuilder,this);
@@ -63,7 +63,7 @@ public class RecordBuilder implements WithReferencedTypes, JavaTypeBuilder, Conc
   }
 
   private MethodSpec.Builder createMethodBuilder(String name, List<FunctionArgument> boundArguments,
-      Type returnType) {
+      JavaType returnType) {
     MethodSpec.Builder methodBuilder = MethodSpec.methodBuilder(name)
         .addModifiers(Modifier.PUBLIC);
     if (returnType != null) {
@@ -79,7 +79,7 @@ public class RecordBuilder implements WithReferencedTypes, JavaTypeBuilder, Conc
     return methodBuilder;
   }
 
-  private void addReferencedType(Type type) {
+  private void addReferencedType(JavaType type) {
     if (type != null && type.toHandle() instanceof ReferenceTypeHandle referenceTypeHandle) {
       referencedTypes.add(referenceTypeHandle);
     }

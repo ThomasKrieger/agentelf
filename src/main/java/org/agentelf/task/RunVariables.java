@@ -5,7 +5,7 @@ import lombok.EqualsAndHashCode;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.model.tosource.ToSourceModel;
 import org.agentelf.model.tosource.TypeToSource;
-import org.agentelf.type.TypeRepo;
+import org.agentelf.javatype.JavaTypeRepo;
 import org.agentelf.yaml.TaskDescription;
 
 import java.util.List;
@@ -22,7 +22,7 @@ public class RunVariables extends TaskOrRunVariables {
     private Object model;
     private TypeToSource currentType;
 
-    private TypeRepo typeRepo;
+    private JavaTypeRepo typeRepo;
     private ToSourceModel toSourceModel;
 
     private Set<ReferenceTypeHandle> processedTypes;

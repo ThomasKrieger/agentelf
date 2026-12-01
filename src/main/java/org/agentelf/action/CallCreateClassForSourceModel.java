@@ -11,7 +11,7 @@ import org.agentelf.model.tosource.TypeToSource;
 import org.agentelf.mustache.ApplyTemplate;
 import org.agentelf.task.RunVariables;
 import org.agentelf.task.task.Task;
-import org.agentelf.type.TypeRepo;
+import org.agentelf.javatype.JavaTypeRepo;
 import org.agentelf.yaml.TaskAndActionFactory;
 import org.agentelf.yaml.TaskDescription;
 import org.springframework.stereotype.Component;
@@ -31,7 +31,7 @@ public class CallCreateClassForSourceModel {
     @Action(arguments = {"toSourceModel", "taskMap", "typeRepo"})
     public void callCreateClassForSourceModel(ToSourceModel toSourceModel,
                                             Map<String, TaskDescription> taskMap,
-                                            TypeRepo typeRepo) throws Exception {
+                                            JavaTypeRepo typeRepo) throws Exception {
 
         for (ReferenceTypeHandle handle : toSourceModel.getAllTypeHandles()) {
             TypeToSource type = toSourceModel.getType(handle);

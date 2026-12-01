@@ -1,4 +1,4 @@
-package org.agentelf.type;
+package org.agentelf.javatype;
 
 import com.palantir.javapoet.ArrayTypeName;
 import com.palantir.javapoet.TypeName;
@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Optional;
 
 @EqualsAndHashCode
-public class NativeType implements Type, TypeHandle {
+public class NativeType implements JavaType, TypeHandle {
 
     private final NativeTypeEnum nativeTypeEnum;
     private boolean isArray;
@@ -42,7 +42,7 @@ public class NativeType implements Type, TypeHandle {
     }
 
     @Override
-    public void addGenerics(List<Type> generics) {
+    public void addGenerics(List<JavaType> generics) {
         throw new RuntimeException("should not be called");
     }
 

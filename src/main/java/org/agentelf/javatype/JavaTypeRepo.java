@@ -1,4 +1,4 @@
-package org.agentelf.type;
+package org.agentelf.javatype;
 
 import lombok.Getter;
 import org.agentelf.handle.ReferenceTypeHandle;
@@ -10,12 +10,12 @@ import java.util.Set;
  * lookup of full qualified names from single names
  * lookup of a java source file based on a fully qualified name
  */
-public class TypeRepo {
+public class JavaTypeRepo {
 
     @Getter
     private final ReferenceTypeRepo referenceTypeRepo = new ReferenceTypeRepo();
 
-    public Type getForSimpleName(String currentPackage, String name) {
+    public JavaType getForSimpleName(String currentPackage, String name) {
         try{
             if(name.equals(name.toLowerCase())) {
                 return NativeType.of(name);

@@ -2,13 +2,13 @@ package org.agentelf.model.functional;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import org.agentelf.handle.ReferenceTypeHandle;
+import org.agentelf.javatype.JavaTypeRepo;
 import org.agentelf.model.AgentelfModel;
 import org.agentelf.model.ModelTypeToJavapoetType;
 import org.agentelf.model.tosource.ToSourceModel;
 import org.agentelf.sourcebuilder.JavaTypeBuilder;
 import org.agentelf.sourcebuilder.SourceBuilder;
-import org.agentelf.type.ReferenceTypeRepo;
-import org.agentelf.type.TypeRepo;
+import org.agentelf.javatype.ReferenceTypeRepo;
 
 import java.io.IOException;
 import java.util.HashSet;
@@ -44,7 +44,7 @@ public record FunctionalModel(String type,
 
     }
 
-    public void addPromptAndFunctionsOrMethodsToSourceModel(TypeRepo typeRepo, ToSourceModel model) throws IOException {
+    public void addPromptAndFunctionsOrMethodsToSourceModel(JavaTypeRepo typeRepo, ToSourceModel model) throws IOException {
         if(functions != null) {
             for(FunctionWithPrompt function : functions) {
                 function.toFunction(packageName,typeRepo).addAsFunction(model);

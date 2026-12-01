@@ -1,4 +1,4 @@
-package org.agentelf.type;
+package org.agentelf.javatype;
 
 import com.github.javaparser.ParserConfiguration;
 import com.github.javaparser.StaticJavaParser;
@@ -8,8 +8,8 @@ import org.agentelf.graph.MethodsToBeImplemented;
 import org.agentelf.handle.MethodHandle;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.model.function.MethodWithPrompt;
-import org.agentelf.type.referencetypedescription.FromSource;
-import org.agentelf.type.referencetypedescription.ReferenceTypeDescription;
+import org.agentelf.javatype.referencetypedescription.FromSource;
+import org.agentelf.javatype.referencetypedescription.ReferenceTypeDescription;
 import sootup.java.core.JavaSootClass;
 
 import java.util.HashMap;

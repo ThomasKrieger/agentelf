@@ -1,44 +1,44 @@
-package org.agentelf.model.type;
+package org.agentelf.model.typemodel;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import org.agentelf.javatype.JavaTypeRepo;
 import org.agentelf.model.AgentelfModel;
 import org.agentelf.model.ModelTypeToJavapoetType;
 import org.agentelf.model.tosource.ToSourceModel;
 import org.agentelf.sourcebuilder.SourceBuilder;
-import org.agentelf.type.ReferenceTypeRepo;
-import org.agentelf.type.TypeRepo;
+import org.agentelf.javatype.ReferenceTypeRepo;
 
 import java.io.IOException;
 import java.util.List;
 
 public record TypeModel(String type,
                         @JsonProperty("package") String packageName,
-                        List<Interface> interfaces,
-                        List<Class> classes) implements AgentelfModel {
+                        List<InterfaceModel> interfaces,
+                        List<ClassModel> classes) implements AgentelfModel {
 
     public void addToBuilder(SourceBuilder sourceBuilder,
                              ModelTypeToJavapoetType modelTypeToJavapoetType) {
         if(classes != null) {
-            for(Class aClass : classes) {
-                aClass.addToBuilder(packageName,sourceBuilder, modelTypeToJavapoetType);
+            for(ClassModel aClassModel : classes) {
+                aClassModel.addToBuilder(packageName,sourceBuilder, modelTypeToJavapoetType);
             }
         }
         if(interfaces != null) {
-            for(Interface anInterface : interfaces) {
-                anInterface.addToBuilder(packageName,sourceBuilder, modelTypeToJavapoetType);
+            for(InterfaceModel anInterfaceModel : interfaces) {
+                anInterfaceModel.addToBuilder(packageName,sourceBuilder, modelTypeToJavapoetType);
             }
         }
     }
 
-    public void addPromptAndFunctionsOrMethodsToSourceModel(TypeRepo typeRepo, ToSourceModel model) throws IOException {
+    public void addPromptAndFunctionsOrMethodsToSourceModel(JavaTypeRepo typeRepo, ToSourceModel model) throws IOException {
         if(classes != null) {
-            for(Class aClass : classes) {
-                aClass.addPromptAndMethodsToSourceModel(packageName, typeRepo, model);
+            for(ClassModel aClassModel : classes) {
+                aClassModel.addPromptAndMethodsToSourceModel(packageName, typeRepo, model);
             }
         }
         if(interfaces != null) {
-            for(Interface anInterface : interfaces) {
-                anInterface.addPromptAndMethodsToSourceModel(packageName, typeRepo, model);
+            for(InterfaceModel anInterfaceModel : interfaces) {
+                anInterfaceModel.addPromptAndMethodsToSourceModel(packageName, typeRepo, model);
             }
         }
     }

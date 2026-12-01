@@ -5,7 +5,7 @@ import com.palantir.javapoet.TypeSpec.Builder;
 import lombok.Getter;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.model.function.FunctionArgument;
-import org.agentelf.type.Type;
+import org.agentelf.javatype.JavaType;
 
 import javax.lang.model.element.Modifier;
 import java.util.*;
@@ -26,7 +26,7 @@ public class ClassBuilder implements WithReferencedTypes, JavaTypeBuilder, Concr
     this.packageName = referenceTypeHandle.packageName();
   }
 
-  public void addField(Type type, String name) {
+  public void addField(JavaType type, String name) {
     type.toReferenceType().ifPresent(referenceType -> referencedTypes.add(referenceType.toHandle()));
     FieldSpec field = FieldSpec.builder(
             type.toJavapoet(), name, Modifier.PRIVATE).build();
@@ -36,7 +36,7 @@ public class ClassBuilder implements WithReferencedTypes, JavaTypeBuilder, Concr
 
   public MethodBuilder addMethod(String name,
                                  List<FunctionArgument> boundArguments,
-                                 Type returnType) {
+                                 JavaType returnType) {
     MethodSpec.Builder methodBuilder = createMethodBuilder(name, boundArguments, returnType);
     pendingMethodBuilders.add(methodBuilder);
     return new MethodBuilder(methodBuilder,this);
@@ -77,7 +77,7 @@ public class ClassBuilder implements WithReferencedTypes, JavaTypeBuilder, Concr
   }
 
   private MethodSpec.Builder createMethodBuilder(String name, List<FunctionArgument> boundArguments,
-      Type returnType) {
+      JavaType returnType) {
     MethodSpec.Builder methodBuilder = MethodSpec.methodBuilder(name)
         .addModifiers(Modifier.PUBLIC);
     if (returnType != null) {
@@ -93,7 +93,7 @@ public class ClassBuilder implements WithReferencedTypes, JavaTypeBuilder, Concr
     return methodBuilder;
   }
 
-  private void addReferencedType(Type type) {
+  private void addReferencedType(JavaType type) {
     if (type != null && type.toHandle() instanceof ReferenceTypeHandle referenceTypeHandle) {
       referencedTypes.add(referenceTypeHandle);
     }

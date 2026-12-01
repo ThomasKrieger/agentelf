@@ -1,4 +1,4 @@
-package org.agentelf.type;
+package org.agentelf.javatype;
 
 import com.palantir.javapoet.TypeName;
 import lombok.Getter;

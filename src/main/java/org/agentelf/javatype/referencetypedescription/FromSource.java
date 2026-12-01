@@ -1,5 +1,5 @@
 
-package org.agentelf.type.referencetypedescription;
+package org.agentelf.javatype.referencetypedescription;
 
 import com.github.javaparser.ast.CompilationUnit;
 import lombok.Getter;
@@ -72,7 +72,7 @@ public class FromSource implements ReferenceTypeDescription {
             addType(result, interfaceType);
         }
 
-        // Class annotations
+        // ClassModel annotations
         for (AnnotationUsage annotation : javaSootClass.getAnnotations()) {
             addAnnotation(result, annotation);
         }

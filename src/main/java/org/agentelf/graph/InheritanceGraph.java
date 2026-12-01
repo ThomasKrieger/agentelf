@@ -2,7 +2,7 @@ package org.agentelf.graph;
 
 
 import org.agentelf.handle.ReferenceTypeHandle;
-import org.agentelf.type.ReferenceTypeRepo;
+import org.agentelf.javatype.ReferenceTypeRepo;
 import org.jgrapht.Graph;
 import org.jgrapht.graph.DefaultEdge;
 import org.jgrapht.graph.DirectedAcyclicGraph;

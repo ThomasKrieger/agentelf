@@ -2,7 +2,7 @@ package org.agentelf.model.function;
 
 import org.agentelf.sourcebuilder.JavaTypeBuilder;
 import org.agentelf.sourcebuilder.MethodBuilder;
-import org.agentelf.type.Type;
+import org.agentelf.javatype.JavaType;
 
 import java.util.List;
 
@@ -10,7 +10,7 @@ public record MethodWithPrompt(String name,
                                String prompt,
                                String documentation,
                                List<FunctionArgument> arguments,
-                               Type returnType) {
+                               JavaType returnType) {
 
     public void addToBuilder(JavaTypeBuilder typeSpecBuilder,
                              java.util.function.Function<String,String> processPrompt) {

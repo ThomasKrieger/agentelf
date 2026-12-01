@@ -7,7 +7,7 @@ import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.model.function.MethodWithPrompt;
 import org.agentelf.model.tosource.ToSourceModel;
 import org.agentelf.model.tosource.TypeToSource;
-import org.agentelf.type.TypeRepo;
+import org.agentelf.javatype.JavaTypeRepo;
 import org.agentelf.yaml.TaskDescription;
 import org.springframework.stereotype.Component;
 
@@ -22,7 +22,7 @@ public class SaveToSourceModel {
     @Action(arguments = {"toSourceModel", "taskMap", "typeRepo"})
     public void saveToSourceModel(ToSourceModel toSourceModel,
                                   Map<String, TaskDescription> taskMap,
-                                  TypeRepo typeRepo) throws Exception {
+                                  JavaTypeRepo typeRepo) throws Exception {
         for (ReferenceTypeHandle handle : toSourceModel.getAllTypeHandles()) {
             TypeToSource type = toSourceModel.getType(handle);
             Map<MethodHandle, MethodWithPrompt> allMethods = type.getAllMethodsToBeImplemented(typeRepo.getReferenceTypeRepo());

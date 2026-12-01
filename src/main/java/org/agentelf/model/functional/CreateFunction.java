@@ -1,12 +1,12 @@
 package org.agentelf.model.functional;
 
 import lombok.AllArgsConstructor;
-import org.agentelf.model.function.Function;
+import org.agentelf.javatype.JavaTypeRepo;
+import org.agentelf.model.function.FunctionModel;
 import org.agentelf.model.function.FunctionArgument;
 import org.agentelf.model.function.FunctionDeclarationParser;
-import org.agentelf.type.ReferenceType;
-import org.agentelf.type.Type;
-import org.agentelf.type.TypeRepo;
+import org.agentelf.javatype.ReferenceType;
+import org.agentelf.javatype.JavaType;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -15,17 +15,17 @@ import java.util.List;
 @AllArgsConstructor
 public class CreateFunction {
 
-    private final TypeRepo typeRepo;
+    private final JavaTypeRepo typeRepo;
     private final String currentPackage;
 
-    public Function.FunctionBuilder visitFunctionDeclaration(
+    public FunctionModel.FunctionModelBuilder visitFunctionDeclaration(
             FunctionDeclarationParser.FunctionDeclarationContext ctx) {
         String functionName = ctx.IDENTIFIER().getText();
         List<FunctionArgument> arguments =
                 ctx.argumentList() == null
                         ? List.of()
                         : visitArgumentListInternal(ctx.argumentList());
-        return Function.builder()
+        return FunctionModel.builder()
                 .name(functionName)
                 .arguments(arguments)
                 .returnType(visitType(ctx.type()));
@@ -46,7 +46,7 @@ public class CreateFunction {
             FunctionDeclarationParser.ArgumentContext ctx) {
 
         if (ctx.IDENTIFIER() == null) {
-            Type type = visitType(ctx.type());
+            JavaType type = visitType(ctx.type());
             return FunctionArgument.builder()
                     .type(type)
                     .name(firstCharToLowerCase(type.simpleName()))
@@ -58,8 +58,8 @@ public class CreateFunction {
                 .build();
     }
 
-    public Type visitType(FunctionDeclarationParser.TypeContext typeContext) {
-        Type type;
+    public JavaType visitType(FunctionDeclarationParser.TypeContext typeContext) {
+        JavaType type;
         if(typeContext.package_() == null) {
             type = typeRepo.getForSimpleName(currentPackage, typeContext.IDENTIFIER().getText());
         } else {
@@ -68,7 +68,7 @@ public class CreateFunction {
                     typeContext.IDENTIFIER().getText());
         }
         if(typeContext.generic() != null) {
-            List<Type> generics = new LinkedList<>();
+            List<JavaType> generics = new LinkedList<>();
             for(FunctionDeclarationParser.TypeContext generic : typeContext.generic().type()) {
                 generics.add(visitType(generic));
             }

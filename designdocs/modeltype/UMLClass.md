@@ -46,7 +46,7 @@ and relations between classes
 through calculation decison between class/interface
 
 models the structure of nouns and objects no verbs
-allows modeling of different concepts not like adt which is related to one aClass of variation
+allows modeling of different concepts not like adt which is related to one aClassModel of variation
 
 additive not like adt whiche are closed
 open world assumption

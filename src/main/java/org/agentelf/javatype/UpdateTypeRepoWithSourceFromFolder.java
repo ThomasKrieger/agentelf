@@ -1,4 +1,4 @@
-package org.agentelf.type;
+package org.agentelf.javatype;
 
 import com.github.javaparser.ParserConfiguration;
 import com.github.javaparser.StaticJavaParser;
@@ -6,8 +6,8 @@ import com.github.javaparser.ast.CompilationUnit;
 import com.github.javaparser.ast.body.TypeDeclaration;
 import com.github.javaparser.ast.nodeTypes.NodeWithName;
 import org.agentelf.handle.ReferenceTypeHandle;
-import org.agentelf.type.referencetypedescription.FromSource;
-import org.agentelf.type.referencetypedescription.ReferenceTypeDescription;
+import org.agentelf.javatype.referencetypedescription.FromSource;
+import org.agentelf.javatype.referencetypedescription.ReferenceTypeDescription;
 
 import java.io.IOException;
 import java.nio.file.Files;

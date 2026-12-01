@@ -3,9 +3,9 @@ package org.agentelf.sourcebuilder;
 import org.agentelf.CompareUtil;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.model.function.FunctionArgument;
-import org.agentelf.type.NativeType;
-import org.agentelf.type.ReferenceType;
-import org.agentelf.type.Type;
+import org.agentelf.javatype.NativeType;
+import org.agentelf.javatype.ReferenceType;
+import org.agentelf.javatype.JavaType;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -13,10 +13,10 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 
-import static org.agentelf.type.NativeTypeEnum.INT;
+import static org.agentelf.javatype.NativeTypeEnum.INT;
 import static org.junit.jupiter.api.Assertions.*;
 
-class ClassBuilderTest {
+class ClassModelBuilderTest {
 
     @Test
     void buildWithNoMethodsReturnsEmptyClassAndNoReferencedTypes() throws IOException {
@@ -41,7 +41,7 @@ class ClassBuilderTest {
     @Test
     void addMethodWithEmptyArgumentsAndNonReferenceReturnTypeDoesNotCollectReferencedTypes() throws IOException {
         ClassBuilder classBuilder = new ClassBuilder(new ReferenceTypeHandle("sample" , "SampleClassInt"));
-        Type intType = new NativeType(INT);
+        JavaType intType = new NativeType(INT);
 
         MethodBuilder bodyBuilder = classBuilder.addMethod("getCount", Collections.emptyList(), intType);
         assertNotNull(bodyBuilder);
@@ -57,9 +57,9 @@ class ClassBuilderTest {
         ClassBuilder classBuilder = new ClassBuilder(new ReferenceTypeHandle("sample" , "SampleClassObjects"));
         ReferenceTypeHandle stringHandle = new ReferenceTypeHandle("java.lang", "String");
         ReferenceTypeHandle listHandle = new ReferenceTypeHandle("java.util", "List");
-        Type stringType = new ReferenceType("java.lang", "String");
-        Type listType = new ReferenceType("java.util", "List");
-        Type intType =  new NativeType(INT);
+        JavaType stringType = new ReferenceType("java.lang", "String");
+        JavaType listType = new ReferenceType("java.util", "List");
+        JavaType intType =  new NativeType(INT);
 
         List<FunctionArgument> arguments = List.of(
                 FunctionArgument.builder().type(listType).name("items").build(),
@@ -78,7 +78,7 @@ class ClassBuilderTest {
     @Test
     void addIntField() throws IOException {
         ClassBuilder classBuilder = new ClassBuilder(new ReferenceTypeHandle("sample" , "SampleClassFieldInt"));
-        Type intType = new NativeType(INT);
+        JavaType intType = new NativeType(INT);
 
         classBuilder.addField(intType , "myIntField" );
 
@@ -92,7 +92,7 @@ class ClassBuilderTest {
     void addObjectField() throws IOException {
         ClassBuilder classBuilder = new ClassBuilder(new ReferenceTypeHandle("sample" , "SampleClassFieldString"));
         ReferenceTypeHandle stringHandle = new ReferenceTypeHandle("java.lang", "String");
-        Type stringType =new ReferenceType("java.lang", "String");
+        JavaType stringType =new ReferenceType("java.lang", "String");
 
         classBuilder.addField(stringType , "myStringield" );
 

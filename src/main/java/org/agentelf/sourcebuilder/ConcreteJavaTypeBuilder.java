@@ -1,13 +1,13 @@
 package org.agentelf.sourcebuilder;
 
 import org.agentelf.model.function.FunctionArgument;
-import org.agentelf.type.Type;
+import org.agentelf.javatype.JavaType;
 
 import java.util.List;
 
 public interface ConcreteJavaTypeBuilder {
 
-    void addField(Type type, String name);
-    MethodBuilder addMethod(String name, List<FunctionArgument> boundArguments, Type returnType);
+    void addField(JavaType type, String name);
+    MethodBuilder addMethod(String name, List<FunctionArgument> boundArguments, JavaType returnType);
 
 }

@@ -1,33 +1,25 @@
-package org.agentelf.model.type;
+package org.agentelf.model.typemodel;
 
 import org.agentelf.handle.ReferenceTypeHandle;
-import org.agentelf.model.FieldDeclaration;
 import org.agentelf.model.ModelTypeToJavapoetType;
 import org.agentelf.model.tosource.ToSourceModel;
-import org.agentelf.sourcebuilder.ClassBuilder;
 import org.agentelf.sourcebuilder.SourceBuilder;
-import org.agentelf.type.TypeRepo;
+import org.agentelf.javatype.JavaTypeRepo;
 
 import java.io.IOException;
 import java.util.List;
 
-public record Class(String name,
-                    String prompt,
-                    List<FieldDeclaration> fields,
-                    List<TypeMethod> methods) implements ModelType {
+public record InterfaceModel(String name,
+                             String prompt,
+                             List<TypeMethod> methods) implements ModelType  {
 
     public void addToBuilder(String packageName,
                              SourceBuilder sourceBuilder,
                              ModelTypeToJavapoetType modelTypeToJavapoetType) {
-        ClassBuilder typeBuilder = sourceBuilder.newClass(packageName, name);
-        if (fields != null) {
-            for (FieldDeclaration field : fields) {
-                field.addToBuilder(packageName, typeBuilder, modelTypeToJavapoetType);
-            }
-        }
+        sourceBuilder.newInterface(packageName, name);
     }
 
-    public void addPromptAndMethodsToSourceModel(String packageName, TypeRepo typeRepo, ToSourceModel model) throws IOException {
+    public void addPromptAndMethodsToSourceModel(String packageName, JavaTypeRepo typeRepo, ToSourceModel model) throws IOException {
         if (methods != null) {
             for (TypeMethod method : methods) {
                 method.addToSourceModelType(packageName, name, typeRepo, model);

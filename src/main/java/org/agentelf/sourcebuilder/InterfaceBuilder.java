@@ -8,7 +8,7 @@ import com.palantir.javapoet.TypeSpec.Builder;
 import lombok.Getter;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.model.function.FunctionArgument;
-import org.agentelf.type.Type;
+import org.agentelf.javatype.JavaType;
 
 import javax.lang.model.element.Modifier;
 import java.util.*;
@@ -28,7 +28,7 @@ public class InterfaceBuilder implements WithReferencedTypes, JavaTypeBuilder {
   }
 
   public AbstractMethodBuilder addAbstractMethod(String name, List<FunctionArgument> boundArguments,
-      Type returnType) {
+      JavaType returnType) {
     MethodSpec.Builder methodBuilder = MethodSpec.methodBuilder(name)
         .addModifiers(Modifier.PUBLIC, Modifier.ABSTRACT);
     if (boundArguments != null) {

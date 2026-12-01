@@ -1,9 +1,9 @@
 
 package org.agentelf.model.functional;
 
-import org.agentelf.model.function.Function;
-import org.agentelf.type.Type;
-import org.agentelf.type.TypeRepo;
+import org.agentelf.model.function.FunctionModel;
+import org.agentelf.javatype.JavaType;
+import org.agentelf.javatype.JavaTypeRepo;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -20,19 +20,19 @@ import static org.mockito.Mockito.when;
  * Unit tests for FunctionWithPrompt covering various edge cases of the DSL parsing
  * and object construction.
  */
-class FunctionWithPromptTest {
+class FunctionModelWithPromptTest {
 
     @Mock
-    private TypeRepo typeRepo;
+    private JavaTypeRepo typeRepo;
 
     @Mock
-    private Type mockTypeInt;
+    private JavaType mockTypeInt;
 
     @Mock
-    private Type mockTypeString;
+    private JavaType mockTypeString;
 
     @Mock
-    private Type mockTypeVoid;
+    private JavaType mockTypeVoid;
 
     private final String defaultPackage = "com.example.test";
 
@@ -56,7 +56,7 @@ class FunctionWithPromptTest {
         String doc = "Returns the integer sum of a and b";
 
         FunctionWithPrompt functional = new FunctionWithPrompt(declaration, prompt, doc);
-        Function result = functional.toFunction(defaultPackage, typeRepo);
+        FunctionModel result = functional.toFunction(defaultPackage, typeRepo);
 
         assertNotNull(result);
         assertEquals("calculateSum", result.name());
@@ -73,13 +73,13 @@ class FunctionWithPromptTest {
     }
 
     @Test
-    @DisplayName("Test short-form argument (Class only) mapping")
+    @DisplayName("Test short-form argument (ClassModel only) mapping")
     void testToFunction_ShortFormArguments() {
-        // In the grammar, IDENTIFIER without COLON results in name being lowercase of Class
+        // In the grammar, IDENTIFIER without COLON results in name being lowercase of ClassModel
         String declaration = "Void process(String)";
         
         FunctionWithPrompt functional = new FunctionWithPrompt(declaration, "p", "d");
-        Function result = functional.toFunction(defaultPackage, typeRepo);
+        FunctionModel result = functional.toFunction(defaultPackage, typeRepo);
 
         assertEquals(1, result.arguments().size());
         // Logic: Character.toLowerCase(String.charAt(0)) + "tring" -> "string"
@@ -93,7 +93,7 @@ class FunctionWithPromptTest {
         String declaration = "Void ping()";
         
         FunctionWithPrompt functional = new FunctionWithPrompt(declaration, null, null);
-        Function result = functional.toFunction(defaultPackage, typeRepo);
+        FunctionModel result = functional.toFunction(defaultPackage, typeRepo);
 
         assertEquals("ping", result.name());
         assertTrue(result.arguments().isEmpty());
@@ -108,7 +108,7 @@ class FunctionWithPromptTest {
         String declaration = " Int  spacedFunc  ( String  input )  ";
         
         FunctionWithPrompt functional = new FunctionWithPrompt(declaration, "", "");
-        Function result = functional.toFunction(defaultPackage, typeRepo);
+        FunctionModel result = functional.toFunction(defaultPackage, typeRepo);
 
         assertEquals("spacedFunc", result.name());
         assertEquals(1, result.arguments().size());
@@ -125,7 +125,7 @@ class FunctionWithPromptTest {
         String declaration = "Int _internal_99(My_Type_2 val_1) : ";
         
         FunctionWithPrompt functional = new FunctionWithPrompt(declaration, "p", "d");
-        Function result = functional.toFunction(defaultPackage, typeRepo);
+        FunctionModel result = functional.toFunction(defaultPackage, typeRepo);
 
         assertEquals("_internal_99", result.name());
         assertEquals("val_1", result.arguments().get(0).name());
@@ -138,14 +138,14 @@ class FunctionWithPromptTest {
         String declaration = "Void test()";
         FunctionWithPrompt functional = new FunctionWithPrompt(declaration, "", "");
         
-        Function result = functional.toFunction(defaultPackage, typeRepo);
+        FunctionModel result = functional.toFunction(defaultPackage, typeRepo);
         
         assertEquals("", result.prompt());
         assertEquals("", result.documentation());
     }
 
     @Test
-    @DisplayName("Test that the correct package is passed to TypeRepo")
+    @DisplayName("Test that the correct package is passed to JavaTypeRepo")
     void testToFunction_PackageResolution() {
         String specificPackage = "org.agentelf.custom";
         String declaration = "Int fn()";

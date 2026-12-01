@@ -1,4 +1,4 @@
-package org.agentelf.type.referencetypedescription;
+package org.agentelf.javatype.referencetypedescription;
 
 import com.github.javaparser.ast.CompilationUnit;
 import org.agentelf.graph.MethodsToBeImplemented;

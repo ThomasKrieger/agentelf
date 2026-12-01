@@ -1,4 +1,4 @@
-package org.agentelf.model.type;
+package org.agentelf.model.typemodel;
 
 import org.agentelf.handle.ReferenceTypeHandle;
 

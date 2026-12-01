@@ -1,4 +1,4 @@
-package org.agentelf.type;
+package org.agentelf.javatype;
 
 import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ClassInfo;

@@ -5,10 +5,10 @@ import com.github.javaparser.ast.nodeTypes.NodeWithName;
 import org.agentelf.api.Action;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.javaparser.JavaParserWrapper;
-import org.agentelf.type.ReferenceTypeRepo;
-import org.agentelf.type.TypeRepo;
-import org.agentelf.type.UpdateTypeRepoWithClassesFromRuntime;
-import org.agentelf.type.referencetypedescription.FromSource;
+import org.agentelf.javatype.ReferenceTypeRepo;
+import org.agentelf.javatype.JavaTypeRepo;
+import org.agentelf.javatype.UpdateTypeRepoWithClassesFromRuntime;
+import org.agentelf.javatype.referencetypedescription.FromSource;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import sootup.core.model.SourceType;
@@ -40,7 +40,7 @@ public class LoadSourceAndClassFolder {
     }
 
     @Action(arguments = {"typeRepo"})
-    public void loadSourceAndClassFolder(TypeRepo typeRepo) throws IOException {
+    public void loadSourceAndClassFolder(JavaTypeRepo typeRepo) throws IOException {
         JavaParserWrapper javaParserWrapper = new JavaParserWrapper();
         processSrc(sourceMainDir,javaParserWrapper,typeRepo.getReferenceTypeRepo());
         processSrc(sourceTestDir,javaParserWrapper,typeRepo.getReferenceTypeRepo());

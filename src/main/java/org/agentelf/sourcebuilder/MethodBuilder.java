@@ -5,7 +5,7 @@ import com.palantir.javapoet.AnnotationSpec;
 import com.palantir.javapoet.ClassName;
 import com.palantir.javapoet.MethodSpec;
 import com.palantir.javapoet.MethodSpec.Builder;
-import org.agentelf.type.ReferenceType;
+import org.agentelf.javatype.ReferenceType;
 
 import java.util.ArrayList;
 import java.util.List;

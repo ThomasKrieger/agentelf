@@ -264,7 +264,7 @@ modules/components
 einsatz von ontology und uml diagrammen klären
 
 
-to do static and not bound in org.agentelf.model.function.Function
+to do static and not bound in org.agentelf.model.function.FunctionModel
 
 
 

@@ -9,8 +9,8 @@ import org.agentelf.javaparser.CompilationUnitWrapper;
 import org.agentelf.javaparser.JavaParserWrapper;
 import org.agentelf.model.function.MethodWithPrompt;
 import org.agentelf.sourcebuilder.JavaTypeBuilder;
-import org.agentelf.type.ReferenceTypeRepo;
-import org.agentelf.type.referencetypedescription.ReferenceTypeDescription;
+import org.agentelf.javatype.ReferenceTypeRepo;
+import org.agentelf.javatype.referencetypedescription.ReferenceTypeDescription;
 import sootup.java.core.JavaSootClass;
 
 import java.io.IOException;

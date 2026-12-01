@@ -1,6 +1,4 @@
-rename Function to FunctionModel
-and also method ...
-rename type...
+withDecalarated method bie interface und test
 
 Test für AgentelfModelToSourceModel
 SaveToSourceModel
@@ -415,7 +413,7 @@ Annotations
 implements
 später state machine/buider über stereotyp -> benötigt method stereotypes 
 wenn state machine
-macht aClass modell mit interfaces und classes... wirklich sinn?
+macht aClassModel modell mit interfaces und classes... wirklich sinn?
 behandlung von abstract class und class extends class:
 wahrscheinlich später bie refactoring benötigt?
 erstmal weglassen
@@ -480,7 +478,7 @@ calculteType Action
 createPrompt Action
 
 
-uml aClass diagram um struktur/verantwortungen zu dokumentieren
+uml aClassModel diagram um struktur/verantwortungen zu dokumentieren
 wie einzelne klassen definieren:
 state diagram
 ... offen/klären
@@ -527,7 +525,7 @@ include/uses bei modellen
 
 
 offen: wie einzelne klassen spzefizieren?
-komplexe klassen vs uml aClass modell
+komplexe klassen vs uml aClassModel modell
 + inside/outside?
 
 
@@ -610,8 +608,8 @@ alternativen:
    erzeugen (adt, builder) -> testModelToSource / ermöglicht auch tdd?
    kann ergänzt werden um sourceToTestModel
 what to specify what to let open
-depends on the aClass of class to be tested
-and the aClass of test
+depends on the aClassModel of class to be tested
+and the aClassModel of test
 variations dokumentieren
 where to specify
 not so much about function calls but data generation
@@ -648,7 +646,7 @@ auch für mocks
 
 prompt builder
 Context Builder
-incopapation to class builder (aClass builder)
+incopapation to class builder (aClassModel builder)
 currently scope method
 later method parts
 could be that is is better to add it directyl inside/before the method
@@ -965,7 +963,7 @@ unbekannte Klassen
 zusätzliche Dateien
 Template für Test
 n schritte
-algebraic data aClass
+algebraic data aClassModel
 functionales modell
 oder activity diagramm
 einschränken so dass nur eine methode/klasse erzeugt wird
@@ -1076,7 +1074,7 @@ z.B. activity <-> name
 types to source for llm
 import statements auswerten und diese hinzufügen
 bei CompilationUnitWrapper jeweils den haupt namen
-um main aClass zu bestimmen
+um main aClassModel zu bestimmen
 
 filter abhängig ob von source oder adt, anderes modell
 bzw existing ist ja bekann sollte keineneuen klassen und methoden von aussen hinzukommen
@@ -1300,7 +1298,7 @@ benötigte actions auflisten
 support for arrays
 
 test modell
-interface/abstract data aClass modell/modul
+interface/abstract data aClassModel modell/modul
 simple class vs complex modul
 
 TypeRepo -> defaultPackage
@@ -1318,7 +1316,7 @@ stereotypes
 tosource design
 
 no test/ art der unit tests über stereotypes
-aClass/aClass resolution/
+aClassModel/aClassModel resolution/
 opoen stereotypes in classes/tags (meta data?)
 commands?
 
@@ -1340,7 +1338,7 @@ function definition:
     prompt
 adt?
 auflösung (bestimmung function, welche methoden für welche klassen)
-aClass repo
+aClassModel repo
 
 existing/source code -> tosource model
 vielleicht mit prompt annotation
@@ -1374,7 +1372,7 @@ away
 for resolution 
 
 
-aClass zu abstract aClass (generischer)
+aClassModel zu abstract aClassModel (generischer)
 auch für module allerdings hier internal/external
 
 
@@ -1428,9 +1426,9 @@ abstractions, views as function?
 
 wahrscheinlich wird implementClass am anfang recht häufig benutzt?
 prompt über annotation
-alternative zu aClass model
+alternative zu aClassModel model
 prompt über annotation
-wie aClass model erweitern, verbessern?
+wie aClassModel model erweitern, verbessern?
 wenn man mit uml diagramm startet direkt classes erzeugen
 welche fragen bei types nicht beantworten?
 oder besser abstract data types?
@@ -1550,7 +1548,7 @@ oder deka bank cucumber zu erzeugen
 
 
 
-vielleicht source block für aClass -> mit java parser parsen
+vielleicht source block für aClassModel -> mit java parser parsen
 und daraus tosource erzeugen
 für arbitrary constructor...
 source übernehmen
@@ -1569,20 +1567,20 @@ erst bei update refactoren mehrere modelle notwendig
 Type -> Source
     1) hinzufügen existing classes
 TypeRepo -> ReferenceTypeRepo
-if not a primitive aClass
+if not a primitive aClassModel
 TypeRepo manuell
 ReferenceTypeRepo manuell
 InitializeReferenceTypeRepo (Action)
-generieren über aClass
+generieren über aClassModel
     3) prompt templates (search)
     5) inheritance
     wir können hier auch functions erzeugen (selbe technik wie bei functions und activity)
     interesting for example for visitor -> ADT
-erweitern aClass:
+erweitern aClassModel:
     zwei arten von methoden
       1) von llm generieren
       2) nicht von llm generieren da existing oder generiert über rule based mechanism
-This aClass of method:
+This aClassModel of method:
 public SaveClass(FileOutput fileOutput, @Value("${src-main}") Path targetDir) {
 this.fileOutput = fileOutput;
 this.targetDir = targetDir;
@@ -1642,7 +1640,7 @@ model adt records
 builder erzeugen
 
 model functions records
-aClass resolution binding für function calls
+aClassModel resolution binding für function calls
    macros
 
 
@@ -1773,7 +1771,7 @@ models for architecture/layers/components
 MethodHanlde: when equals, what infos needed
     when to infer the types -> TypeHandle conversion?
     use TypeHanldle? 
-    how to inject aClass mapping?
+    how to inject aClassModel mapping?
 TypeRepo
 MethodRepo
    -> thransforms a java parsed method to an method handle
@@ -1802,7 +1800,7 @@ activity
            as macros
       antlr for other cases (only call.. without binding...)
    variable resolution
-   aClass resolution
+   aClassModel resolution
    add parameter to method
          for generation?
    create method call
@@ -1812,7 +1810,7 @@ activity
        sourcebuilder 
    algorithm for activity -> source model
     imports in models
-aClass
+aClassModel
     inheritance
     add annotation
     add documentation
@@ -1872,7 +1870,7 @@ The biggest conceptual problem: AOP optimizes for locality of code, not locality
 
 
 variable resolution
-aClass resolution
+aClassModel resolution
 
 when to use algebaric data types when absrtract data types
 
@@ -1884,7 +1882,7 @@ field handle
 
 
 für tests klassen typen und arten der tests aufschreiben + wie tests beschreinben
-bezug zu bestehnden modellen -> activity diagram aClass diagram
+bezug zu bestehnden modellen -> activity diagram aClassModel diagram
 sprezifische testarten je nach modell!
 
 vielleicht auch noch modell/test modell für abstract data types?
@@ -1962,8 +1960,8 @@ GeneratedType -> setDocumentaion
 
 
 
-first aClass resolution for method calls
-second aClass checking
+first aClassModel resolution for method calls
+second aClassModel checking
 
 import
 
@@ -1974,18 +1972,18 @@ support for scripting/kotlin
 
 
 variable resolution
-aClass resolution
+aClassModel resolution
 
 
 
 prompt extra package
 graph or relation package
       key 
-      link aClass (inheritance...)
+      link aClassModel (inheritance...)
       how to build
 file reader?
     encapsulate file sytem access
-detect aClass?
+detect aClassModel?
      basically a detecting file, yaml and also per types potential actions
      xml, json, yaml...
 
@@ -2203,7 +2201,7 @@ how to try model?
 parameter widening
 
 
-+ functional (adt, very aClass based, functions)
++ functional (adt, very aClassModel based, functions)
 gadt?
 
 foreach? functional? (maps...)
@@ -2255,7 +2253,7 @@ I would probably use Single-Value Value Object if you want the distinction to be
 2. Composite Value Object
 
 One important distinction: Money is often considered a value object even though it might only have two fields (amount, currency). The distinction is therefore not really about the number of fields, but about whether the object's state is atomic or composite from the domain's perspective.
-If you're designing a Java aClass hierarchy or DSL, I'd use Scalar/Atomic Domain Type vs. Composite Domain Type if the distinction is important to your model.
+If you're designing a Java aClassModel hierarchy or DSL, I'd use Scalar/Atomic Domain Type vs. Composite Domain Type if the distinction is important to your model.
 
 
 Data:
@@ -2304,7 +2302,7 @@ intermediate model calculate all methods
 Inheritance tree
 prompt inheritance prompt resolution
 -> by intermediate model
-aClass resolution
+aClassModel resolution
 -> by intermediate model
     
 
@@ -2380,7 +2378,7 @@ which questions to answer?
 extend class
 logging
 
-aClass resolution
+aClassModel resolution
    primitive types
    java.lang... (known types from github)
       open when to include, blacklist based
