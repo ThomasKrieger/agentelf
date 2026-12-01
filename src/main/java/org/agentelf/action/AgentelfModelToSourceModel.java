@@ -39,7 +39,7 @@ public class AgentelfModelToSourceModel {
         model.addToBuilder(sourceBuilder, modelTypeToJavapoetType);
 
         for(ReferenceTypeHandleAndSource elem : sourceBuilder.build()) {
-            TypeToSource typeToSource = new TypeToSource(elem.handle(), elem.source());
+            TypeToSource typeToSource = new TypeToSource(elem.handle(), elem.javaTypeBuilder());
             handleToModel.put(elem.handle(),typeToSource);
             typeRepo.getReferenceTypeRepo().put(elem.handle(),typeToSource);
         }
@@ -47,7 +47,7 @@ public class AgentelfModelToSourceModel {
         // here we add all methods
         // they are not added to the source builder
         ToSourceModel toSourceModel =  new ToSourceModel(handleToModel);
-        model.addPromptAndFunctionsOrMethodsToSourceModel(typeRepo,toSourceModel, new JavaParserWrapper());
+        model.addPromptAndFunctionsOrMethodsToSourceModel(typeRepo,toSourceModel);
 
         // build the source with all methods
         // but without implementation prompt
@@ -65,7 +65,7 @@ public class AgentelfModelToSourceModel {
         model.addToBuilder(sourceBuilder, modelTypeToJavapoetType);
 
         for(ReferenceTypeHandleAndSource elem : sourceBuilder.build()) {
-            handleToModel.get(elem.handle()).resetTypeSpecBuilder(elem.source());
+            handleToModel.get(elem.handle()).resetTypeSpecBuilder(elem.javaTypeBuilder());
         }
 
         return toSourceModel;

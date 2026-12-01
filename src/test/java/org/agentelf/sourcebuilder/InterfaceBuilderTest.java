@@ -31,11 +31,11 @@ class InterfaceBuilderTest {
 
     @Test
     void testBuildEmptyInterface() throws IOException {
-        SourceAndReferencedTypeHandles result = interfaceBuilder.build();
+        String result = interfaceBuilder.build();
 
         assertNotNull(result);
-        assertTrue(result.referencedTypes().isEmpty());
-        new CompareUtil().compare(result.source(), "org/agentelf/sourcebuilder/EmptyInterface.txt");
+        assertTrue(interfaceBuilder.getReferencedTypes().isEmpty());
+        new CompareUtil().compare(result, "org/agentelf/sourcebuilder/EmptyInterface.txt");
     }
 
     @Test
@@ -43,10 +43,10 @@ class InterfaceBuilderTest {
         Type primitiveReturn = new NativeType(INT);
 
         interfaceBuilder.addAbstractMethod("compute", Collections.emptyList(), primitiveReturn);
-        SourceAndReferencedTypeHandles result = interfaceBuilder.build();
+        String result = interfaceBuilder.build();
 
-        assertTrue(result.referencedTypes().isEmpty());
-        new CompareUtil().compare(result.source(), "org/agentelf/sourcebuilder/InterfaceIntMethod.txt");
+        assertTrue(interfaceBuilder.getReferencedTypes().isEmpty());
+        new CompareUtil().compare(result, "org/agentelf/sourcebuilder/InterfaceIntMethod.txt");
     }
 
     @Test
@@ -55,10 +55,10 @@ class InterfaceBuilderTest {
         Type refReturn = new ReferenceType("java.lang", "String");
 
         interfaceBuilder.addAbstractMethod("getText", null, refReturn);
-        SourceAndReferencedTypeHandles result = interfaceBuilder.build();
+        String result = interfaceBuilder.build();
 
-        assertEquals(Set.of(returnHandle), result.referencedTypes());
-        new CompareUtil().compare(result.source(), "org/agentelf/sourcebuilder/InterfaceStringMethod.txt");
+        assertEquals(Set.of(returnHandle), interfaceBuilder.getReferencedTypes());
+        new CompareUtil().compare(result, "org/agentelf/sourcebuilder/InterfaceStringMethod.txt");
     }
 
 
@@ -75,12 +75,12 @@ class InterfaceBuilderTest {
         interfaceBuilder.addAbstractMethod("methodOne", List.of(arg), sharedType);
         interfaceBuilder.addAbstractMethod("methodTwo", List.of(arg), otherType);
 
-        SourceAndReferencedTypeHandles result = interfaceBuilder.build();
+        String result = interfaceBuilder.build();
 
-        assertEquals(2, result.referencedTypes().size());
-        assertTrue(result.referencedTypes().contains(sharedHandle));
-        assertTrue(result.referencedTypes().contains(otherHandle));
-        new CompareUtil().compare(result.source(), "org/agentelf/sourcebuilder/InterfaceMultipleMethods.txt");
+        assertEquals(2, interfaceBuilder.getReferencedTypes().size());
+        assertTrue(interfaceBuilder.getReferencedTypes().contains(sharedHandle));
+        assertTrue(interfaceBuilder.getReferencedTypes().contains(otherHandle));
+        new CompareUtil().compare(result, "org/agentelf/sourcebuilder/InterfaceMultipleMethods.txt");
 
     }
 

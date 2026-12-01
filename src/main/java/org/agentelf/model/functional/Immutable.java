@@ -1,9 +1,8 @@
 package org.agentelf.model.functional;
 
-import com.palantir.javapoet.MethodSpec;
-import com.palantir.javapoet.TypeSpec;
 import org.agentelf.model.FieldDeclaration;
 import org.agentelf.model.ModelTypeToJavapoetType;
+import org.agentelf.sourcebuilder.RecordBuilder;
 import org.agentelf.sourcebuilder.SourceBuilder;
 
 import java.util.List;
@@ -16,12 +15,10 @@ public record Immutable(String name, List<FieldDeclaration> fields) implements A
                              SourceBuilder sourceBuilder,
                              ModelTypeToJavapoetType modelTypeToJavapoetType,
                              Set<NotYetBuiltToInterface> notYetBuilt) {
-        TypeSpec.Builder typeBuilder = sourceBuilder.newRecord(packageName, name);
-        MethodSpec.Builder recordConstructor = MethodSpec.constructorBuilder();
+        RecordBuilder typeBuilder = sourceBuilder.newRecord(packageName, name);
         for(FieldDeclaration field : fields) {
-            field.addToBuilder(packageName,recordConstructor, modelTypeToJavapoetType);
+            field.addToBuilder(packageName,typeBuilder, modelTypeToJavapoetType);
         }
-        typeBuilder.recordConstructor(recordConstructor.build());
     }
 
 }

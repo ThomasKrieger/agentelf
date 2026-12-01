@@ -1,7 +1,6 @@
 package org.agentelf.model.type;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import org.agentelf.javaparser.JavaParserWrapper;
 import org.agentelf.model.AgentelfModel;
 import org.agentelf.model.ModelTypeToJavapoetType;
 import org.agentelf.model.tosource.ToSourceModel;
@@ -31,15 +30,15 @@ public record TypeModel(String type,
         }
     }
 
-    public void addPromptAndFunctionsOrMethodsToSourceModel(TypeRepo typeRepo, ToSourceModel model, JavaParserWrapper javaParserWrapper) throws IOException {
+    public void addPromptAndFunctionsOrMethodsToSourceModel(TypeRepo typeRepo, ToSourceModel model) throws IOException {
         if(classes != null) {
             for(Class aClass : classes) {
-                aClass.addPromptAndMethodsToSourceModel(packageName, typeRepo, model, javaParserWrapper);
+                aClass.addPromptAndMethodsToSourceModel(packageName, typeRepo, model);
             }
         }
         if(interfaces != null) {
             for(Interface anInterface : interfaces) {
-                anInterface.addPromptAndMethodsToSourceModel(packageName, typeRepo, model, javaParserWrapper);
+                anInterface.addPromptAndMethodsToSourceModel(packageName, typeRepo, model);
             }
         }
     }

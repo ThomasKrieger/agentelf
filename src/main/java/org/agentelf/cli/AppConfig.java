@@ -9,8 +9,6 @@ import org.springframework.core.io.FileSystemResource;
 @Configuration
 public class AppConfig extends AbstractSpringConfig {
 
-
-
     @Bean
     public static PropertySourcesPlaceholderConfigurer propertySourcesPlaceholderConfigurer() {
         PropertySourcesPlaceholderConfigurer propertySourcesPlaceholderConfigurer = new PropertySourcesPlaceholderConfigurer();

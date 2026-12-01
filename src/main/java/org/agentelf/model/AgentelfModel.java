@@ -1,6 +1,5 @@
 package org.agentelf.model;
 
-import org.agentelf.javaparser.JavaParserWrapper;
 import org.agentelf.model.tosource.ToSourceModel;
 import org.agentelf.sourcebuilder.SourceBuilder;
 import org.agentelf.type.ReferenceTypeRepo;
@@ -13,7 +12,7 @@ public interface AgentelfModel {
     void addToBuilder(SourceBuilder sourceBuilder,
                       ModelTypeToJavapoetType modelTypeToJavapoetType);
 
-    void addPromptAndFunctionsOrMethodsToSourceModel(TypeRepo typeRepo, ToSourceModel model, JavaParserWrapper javaParserWrapper) throws IOException;
+    void addPromptAndFunctionsOrMethodsToSourceModel(TypeRepo typeRepo, ToSourceModel model) throws IOException;
 
     void addTypesToRepo(ReferenceTypeRepo referenceTypeRepo);
 

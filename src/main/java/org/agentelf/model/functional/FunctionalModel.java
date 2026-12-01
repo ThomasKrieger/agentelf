@@ -1,12 +1,11 @@
 package org.agentelf.model.functional;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.palantir.javapoet.TypeSpec;
 import org.agentelf.handle.ReferenceTypeHandle;
-import org.agentelf.javaparser.JavaParserWrapper;
 import org.agentelf.model.AgentelfModel;
 import org.agentelf.model.ModelTypeToJavapoetType;
 import org.agentelf.model.tosource.ToSourceModel;
+import org.agentelf.sourcebuilder.JavaTypeBuilder;
 import org.agentelf.sourcebuilder.SourceBuilder;
 import org.agentelf.type.ReferenceTypeRepo;
 import org.agentelf.type.TypeRepo;
@@ -36,7 +35,7 @@ public record FunctionalModel(String type,
             }
         }
         for(NotYetBuiltToInterface notYet : notYetBuilt) {
-            TypeSpec.Builder impl = sourceBuilder.get(packageName, notYet.notYetBuilt());
+            JavaTypeBuilder impl = sourceBuilder.get(packageName, notYet.notYetBuilt());
             if(impl == null){
                 impl = sourceBuilder.newClass(packageName, notYet.notYetBuilt());
                 impl.addSuperinterface(notYet.parent());
@@ -45,10 +44,10 @@ public record FunctionalModel(String type,
 
     }
 
-    public void addPromptAndFunctionsOrMethodsToSourceModel(TypeRepo typeRepo, ToSourceModel model, JavaParserWrapper javaParserWrapper) throws IOException {
+    public void addPromptAndFunctionsOrMethodsToSourceModel(TypeRepo typeRepo, ToSourceModel model) throws IOException {
         if(functions != null) {
             for(FunctionWithPrompt function : functions) {
-                function.toFunction(packageName,typeRepo).addAsFunction(model,javaParserWrapper);
+                function.toFunction(packageName,typeRepo).addAsFunction(model);
             }
         }
     }

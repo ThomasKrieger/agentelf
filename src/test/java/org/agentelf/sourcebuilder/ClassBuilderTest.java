@@ -21,9 +21,9 @@ class ClassBuilderTest {
     @Test
     void buildWithNoMethodsReturnsEmptyClassAndNoReferencedTypes() throws IOException {
         ClassBuilder classBuilder = new ClassBuilder(new ReferenceTypeHandle("empty" , "EmptyClass"));
-        SourceAndReferencedTypeHandles result = classBuilder.build();
-        assertTrue(result.referencedTypes().isEmpty());
-        new CompareUtil().compare(result.source(), "org/agentelf/sourcebuilder/EmptyClass.txt");
+        String result = classBuilder.build();
+        assertTrue(classBuilder.getReferencedTypes().isEmpty());
+        new CompareUtil().compare(result, "org/agentelf/sourcebuilder/EmptyClass.txt");
     }
 
     @Test
@@ -33,9 +33,9 @@ class ClassBuilderTest {
         MethodBuilder bodyBuilder = classBuilder.addMethod("doWork", null, null);
         assertNotNull(bodyBuilder);
 
-        SourceAndReferencedTypeHandles result = classBuilder.build();
-        assertTrue(result.referencedTypes().isEmpty());
-        new CompareUtil().compare(result.source(), "org/agentelf/sourcebuilder/SampleClassVoid.txt");
+        String result = classBuilder.build();
+        assertTrue(classBuilder.getReferencedTypes().isEmpty());
+        new CompareUtil().compare(result, "org/agentelf/sourcebuilder/SampleClassVoid.txt");
     }
 
     @Test
@@ -46,10 +46,10 @@ class ClassBuilderTest {
         MethodBuilder bodyBuilder = classBuilder.addMethod("getCount", Collections.emptyList(), intType);
         assertNotNull(bodyBuilder);
 
-        SourceAndReferencedTypeHandles result = classBuilder.build();
+        String result = classBuilder.build();
 
-        assertTrue(result.referencedTypes().isEmpty());
-        new CompareUtil().compare(result.source(), "org/agentelf/sourcebuilder/SampleClassInt.txt");
+        assertTrue(classBuilder.getReferencedTypes().isEmpty());
+        new CompareUtil().compare(result, "org/agentelf/sourcebuilder/SampleClassInt.txt");
     }
 
     @Test
@@ -69,10 +69,10 @@ class ClassBuilderTest {
         MethodBuilder bodyBuilder = classBuilder.addMethod("findItem", arguments, stringType);
         assertNotNull(bodyBuilder);
 
-        SourceAndReferencedTypeHandles result = classBuilder.build();
+        String result = classBuilder.build();
 
-        assertEquals(Set.of(stringHandle, listHandle), result.referencedTypes());
-        new CompareUtil().compare(result.source(), "org/agentelf/sourcebuilder/SampleClassObjects.txt");
+        assertEquals(Set.of(stringHandle, listHandle), classBuilder.getReferencedTypes());
+        new CompareUtil().compare(result, "org/agentelf/sourcebuilder/SampleClassObjects.txt");
     }
 
     @Test
@@ -82,10 +82,10 @@ class ClassBuilderTest {
 
         classBuilder.addField(intType , "myIntField" );
 
-        SourceAndReferencedTypeHandles result = classBuilder.build();
+        String result = classBuilder.build();
 
-        assertTrue(result.referencedTypes().isEmpty());
-        new CompareUtil().compare(result.source(), "org/agentelf/sourcebuilder/SampleClassFieldInt.txt");
+        assertTrue(classBuilder.getReferencedTypes().isEmpty());
+        new CompareUtil().compare(result, "org/agentelf/sourcebuilder/SampleClassFieldInt.txt");
     }
 
     @Test
@@ -96,10 +96,10 @@ class ClassBuilderTest {
 
         classBuilder.addField(stringType , "myStringield" );
 
-        SourceAndReferencedTypeHandles result = classBuilder.build();
+        String result = classBuilder.build();
 
-        assertEquals(Set.of(stringHandle), result.referencedTypes());
-        new CompareUtil().compare(result.source(), "org/agentelf/sourcebuilder/SampleClassFieldString.txt");
+        assertEquals(Set.of(stringHandle), classBuilder.getReferencedTypes());
+        new CompareUtil().compare(result, "org/agentelf/sourcebuilder/SampleClassFieldString.txt");
     }
 
 

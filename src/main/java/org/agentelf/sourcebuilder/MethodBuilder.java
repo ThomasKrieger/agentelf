@@ -9,7 +9,6 @@ import org.agentelf.type.ReferenceType;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 public class MethodBuilder {
 
@@ -39,7 +38,7 @@ public class MethodBuilder {
         return builder.build();
     }
 
-    public Optional<MethodBodyBuilder> methodMethodBodyBuilder() {
-        return Optional.of(methodBodyBuilder);
+    public MethodBodyBuilder methodMethodBodyBuilder() {
+        return methodBodyBuilder;
     }
 }

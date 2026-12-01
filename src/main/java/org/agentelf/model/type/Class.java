@@ -1,11 +1,10 @@
 package org.agentelf.model.type;
 
-import com.palantir.javapoet.TypeSpec;
 import org.agentelf.handle.ReferenceTypeHandle;
-import org.agentelf.javaparser.JavaParserWrapper;
 import org.agentelf.model.FieldDeclaration;
 import org.agentelf.model.ModelTypeToJavapoetType;
 import org.agentelf.model.tosource.ToSourceModel;
+import org.agentelf.sourcebuilder.ClassBuilder;
 import org.agentelf.sourcebuilder.SourceBuilder;
 import org.agentelf.type.TypeRepo;
 
@@ -20,7 +19,7 @@ public record Class(String name,
     public void addToBuilder(String packageName,
                              SourceBuilder sourceBuilder,
                              ModelTypeToJavapoetType modelTypeToJavapoetType) {
-        TypeSpec.Builder typeBuilder = sourceBuilder.newClass(packageName, name);
+        ClassBuilder typeBuilder = sourceBuilder.newClass(packageName, name);
         if (fields != null) {
             for (FieldDeclaration field : fields) {
                 field.addToBuilder(packageName, typeBuilder, modelTypeToJavapoetType);
@@ -28,10 +27,10 @@ public record Class(String name,
         }
     }
 
-    public void addPromptAndMethodsToSourceModel(String packageName, TypeRepo typeRepo, ToSourceModel model, JavaParserWrapper javaParserWrapper) throws IOException {
+    public void addPromptAndMethodsToSourceModel(String packageName, TypeRepo typeRepo, ToSourceModel model) throws IOException {
         if (methods != null) {
             for (TypeMethod method : methods) {
-                method.addToSourceModelType(packageName, name, typeRepo, model,javaParserWrapper);
+                method.addToSourceModelType(packageName, name, typeRepo, model);
             }
         }
         if(prompt != null) {

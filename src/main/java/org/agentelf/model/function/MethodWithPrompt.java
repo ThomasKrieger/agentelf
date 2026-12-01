@@ -1,12 +1,10 @@
 package org.agentelf.model.function;
 
-import com.palantir.javapoet.MethodSpec;
-import com.palantir.javapoet.TypeSpec;
+import org.agentelf.sourcebuilder.JavaTypeBuilder;
+import org.agentelf.sourcebuilder.MethodBuilder;
 import org.agentelf.type.Type;
 
 import java.util.List;
-
-import static org.agentelf.model.function.Function.createBuilder;
 
 public record MethodWithPrompt(String name,
                                String prompt,
@@ -14,12 +12,20 @@ public record MethodWithPrompt(String name,
                                List<FunctionArgument> arguments,
                                Type returnType) {
 
-    public void addToBuilder(TypeSpec.Builder typeSpecBuilder,
+    public void addToBuilder(JavaTypeBuilder typeSpecBuilder,
                              java.util.function.Function<String,String> processPrompt) {
-        MethodSpec.Builder methodBuilder = createBuilder(name,arguments,returnType);
-        methodBuilder.addComment(processPrompt.apply(prompt));
-        methodBuilder.addStatement("return " + returnType.toHandle().returnValueForPrompt());
-        typeSpecBuilder.addMethod(methodBuilder.build());
+
+        typeSpecBuilder.asConcreteJavaTypeBuilder().ifPresent(
+                concrete -> {
+                    MethodBuilder methodBuilder = concrete.addMethod(name, arguments, returnType);
+                    methodBuilder.methodMethodBodyBuilder().addStatement("// " + processPrompt.apply(prompt));
+                }
+        );
+        typeSpecBuilder.asInterfaceBuilder().ifPresent(
+                concrete -> {
+                     concrete.addAbstractMethod(name, arguments, returnType);
+                }
+        );
     }
 
 }

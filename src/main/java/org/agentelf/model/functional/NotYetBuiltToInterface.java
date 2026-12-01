@@ -1,6 +1,6 @@
 package org.agentelf.model.functional;
 
-import com.palantir.javapoet.ClassName;
+import org.agentelf.handle.ReferenceTypeHandle;
 
-public record NotYetBuiltToInterface(String notYetBuilt, ClassName parent) {
+public record NotYetBuiltToInterface(String notYetBuilt, ReferenceTypeHandle parent) {
 }

@@ -1,11 +1,11 @@
-We basically have the following structure:
+A Concepts does not directly map to class
+A higher abstraction level than types or adt
+an exterme case direct mapping
 
-Conceptual -> Data, Functional, State -> Intermediate -> Source Code
 
-Conceptual is for example scenario x is implemeted by...
-or variation x is implemented by extension point x,y,z
+There are classes which directly represent a concept
+but for example a module do not directly lead to source code
 
-or implementation option x,y,z
 
 
 propably we need a mixture of conceptual types and impemented type

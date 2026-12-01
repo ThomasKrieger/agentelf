@@ -2,6 +2,7 @@ package org.agentelf.sourcebuilder;
 
 import com.palantir.javapoet.*;
 import com.palantir.javapoet.TypeSpec.Builder;
+import lombok.Getter;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.model.function.FunctionArgument;
 import org.agentelf.type.Type;
@@ -10,8 +11,9 @@ import javax.lang.model.element.Modifier;
 import java.util.*;
 
 
-public class ClassBuilder implements WithReferencedTypes {
+public class ClassBuilder implements WithReferencedTypes, JavaTypeBuilder, ConcreteJavaTypeBuilder {
 
+  @Getter
   private final Set<ReferenceTypeHandle> referencedTypes = new HashSet<>();
   private final Builder builder;
   private final String packageName;
@@ -40,7 +42,7 @@ public class ClassBuilder implements WithReferencedTypes {
     return new MethodBuilder(methodBuilder,this);
   }
 
-  public SourceAndReferencedTypeHandles build() {
+  public String build() {
     for (MethodSpec.Builder methodBuilder : pendingMethodBuilders) {
       builder.addMethod(methodBuilder.build());
     }
@@ -48,8 +50,14 @@ public class ClassBuilder implements WithReferencedTypes {
     pendingMethodBuilders.clear();
     JavaFile javaFile = JavaFile.builder(packageName,builder.build())
             .build();
-    return new SourceAndReferencedTypeHandles(javaFile.toString(), referencedTypes);
+    return  javaFile.toString();
   }
+
+  @Override
+  public boolean isAbstract() {
+    return false;
+  }
+
 
   @Override
   public void add(ReferenceTypeHandle referenceTypeHandle) {
@@ -89,6 +97,22 @@ public class ClassBuilder implements WithReferencedTypes {
     if (type != null && type.toHandle() instanceof ReferenceTypeHandle referenceTypeHandle) {
       referencedTypes.add(referenceTypeHandle);
     }
+  }
+
+  @Override
+  public Optional<InterfaceBuilder> asInterfaceBuilder() {
+    return Optional.empty();
+  }
+
+  @Override
+  public Optional<ConcreteJavaTypeBuilder> asConcreteJavaTypeBuilder() {
+    return Optional.of(this);
+  }
+
+  @Override
+  public void addSuperinterface(ReferenceTypeHandle parent) {
+    referencedTypes.add(parent);
+    builder.addSuperinterface(ClassName.get(parent.packageName(),parent.name()));
   }
 
 }

@@ -3,9 +3,8 @@ package org.agentelf.action;
 import lombok.extern.slf4j.Slf4j;
 import org.agentelf.api.Action;
 import org.agentelf.handle.ReferenceTypeHandle;
-import org.agentelf.javaparser.JavaParserWrapper;
-import org.agentelf.model.functional.FunctionalModel;
 import org.agentelf.model.ModelTypeToJavapoetType;
+import org.agentelf.model.functional.FunctionalModel;
 import org.agentelf.model.tosource.ToSourceModel;
 import org.agentelf.model.tosource.TypeToSource;
 import org.agentelf.sourcebuilder.ReferenceTypeHandleAndSource;
@@ -33,12 +32,12 @@ public class FunctionalModelToSourceModel {
 
         Map<ReferenceTypeHandle, TypeToSource> handleToModel = new HashMap<>();
         for(ReferenceTypeHandleAndSource elem : sourceBuilder.build()) {
-            TypeToSource typeToSource = new TypeToSource(elem.handle(), elem.source());
+            TypeToSource typeToSource = new TypeToSource(elem.handle(), elem.javaTypeBuilder());
             handleToModel.put(elem.handle(),typeToSource);
             typeRepo.getReferenceTypeRepo().put(elem.handle(),typeToSource);
         }
         ToSourceModel toSourceModel =  new ToSourceModel(handleToModel);
-        model.addPromptAndFunctionsOrMethodsToSourceModel(typeRepo,toSourceModel, new JavaParserWrapper());
+        model.addPromptAndFunctionsOrMethodsToSourceModel(typeRepo,toSourceModel);
         return toSourceModel;
     }
 

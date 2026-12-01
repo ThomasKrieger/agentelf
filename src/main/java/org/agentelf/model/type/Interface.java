@@ -1,7 +1,6 @@
 package org.agentelf.model.type;
 
 import org.agentelf.handle.ReferenceTypeHandle;
-import org.agentelf.javaparser.JavaParserWrapper;
 import org.agentelf.model.ModelTypeToJavapoetType;
 import org.agentelf.model.tosource.ToSourceModel;
 import org.agentelf.sourcebuilder.SourceBuilder;
@@ -20,10 +19,10 @@ public record Interface(String name,
         sourceBuilder.newInterface(packageName, name);
     }
 
-    public void addPromptAndMethodsToSourceModel(String packageName, TypeRepo typeRepo, ToSourceModel model, JavaParserWrapper javaParserWrapper) throws IOException {
+    public void addPromptAndMethodsToSourceModel(String packageName, TypeRepo typeRepo, ToSourceModel model) throws IOException {
         if (methods != null) {
             for (TypeMethod method : methods) {
-                method.addToSourceModelType(packageName, name, typeRepo, model,javaParserWrapper);
+                method.addToSourceModelType(packageName, name, typeRepo, model);
             }
         }
         if(prompt != null) {

@@ -1,10 +1,78 @@
-RecordBuilder -> kopieren
-builder einbauen
-GetReferencedClassesFromTypeBuilder entfernen
-
 rename Function to FunctionModel
 and also method ...
 rename type...
+
+Test für AgentelfModelToSourceModel
+SaveToSourceModel
+(n yaml dateien)
+
+type repo umbauen:
+inheritance tree... refreshable/oder neu aufbauen?
+bzw vielleicht erst im 2 schritt erzeugen
+bdd/tdd driven
+ADT bleibt bestehen (Input Data)
+Service Strukur?
+als abstract data type -> das ist ja eigenlich die test beschreibung für types
+
+
+modelling der verben:
+test driven oder normal
+verb: state, object input -> following state, output
+can be modeled by algebraic laws: 
+    abstract data type
+    functional laws
+composition
+decision?
+input/output table
+state model?
+invariants
+ist die frage ob wir die parameter der methodem generieren können
+wie immer n optionen
+
+
+We basically have the following use cases/processes
+requirements (promt/text) -> BDD/TDD tests + Model -> Source
+Model -> Source -> Test
+Source -> Model -> Test/Model -> Source
+auch Model -> Test -> Source?
+
+
+kategorien von tests
+wasi sit einfach was ist kompliziert zu testen
+test techniken sammeln (unter concet/test)
+builder nicht alleine testen da wenig logik und schwierig input/output zusammen zu bauen
+builder eher strukturell -> rule based generaton
+TypeRepo dagegen relativ einfache eingabe daten (Handles)
+und einfache ausgabe daten -> gut zu testen
+
+
+
+bedeutet dass wir auch andere vormate untertützen müssen
+feature file
+tables...
+
+
+
+
+
+llm kann/muss mehrmals aufgereufen werden:
+z.B. prompt is x
+then use this action pipeline
+
+
+test modell:
+was wird wo wie getestet (aus welchem modell wird das erzeugt?)
+wie erzeugen -> wie daraus test implementierung erzueugen
+
+
+test generieren:
+wie currnetly support 3 types:
+prompt based
+gherkin based
+table based/parametrized tests
+
+
+
 
 
 write-to
@@ -12,10 +80,23 @@ write-to
   source
   model
   class
+  resources
   ...
+use 
+https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/core/env/Environment.html
+naming from config
+
+
 
 
 multi project jeweils ein eigener .agentelf folder
+
+
+collecting stuff which needs to be added to the prompt
+treat prompt more like a context not only as string
+thos makes testing and changing and so on easier
+-> also think about decision from lmms collectimng to make it cacheable...
+and to let it override
 
 
 
@@ -43,7 +124,7 @@ refactoring/uodate support planen
 modell typen (type vs adt was fehlt noch)
 was wofür verwenden?
 
-wirklich plan oder modell?
+nicht plan sondern modelle...
 
 
 
@@ -64,7 +145,6 @@ validation
 -> crosscutting design
 
 
-plan modell plan erzeugen
 
 
 sequence diagramme/funktionale diagramme

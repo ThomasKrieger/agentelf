@@ -1,21 +1,21 @@
 package org.agentelf.sourcebuilder;
 
+import com.palantir.javapoet.ClassName;
 import com.palantir.javapoet.JavaFile;
 import com.palantir.javapoet.MethodSpec;
 import com.palantir.javapoet.TypeSpec;
 import com.palantir.javapoet.TypeSpec.Builder;
+import lombok.Getter;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.model.function.FunctionArgument;
 import org.agentelf.type.Type;
 
 import javax.lang.model.element.Modifier;
-import java.util.HashSet;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
-public class InterfaceBuilder implements WithReferencedTypes{
+public class InterfaceBuilder implements WithReferencedTypes, JavaTypeBuilder {
 
+  @Getter
   private final Set<ReferenceTypeHandle> referencedTypes = new HashSet<>();
   private final String packageName;
   private final Builder builder;
@@ -55,12 +55,34 @@ public class InterfaceBuilder implements WithReferencedTypes{
     referencedTypes.add(referenceTypeHandle);
   }
 
-  public SourceAndReferencedTypeHandles build() {
+  public String build() {
     for (MethodSpec.Builder methodBuilder : pendingMethodBuilders) {
       builder.addMethod(methodBuilder.build());
     }
     JavaFile javaFile = JavaFile.builder(packageName,builder.build())
             .build();
-    return new SourceAndReferencedTypeHandles(javaFile.toString(), referencedTypes);
+    return javaFile.toString();
   }
+
+  @Override
+  public boolean isAbstract() {
+    return true;
+  }
+
+  @Override
+  public Optional<InterfaceBuilder> asInterfaceBuilder() {
+    return Optional.of(this);
+  }
+
+  @Override
+  public Optional<ConcreteJavaTypeBuilder> asConcreteJavaTypeBuilder() {
+    return Optional.empty();
+  }
+
+  @Override
+  public void addSuperinterface(ReferenceTypeHandle parent) {
+    referencedTypes.add(parent);
+    builder.addSuperinterface(ClassName.get(parent.packageName(),parent.name()));
+  }
+
 }

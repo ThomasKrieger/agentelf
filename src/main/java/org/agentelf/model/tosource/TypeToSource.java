@@ -1,8 +1,6 @@
 package org.agentelf.model.tosource;
 
 import com.github.javaparser.ast.CompilationUnit;
-import com.palantir.javapoet.JavaFile;
-import com.palantir.javapoet.TypeSpec;
 import lombok.Data;
 import org.agentelf.graph.MethodsToBeImplemented;
 import org.agentelf.handle.MethodHandle;
@@ -10,6 +8,7 @@ import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.javaparser.CompilationUnitWrapper;
 import org.agentelf.javaparser.JavaParserWrapper;
 import org.agentelf.model.function.MethodWithPrompt;
+import org.agentelf.sourcebuilder.JavaTypeBuilder;
 import org.agentelf.type.ReferenceTypeRepo;
 import org.agentelf.type.referencetypedescription.ReferenceTypeDescription;
 import sootup.java.core.JavaSootClass;
@@ -24,13 +23,13 @@ import java.util.function.Function;
 public class TypeToSource implements ReferenceTypeDescription {
 
    private final ReferenceTypeHandle referenceTypeHandle;
-   private TypeSpec.Builder typeSpecBuilder;
+   private JavaTypeBuilder typeSpecBuilder;
    private final Map<MethodHandle, MethodWithPrompt> methodHandleToPrompt = new HashMap<>();
    private CompilationUnit updatedSource;
    private String typePrompt;
 
    public TypeToSource(ReferenceTypeHandle referenceTypeHandle,
-                       TypeSpec.Builder typeSpecBuilder) {
+                       JavaTypeBuilder typeSpecBuilder) {
       this.referenceTypeHandle = referenceTypeHandle;
        this.typeSpecBuilder = typeSpecBuilder;
    }
@@ -50,16 +49,17 @@ public class TypeToSource implements ReferenceTypeDescription {
    }
 
    public boolean isAbstract(JavaParserWrapper javaParserWrapper) throws IOException {
-       return toCompilationUnitWrapper(javaParserWrapper).isAbstract();
+      if(updatedSource != null) {
+         return new CompilationUnitWrapper(updatedSource).isAbstract();
+      }
+      return typeSpecBuilder.isAbstract();
    }
 
    public String getSourceAsString() {
       if(updatedSource != null) {
          return updatedSource.toString();
       }
-      JavaFile javaFile = JavaFile.builder(referenceTypeHandle.packageName(),typeSpecBuilder.build())
-              .build();
-      return javaFile.toString();
+      return typeSpecBuilder.build();
    }
 
    @Override
@@ -83,7 +83,7 @@ public class TypeToSource implements ReferenceTypeDescription {
 
    @Override
    public Set<ReferenceTypeHandle> getReferencedClasses() {
-      return new GetReferencedClassesFromTypeBuilder().getReferencedClasses(typeSpecBuilder);
+      return typeSpecBuilder.getReferencedTypes();
    }
 
    @Override
@@ -91,7 +91,7 @@ public class TypeToSource implements ReferenceTypeDescription {
 
    }
 
-   public void resetTypeSpecBuilder(TypeSpec.Builder typeSpecBuilder) {
+   public void resetTypeSpecBuilder(JavaTypeBuilder typeSpecBuilder) {
       this.typeSpecBuilder = typeSpecBuilder;
    }
 
@@ -99,18 +99,8 @@ public class TypeToSource implements ReferenceTypeDescription {
       for(MethodWithPrompt methodWithPrompt : allMethods.values()) {
          methodWithPrompt.addToBuilder(typeSpecBuilder,processPrompt);
       }
-      JavaFile javaFile = JavaFile.builder(referenceTypeHandle.packageName(),typeSpecBuilder.build())
-              .build();
-      return javaFile.toString();
-   }
 
-   private CompilationUnitWrapper toCompilationUnitWrapper(JavaParserWrapper javaParserWrapper) throws IOException {
-      if(updatedSource != null) {
-         return new CompilationUnitWrapper(updatedSource);
-      }
-      JavaFile javaFile = JavaFile.builder(referenceTypeHandle.packageName(),typeSpecBuilder.build())
-              .build();
-      return  javaParserWrapper.parse(javaFile.toString());
+      return typeSpecBuilder.build();
    }
 
 }
