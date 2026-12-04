@@ -1,4 +1,46 @@
-withDecalarated method bie interface und test
+Neue Projektstruktur/endtoend tests/bdd tests
+test-utils (step functions)
+bdd-tests
+endtoend tests
+support for multiple projects
+
+
+target in yaml für action (complete path)
+src and class folder as list
+later jars
+
+-> beschreibung z.B.
+typerepo
+generate gherkin tests
+   -> neue action pipeline
+use step functions:
+missing seperated 
+each test in...
+<TEST>
+</TEST>
+
+-> kombination mehrere llm aufrufe
+-> welche daten wurden wo geschrieben
+-> verarbeitung der daten (untersxchiedliche parser, fehler fälle)
+
+
+target wahrscheinlich in model(oder defaults in model/from action)
+depending on model type
+aber z.B. create Step Tests normales typemodel
+extra config für bdd tests
+
+
+
+prüfenb calculation of methods parameters-> induced parameters
+propably similar/also to need solve 
+function based on structure/make function independent on specific parts of the structure
+
+
+
+
+withDeclaredNethod bie interface und test
+bzw eine methode?
+wir müssen ja alle speichern?
 
 Test für AgentelfModelToSourceModel
 SaveToSourceModel
@@ -68,8 +110,6 @@ wie currnetly support 3 types:
 prompt based
 gherkin based
 table based/parametrized tests
-
-
 
 
 
