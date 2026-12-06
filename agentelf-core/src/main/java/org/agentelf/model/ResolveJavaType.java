@@ -9,7 +9,7 @@ import org.agentelf.model.functional.ParserFactory;
 import org.agentelf.javatype.JavaType;
 
 @AllArgsConstructor
-public class ModelTypeToJavapoetType {
+public class ResolveJavaType {
 
     @Getter
     private final JavaTypeRepo typeRepo;
@@ -22,7 +22,7 @@ public class ModelTypeToJavapoetType {
      * 4) in other jars which are part of the project
      *
      */
-    public JavaType toJavapoetType(String usedFromPackageName, String type) {
+    public JavaType resolve(String usedFromPackageName, String type) {
         FunctionDeclarationParser parser = new ParserFactory().create(type);
         return new CreateFunction(typeRepo,usedFromPackageName).visitType(parser.type());
     }

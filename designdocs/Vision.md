@@ -11,6 +11,11 @@ d.h. man muss in der lage sein die impliziten regeln zu formuklieren
 nicht nur source code/ source code zu fein granular/ nicht immer die beste darstellung
 
 
+The source and the tests and the data is the truth
+-> needs to be aesily checkable
+-> easy to understand (lowest layer)
+-> if not lost in translation
+
 
 Build your own harness -> modularity/changeability of agent
 

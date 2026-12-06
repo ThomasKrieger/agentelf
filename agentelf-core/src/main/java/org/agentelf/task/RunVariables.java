@@ -3,11 +3,12 @@ package org.agentelf.task;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.agentelf.handle.ReferenceTypeHandle;
+import org.agentelf.javatype.JavaTypeRepo;
 import org.agentelf.model.tosource.ToSourceModel;
 import org.agentelf.model.tosource.TypeToSource;
-import org.agentelf.javatype.JavaTypeRepo;
 import org.agentelf.yaml.TaskDescription;
 
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -20,7 +21,6 @@ public class RunVariables extends TaskOrRunVariables {
     private String createdClass;
 
     private Object model;
-    private TypeToSource currentType;
 
     private JavaTypeRepo typeRepo;
     private ToSourceModel toSourceModel;
@@ -32,4 +32,7 @@ public class RunVariables extends TaskOrRunVariables {
 
     // For Intermediate AgentelfModel processing
     private List<TypeToSource> intermediateTypeList;
+
+    private Path targetFile;
+
 }

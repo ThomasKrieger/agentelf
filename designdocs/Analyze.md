@@ -7,6 +7,21 @@ Wie Fragen/Context variieren?
 Wie erkenn welcher Teil der Frage zu einem Fehler geführt hat?
 
 
+relationship to model driven engeneering und dsls
+usage of framework for dsl design
+defining subsets of the modeling technology
+specific rules for generating classes?
+other models <-> other output fromats (json...)
+agentelf oriented at the solution domain
+a dsl will generate types... model related to the solution domain?
+dsl in problem domain nicht zielführend da zu viele variationen
+dsl basierend auf problem domain -> ergänzung, erweiterung um solution domäne
+an problem domäne anzunähern
+bzw um klassen einfacher zu schreiben, struktur der solution domäne zu definieren
+vielleicht noch support für grammar modell?
+
+
+
 modeling of concepts like reference typ handle
 inner classes
 

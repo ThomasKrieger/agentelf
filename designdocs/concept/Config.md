@@ -1,6 +1,18 @@
 special adt
 to allow default values and checks:
 
+list of projects:
+  name
+ source-folder:
+(for a list of all also generated classes including test) 
+
+ class-folder
+
+
+
+
+
+
 we need to get all source folder 
 and all class
 

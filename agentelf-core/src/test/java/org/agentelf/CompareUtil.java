@@ -1,4 +1,5 @@
 package org.agentelf;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -9,8 +10,8 @@ import static org.junit.jupiter.api.Assertions.fail;
 
 public class CompareUtil {
 
-    public void compare(String newText, String path) throws IOException {
-        try (InputStream inputStream = this.getClass().getClassLoader().getResourceAsStream(path)) {
+    public void compare(String newText, Class clazz, String path) throws IOException {
+        try (InputStream inputStream = clazz.getResourceAsStream(path)) {
             List<String> newLines = newText.lines().toList();
 
             String oldText = new String(inputStream.readAllBytes(),

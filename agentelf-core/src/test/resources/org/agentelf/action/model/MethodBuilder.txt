@@ -1,0 +1,22 @@
+package org.agentelf.sourcebuilder;
+
+import com.palantir.javapoet.MethodSpec;
+import com.palantir.javapoet.MethodSpec.Builder;
+import java.lang.String;
+
+public class MethodBuilder {
+
+    private Builder builder;
+
+    public MethodBuilder(Builder builder) {
+        this.builder = builder;
+    }
+
+    public com.palantir.javapoet.AnnotationSpec.Builder addAnnotation(String referenceType) {
+        // Do not implement this method;
+    }
+
+    public MethodSpec build() {
+        // Do not implement this method;
+    }
+}

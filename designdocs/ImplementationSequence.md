@@ -1,9 +1,90 @@
-Neue Projektstruktur/endtoend tests/bdd tests
-test-utils (step functions)
-bdd-tests
-endtoend tests
-support for multiple projects
+config
+   für einlesen src/classes
+   für llm
+   für context dir
 
+
+TypeToSource
+String getSourceAsString()
+should include declared methods
+
+
+modelle mit target
+speichern action
+     file-output
+     ouput bei 
+
+target handling:
+    prompt target = file 
+    model target src folder (root dir either test or main)
+
+
+
+support for plans:
+  e.g. efactoring what stepds are needed
+  to correct and probably let ask question
+  clarify how something needs to be implememnted
+
+
+remove test flag
+action for one prompt one file
+action prompt für gherkin tests (multiple files)
+step functions
+    offen step functions struktur
+    wie step functions testen?
+multiple classes
+hierfür end to end test:
+   pro task ein test
+   call llm und save überschreiben
+type repo über gherkin tests
+
+
+1) prompts für unit tests/feature files/step functions, hierfür modell ohne llm speicehrn
+2) test modell -> e.g. erst modell erzeugen und dann daruas unit tests oder step functions
+3) functional/sequence: automatische berechnung der argumente
+4) backwards tomodel
+
+
+conceptual model for agentelf
+
+
+
+
+usage modell -> verbindung mit concepts und bdd tests
+perhaps a very easy model?
+
+
+typemodel zu model für abstract data type:
+mathematische eigenschaften dokumentieren
+anhand dessen testfälle erzeugen
+funktioniert auch für functional modell
+
+
+neue art methoden zu spezifizieren:
+name
+arguments
+statements:
+   prompt
+   call
+   ...
+arg....
+call support for dot notation
+automatische zuweisung (context)
+
+
+
+delegate pattern
+z.b. projekt struktur
+oder context
+änderungs erweiterungs problematik
+
+bei methoden aufruf usammenbau vielleicht context object einführne zum kennzeichnen
+das dies zusammengebaut werden soll oder @missing
+irgendwie muss man kennzeichen was benötigt wird
+vielleich wirklich context objekte?
+
+g( context , needed: a,b,c )
+irgendwie kennzeichen das context verwendet wird
 
 target in yaml für action (complete path)
 src and class folder as list
@@ -28,6 +109,13 @@ target wahrscheinlich in model(oder defaults in model/from action)
 depending on model type
 aber z.B. create Step Tests normales typemodel
 extra config für bdd tests
+
+
+
+design of delegate template
+for example for using for default values:
+Class -> default + loaded values
+if loaded value = null return default
 
 
 

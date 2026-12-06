@@ -1,4 +1,4 @@
-package org.agentelf.action;
+package org.agentelf.action.model;
 
 import lombok.extern.slf4j.Slf4j;
 import org.agentelf.api.Action;
@@ -7,7 +7,7 @@ import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.javaparser.JavaParserWrapper;
 import org.agentelf.javatype.JavaTypeRepo;
 import org.agentelf.model.AgentelfModel;
-import org.agentelf.model.ModelTypeToJavapoetType;
+import org.agentelf.model.ResolveJavaType;
 import org.agentelf.model.function.MethodWithPrompt;
 import org.agentelf.model.tosource.ToSourceModel;
 import org.agentelf.model.tosource.TypeToSource;
@@ -26,7 +26,7 @@ public class AgentelfModelToSourceModel {
     @Action(arguments = {"model", "typeRepo"}, returnVariable = "toSourceModel")
     public ToSourceModel agentelfModelToSourceModel(AgentelfModel model, JavaTypeRepo typeRepo) throws IOException {
         log.info("model: [{}]", model);
-        ModelTypeToJavapoetType modelTypeToJavapoetType = new ModelTypeToJavapoetType(typeRepo);
+        ResolveJavaType resolveJavaType = new ResolveJavaType(typeRepo);
         Map<ReferenceTypeHandle, TypeToSource> handleToModel = new HashMap<>();
 
         // First we need to add all newly created types to the JavaTypeRepo
@@ -36,7 +36,7 @@ public class AgentelfModelToSourceModel {
         // them we build the java classes without implementation prompts
         // so we can include them when we have a cycle
         SourceBuilder sourceBuilder = new SourceBuilder();
-        model.addToBuilder(sourceBuilder, modelTypeToJavapoetType);
+        model.addToBuilder(sourceBuilder, resolveJavaType);
 
         for(ReferenceTypeHandleAndSource elem : sourceBuilder.build()) {
             TypeToSource typeToSource = new TypeToSource(elem.handle(), elem.javaTypeBuilder());
@@ -46,7 +46,7 @@ public class AgentelfModelToSourceModel {
 
         // here we add all methods
         // they are not added to the source builder
-        ToSourceModel toSourceModel =  new ToSourceModel(handleToModel);
+        ToSourceModel toSourceModel =  new ToSourceModel(handleToModel,model.target());
         model.addPromptAndFunctionsOrMethodsToSourceModel(typeRepo,toSourceModel);
 
         // build the source with all methods
@@ -62,7 +62,7 @@ public class AgentelfModelToSourceModel {
 
         // Now we can rebuild the SourceBuilder for creating the prompts and calling llm in later
         sourceBuilder = new SourceBuilder();
-        model.addToBuilder(sourceBuilder, modelTypeToJavapoetType);
+        model.addToBuilder(sourceBuilder, resolveJavaType);
 
         for(ReferenceTypeHandleAndSource elem : sourceBuilder.build()) {
             handleToModel.get(elem.handle()).resetTypeSpecBuilder(elem.javaTypeBuilder());

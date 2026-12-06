@@ -3,7 +3,7 @@ package org.agentelf.model.typemodel;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.javatype.JavaTypeRepo;
 import org.agentelf.model.FieldDeclaration;
-import org.agentelf.model.ModelTypeToJavapoetType;
+import org.agentelf.model.ResolveJavaType;
 import org.agentelf.model.tosource.ToSourceModel;
 import org.agentelf.sourcebuilder.ClassBuilder;
 import org.agentelf.sourcebuilder.SourceBuilder;
@@ -18,11 +18,11 @@ public record ClassModel(String name,
 
     public void addToBuilder(String packageName,
                              SourceBuilder sourceBuilder,
-                             ModelTypeToJavapoetType modelTypeToJavapoetType) {
+                             ResolveJavaType resolveJavaType) {
         ClassBuilder typeBuilder = sourceBuilder.newClass(packageName, name);
         if (fields != null) {
             for (FieldDeclaration field : fields) {
-                field.addToBuilder(packageName, typeBuilder, modelTypeToJavapoetType);
+                field.addToBuilder(packageName, typeBuilder, resolveJavaType);
             }
         }
     }

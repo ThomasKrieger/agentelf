@@ -1,3 +1,11 @@
+Die intialen modelle sind
+ADT (als modell um andere modelle zu beschreiben)
+typemodel
+
+
+
+
+
 Es gibt die folgenden Modell Typen:
 Für Refactoring
 Für Usage
@@ -11,6 +19,7 @@ Update
 Daten
 Activity
 Functional
+Sequence
 Module/SSTs Schnittsellen Versionierung/Scenarios/Variationen
 Test
 Usage

@@ -9,8 +9,10 @@ import java.io.IOException;
 
 public interface AgentelfModel {
 
+    String target();
+
     void addToBuilder(SourceBuilder sourceBuilder,
-                      ModelTypeToJavapoetType modelTypeToJavapoetType);
+                      ResolveJavaType resolveJavaType);
 
     void addPromptAndFunctionsOrMethodsToSourceModel(JavaTypeRepo typeRepo, ToSourceModel model) throws IOException;
 

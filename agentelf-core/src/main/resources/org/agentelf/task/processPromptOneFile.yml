@@ -1,4 +1,4 @@
-name: processPrompt
+name: processPromptOneFile
 actions:
     - loadSourceAndClassFolder
     - callCreateClassForProcessPrompt

@@ -1,4 +1,4 @@
-package org.agentelf.action;
+package org.agentelf.action.model;
 
 import org.agentelf.api.Action;
 import org.agentelf.model.AgentelfModel;

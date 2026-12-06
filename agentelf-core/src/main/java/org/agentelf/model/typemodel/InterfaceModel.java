@@ -1,7 +1,7 @@
 package org.agentelf.model.typemodel;
 
 import org.agentelf.handle.ReferenceTypeHandle;
-import org.agentelf.model.ModelTypeToJavapoetType;
+import org.agentelf.model.ResolveJavaType;
 import org.agentelf.model.tosource.ToSourceModel;
 import org.agentelf.sourcebuilder.SourceBuilder;
 import org.agentelf.javatype.JavaTypeRepo;
@@ -15,7 +15,7 @@ public record InterfaceModel(String name,
 
     public void addToBuilder(String packageName,
                              SourceBuilder sourceBuilder,
-                             ModelTypeToJavapoetType modelTypeToJavapoetType) {
+                             ResolveJavaType resolveJavaType) {
         sourceBuilder.newInterface(packageName, name);
     }
 

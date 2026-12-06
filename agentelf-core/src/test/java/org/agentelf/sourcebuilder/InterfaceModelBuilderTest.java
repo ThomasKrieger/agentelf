@@ -35,7 +35,7 @@ class InterfaceModelBuilderTest {
 
         assertNotNull(result);
         assertTrue(interfaceBuilder.getReferencedTypes().isEmpty());
-        new CompareUtil().compare(result, "org/agentelf/sourcebuilder/EmptyInterface.txt");
+        new CompareUtil().compare(result, this.getClass(), "EmptyInterface.txt");
     }
 
     @Test
@@ -46,7 +46,7 @@ class InterfaceModelBuilderTest {
         String result = interfaceBuilder.build();
 
         assertTrue(interfaceBuilder.getReferencedTypes().isEmpty());
-        new CompareUtil().compare(result, "org/agentelf/sourcebuilder/InterfaceIntMethod.txt");
+        new CompareUtil().compare(result, this.getClass(), "InterfaceIntMethod.txt");
     }
 
     @Test
@@ -58,7 +58,7 @@ class InterfaceModelBuilderTest {
         String result = interfaceBuilder.build();
 
         assertEquals(Set.of(returnHandle), interfaceBuilder.getReferencedTypes());
-        new CompareUtil().compare(result, "org/agentelf/sourcebuilder/InterfaceStringMethod.txt");
+        new CompareUtil().compare(result, this.getClass(), "InterfaceStringMethod.txt");
     }
 
 
@@ -80,7 +80,7 @@ class InterfaceModelBuilderTest {
         assertEquals(2, interfaceBuilder.getReferencedTypes().size());
         assertTrue(interfaceBuilder.getReferencedTypes().contains(sharedHandle));
         assertTrue(interfaceBuilder.getReferencedTypes().contains(otherHandle));
-        new CompareUtil().compare(result, "org/agentelf/sourcebuilder/InterfaceMultipleMethods.txt");
+        new CompareUtil().compare(result, this.getClass(), "InterfaceMultipleMethods.txt");
 
     }
 

@@ -3,7 +3,7 @@ package org.agentelf.model.typemodel;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import org.agentelf.javatype.JavaTypeRepo;
 import org.agentelf.model.AgentelfModel;
-import org.agentelf.model.ModelTypeToJavapoetType;
+import org.agentelf.model.ResolveJavaType;
 import org.agentelf.model.tosource.ToSourceModel;
 import org.agentelf.sourcebuilder.SourceBuilder;
 import org.agentelf.javatype.ReferenceTypeRepo;
@@ -13,19 +13,20 @@ import java.util.List;
 
 public record TypeModel(String type,
                         @JsonProperty("package") String packageName,
+                        String target,
                         List<InterfaceModel> interfaces,
                         List<ClassModel> classes) implements AgentelfModel {
 
     public void addToBuilder(SourceBuilder sourceBuilder,
-                             ModelTypeToJavapoetType modelTypeToJavapoetType) {
+                             ResolveJavaType resolveJavaType) {
         if(classes != null) {
             for(ClassModel aClassModel : classes) {
-                aClassModel.addToBuilder(packageName,sourceBuilder, modelTypeToJavapoetType);
+                aClassModel.addToBuilder(packageName,sourceBuilder, resolveJavaType);
             }
         }
         if(interfaces != null) {
             for(InterfaceModel anInterfaceModel : interfaces) {
-                anInterfaceModel.addToBuilder(packageName,sourceBuilder, modelTypeToJavapoetType);
+                anInterfaceModel.addToBuilder(packageName,sourceBuilder, resolveJavaType);
             }
         }
     }

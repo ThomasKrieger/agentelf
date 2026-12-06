@@ -1,7 +1,7 @@
 package org.agentelf.model.functional;
 
 import org.agentelf.model.FieldDeclaration;
-import org.agentelf.model.ModelTypeToJavapoetType;
+import org.agentelf.model.ResolveJavaType;
 import org.agentelf.sourcebuilder.RecordBuilder;
 import org.agentelf.sourcebuilder.SourceBuilder;
 
@@ -13,11 +13,11 @@ public record Immutable(String name, List<FieldDeclaration> fields) implements A
     @Override
     public void addToBuilder(String packageName,
                              SourceBuilder sourceBuilder,
-                             ModelTypeToJavapoetType modelTypeToJavapoetType,
+                             ResolveJavaType resolveJavaType,
                              Set<NotYetBuiltToInterface> notYetBuilt) {
         RecordBuilder typeBuilder = sourceBuilder.newRecord(packageName, name);
         for(FieldDeclaration field : fields) {
-            field.addToBuilder(packageName,typeBuilder, modelTypeToJavapoetType);
+            field.addToBuilder(packageName,typeBuilder, resolveJavaType);
         }
     }
 

@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.javatype.JavaTypeRepo;
 import org.agentelf.model.AgentelfModel;
-import org.agentelf.model.ModelTypeToJavapoetType;
+import org.agentelf.model.ResolveJavaType;
 import org.agentelf.model.tosource.ToSourceModel;
 import org.agentelf.sourcebuilder.JavaTypeBuilder;
 import org.agentelf.sourcebuilder.SourceBuilder;
@@ -17,21 +17,22 @@ import java.util.Set;
 
 public record FunctionalModel(String type,
                               @JsonProperty("package") String packageName,
+                              String target,
                               List<Variations> variations,
                               List<Immutable> immutables,
                               List<FunctionWithPrompt> functions) implements AgentelfModel {
 
     public void addToBuilder(SourceBuilder sourceBuilder,
-                             ModelTypeToJavapoetType modelTypeToJavapoetType) {
+                             ResolveJavaType resolveJavaType) {
         Set<NotYetBuiltToInterface> notYetBuilt = new HashSet<>();
         if(immutables != null) {
             for(Immutable type : immutables) {
-                type.addToBuilder(packageName,sourceBuilder, modelTypeToJavapoetType,notYetBuilt);
+                type.addToBuilder(packageName,sourceBuilder, resolveJavaType,notYetBuilt);
             }
         }
         if(variations != null) {
             for(Variations type : variations) {
-                type.addToBuilder(packageName,sourceBuilder, modelTypeToJavapoetType,notYetBuilt);
+                type.addToBuilder(packageName,sourceBuilder, resolveJavaType,notYetBuilt);
             }
         }
         for(NotYetBuiltToInterface notYet : notYetBuilt) {

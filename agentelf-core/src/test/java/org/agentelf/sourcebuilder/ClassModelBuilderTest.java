@@ -23,7 +23,7 @@ class ClassModelBuilderTest {
         ClassBuilder classBuilder = new ClassBuilder(new ReferenceTypeHandle("empty" , "EmptyClass"));
         String result = classBuilder.build();
         assertTrue(classBuilder.getReferencedTypes().isEmpty());
-        new CompareUtil().compare(result, "org/agentelf/sourcebuilder/EmptyClass.txt");
+        new CompareUtil().compare(result, this.getClass(), "EmptyClass.txt");
     }
 
     @Test
@@ -35,7 +35,7 @@ class ClassModelBuilderTest {
 
         String result = classBuilder.build();
         assertTrue(classBuilder.getReferencedTypes().isEmpty());
-        new CompareUtil().compare(result, "org/agentelf/sourcebuilder/SampleClassVoid.txt");
+        new CompareUtil().compare(result, this.getClass(), "SampleClassVoid.txt");
     }
 
     @Test
@@ -49,7 +49,7 @@ class ClassModelBuilderTest {
         String result = classBuilder.build();
 
         assertTrue(classBuilder.getReferencedTypes().isEmpty());
-        new CompareUtil().compare(result, "org/agentelf/sourcebuilder/SampleClassInt.txt");
+        new CompareUtil().compare(result, this.getClass(), "SampleClassInt.txt");
     }
 
     @Test
@@ -72,7 +72,7 @@ class ClassModelBuilderTest {
         String result = classBuilder.build();
 
         assertEquals(Set.of(stringHandle, listHandle), classBuilder.getReferencedTypes());
-        new CompareUtil().compare(result, "org/agentelf/sourcebuilder/SampleClassObjects.txt");
+        new CompareUtil().compare(result, this.getClass(), "SampleClassObjects.txt");
     }
 
     @Test
@@ -85,7 +85,7 @@ class ClassModelBuilderTest {
         String result = classBuilder.build();
 
         assertTrue(classBuilder.getReferencedTypes().isEmpty());
-        new CompareUtil().compare(result, "org/agentelf/sourcebuilder/SampleClassFieldInt.txt");
+        new CompareUtil().compare(result, this.getClass(), "SampleClassFieldInt.txt");
     }
 
     @Test
@@ -99,7 +99,7 @@ class ClassModelBuilderTest {
         String result = classBuilder.build();
 
         assertEquals(Set.of(stringHandle), classBuilder.getReferencedTypes());
-        new CompareUtil().compare(result, "org/agentelf/sourcebuilder/SampleClassFieldString.txt");
+        new CompareUtil().compare(result, this.getClass(), "SampleClassFieldString.txt");
     }
 
 

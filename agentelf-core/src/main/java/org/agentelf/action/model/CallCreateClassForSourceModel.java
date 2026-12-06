@@ -1,6 +1,7 @@
-package org.agentelf.action;
+package org.agentelf.action.model;
 
 import lombok.RequiredArgsConstructor;
+import org.agentelf.action.SaveFile;
 import org.agentelf.api.Action;
 import org.agentelf.handle.MethodHandle;
 import org.agentelf.handle.ReferenceTypeHandle;
@@ -16,9 +17,12 @@ import org.agentelf.yaml.TaskAndActionFactory;
 import org.agentelf.yaml.TaskDescription;
 import org.springframework.stereotype.Component;
 
+import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
+
+import static org.agentelf.action.SaveFile.createTargetFilePath;
 
 @Component
 @RequiredArgsConstructor
@@ -26,7 +30,7 @@ public class CallCreateClassForSourceModel {
 
     private final ApplyTemplate applyTemplate;
     private final TaskAndActionFactory taskAndActionFactory;
-    private final SaveClass saveClass;
+    private final SaveFile saveFile;
 
     @Action(arguments = {"toSourceModel", "taskMap", "typeRepo"})
     public void callCreateClassForSourceModel(ToSourceModel toSourceModel,
@@ -39,9 +43,6 @@ public class CallCreateClassForSourceModel {
             if(! type.isAbstract(new JavaParserWrapper()) && ( (! allMethods.isEmpty()) || type.hasTypePrompt())) {
                 RunVariables runVariables = new RunVariables();
                 runVariables.setTypeRepo(typeRepo);
-                runVariables.setCurrentType(type);
-                runVariables.setToSourceModel(toSourceModel);
-
                 Map<String,Object> context = new HashMap<>();
                 context.put("fullQualifiedName" , handle.fullQualifiedName());
                 String prompt =
@@ -51,15 +52,14 @@ public class CallCreateClassForSourceModel {
                 runVariables.setPrompt(prompt);
                 runVariables.setProcessedTypes(new HashSet<>());
                 runVariables.getProcessedTypes().add(handle);
-                runVariables.setClassName(handle.name());
-                runVariables.setPackageName(handle.packageName());
+                runVariables.setTargetFile(createTargetFilePath(toSourceModel.getTarget(), handle.packageName(), handle.name()));
                 TaskDescription taskDescription = taskMap.get("createClass");
                 Task task = taskDescription.build(taskAndActionFactory);
                 task.execute(runVariables);
                 type.update(runVariables.getCreatedClass());
-                typeRepo.getReferenceTypeRepo().put(handle,runVariables.getCreatedClass());
             } else {
-                saveClass.saveClass(type.getSourceAsString(),handle.packageName(), handle.name(),false);
+                Path targetFile = createTargetFilePath(toSourceModel.getTarget(), handle.packageName(), handle.name());
+                saveFile.saveFile(type.getSourceAsString(),targetFile);
             }
         }
     }
@@ -67,7 +67,5 @@ public class CallCreateClassForSourceModel {
     private static String noOp(String in) {
         return in;
     }
-
-
 
 }

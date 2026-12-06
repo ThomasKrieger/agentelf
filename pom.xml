@@ -158,6 +158,7 @@
     <modules>
         <module>agentelf-core</module>
         <module>agentelf-step-functions</module>
+        <module>agentelf-e2e-tests</module>
     </modules>
 
 </project>
