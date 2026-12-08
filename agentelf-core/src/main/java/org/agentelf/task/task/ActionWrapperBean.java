@@ -1,5 +1,6 @@
 package org.agentelf.task.task;
 
+import lombok.extern.slf4j.Slf4j;
 import org.agentelf.api.Action;
 import org.agentelf.task.RunVariables;
 import org.apache.commons.beanutils2.PropertyUtils;
@@ -9,6 +10,7 @@ import java.lang.reflect.Method;
 import java.util.LinkedList;
 import java.util.List;
 
+@Slf4j
 public class ActionWrapperBean implements ActionWrapper {
 
     private final Object bean;
@@ -47,8 +49,8 @@ public class ActionWrapperBean implements ActionWrapper {
                     }
                 }
             }
-        } catch (IllegalAccessException | InvocationTargetException | NoSuchMethodException e) {
-            e.printStackTrace();
+        } catch (IllegalAccessException | InvocationTargetException | NoSuchMethodException | IllegalArgumentException e) {
+            log.error("error executing:" + bean.getClass(), e);
             throw new RuntimeException(e);
         }
         if(! actionFound) {

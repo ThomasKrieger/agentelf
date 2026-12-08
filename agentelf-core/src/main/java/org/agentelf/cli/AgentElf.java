@@ -5,6 +5,7 @@ import org.agentelf.yaml.TaskAndActionFactorySpring;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
 import java.io.IOException;
+import java.io.Reader;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
@@ -23,12 +24,22 @@ public class AgentElf {
             new Initialize().initialize(true);
             return;
         }
-
         new Initialize().initialize(false);
-
-        new RunTask(new LoadTasks().getYamlFilesFromClassPath(),
-                    new TaskAndActionFactorySpring(new AnnotationConfigApplicationContext(AppConfig.class)))
-                .run(Files.newBufferedReader(Paths.get(taskNameOrFile)));
+        processTask(taskNameOrFile,AppConfig.class);
     }
+
+    public TaskAndActionFactorySpring processTask(String taskNameOrFile,
+                                                  Class appConfig) throws IOException {
+        try(Reader reader =  Files.newBufferedReader(Paths.get(taskNameOrFile))) {
+            TaskAndActionFactorySpring taskAndActionFactorySpring = new TaskAndActionFactorySpring(new AnnotationConfigApplicationContext(appConfig));
+            new RunTask(new LoadTasks().getYamlFilesFromClassPath(),
+                    taskAndActionFactorySpring).run(reader);
+            return taskAndActionFactorySpring;
+        }
+
+
+
+    }
+
 
 }

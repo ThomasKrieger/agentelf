@@ -9,7 +9,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 @Component
-public class SaveFile {
+public class SaveFile implements ISaveFile {
 
     private final FileOutput fileOutput;
 
@@ -17,7 +17,7 @@ public class SaveFile {
         this.fileOutput = fileOutput;
     }
 
-    @Action(arguments = {"llmResponse", "targetFile"  })
+    @Action(arguments = {"llmResponse", "targetFile"})
     public void saveFile(String llmResponse, Path targetFile) throws Exception {
         Path directory = targetFile.getParent();
         Path fileName = targetFile.getFileName();

@@ -6,4 +6,4 @@ actions:
     - callLLM
     - removeMarkdownTags
     - setCreatedClass
-    - saveClass
+    - saveFile

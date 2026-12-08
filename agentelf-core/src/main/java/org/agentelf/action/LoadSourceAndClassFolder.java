@@ -2,15 +2,17 @@ package org.agentelf.action;
 
 import com.github.javaparser.ast.CompilationUnit;
 import com.github.javaparser.ast.nodeTypes.NodeWithName;
+import lombok.AllArgsConstructor;
 import org.agentelf.api.Action;
+import org.agentelf.config.ConfigRepository;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.javaparser.JavaParserWrapper;
-import org.agentelf.javatype.ReferenceTypeRepo;
 import org.agentelf.javatype.JavaTypeRepo;
+import org.agentelf.javatype.ReferenceTypeRepo;
 import org.agentelf.javatype.UpdateTypeRepoWithClassesFromRuntime;
 import org.agentelf.javatype.referencetypedescription.FromSource;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
+import sootup.core.inputlocation.AnalysisInputLocation;
 import sootup.core.model.SourceType;
 import sootup.java.bytecode.frontend.inputlocation.PathBasedAnalysisInputLocation;
 import sootup.java.core.views.JavaView;
@@ -18,40 +20,34 @@ import sootup.java.core.views.JavaView;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Stream;
 
 @Component
+@AllArgsConstructor
 public class LoadSourceAndClassFolder {
 
-    private final Path sourceMainDir;
-    private final Path sourceTestDir;
-    private final Path classMainDir;
-    private final Path classTestDir;
+    private final ConfigRepository configRepository;
 
-    public LoadSourceAndClassFolder(@Value("${src.main}") Path sourceMainDir,
-                                    @Value("${src.test}") Path sourceTestDir,
-                                    @Value("${class.main}") Path classMainDir,
-                                    @Value("${class.test}") Path classTestDir) {
-        this.sourceMainDir = sourceMainDir;
-        this.sourceTestDir = sourceTestDir;
-        this.classMainDir = classMainDir;
-        this.classTestDir = classTestDir;
-    }
 
     @Action(arguments = {"typeRepo"})
     public void loadSourceAndClassFolder(JavaTypeRepo typeRepo) throws IOException {
-        JavaParserWrapper javaParserWrapper = new JavaParserWrapper();
-        processSrc(sourceMainDir,javaParserWrapper,typeRepo.getReferenceTypeRepo());
-        processSrc(sourceTestDir,javaParserWrapper,typeRepo.getReferenceTypeRepo());
-
-        JavaView view = new JavaView(
-                List.of(PathBasedAnalysisInputLocation.create(classMainDir,SourceType.Application),
-                        PathBasedAnalysisInputLocation.create(classTestDir,SourceType.Application)));
-
+        projectRoots().forEach( projectRoot -> {
+            try {
+                processProjectSource(projectRoot,typeRepo);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        });
+        List<AnalysisInputLocation> list = new LinkedList<>();
+        projectRoots().forEach( root -> appendClassFolder(root, list));
+        JavaView view = new JavaView(list);
         view.getClasses().forEach(sootClass -> {
             typeRepo.getReferenceTypeRepo().update(sootClass);
         });
+
+
         new UpdateTypeRepoWithClassesFromRuntime().update(typeRepo.getReferenceTypeRepo());
     }
 
@@ -64,6 +60,26 @@ public class LoadSourceAndClassFolder {
                     .forEach( javaFile ->  parseFile(javaFile,javaParserWrapper,referenceTypeRepo) );
         }
     }
+
+    private void processProjectSource(Path projectRoot, JavaTypeRepo typeRepo) throws IOException {
+        JavaParserWrapper javaParserWrapper = new JavaParserWrapper();
+        processSrc(projectRoot.resolve("src/main/java"),javaParserWrapper,typeRepo.getReferenceTypeRepo());
+        processSrc(projectRoot.resolve("src/test/java"),javaParserWrapper,typeRepo.getReferenceTypeRepo());
+    }
+
+    private void appendClassFolder(Path projectRoot, List<AnalysisInputLocation> list) {
+        list.add(PathBasedAnalysisInputLocation.create(projectRoot.resolve("target/classes"), SourceType.Application));
+        list.add(PathBasedAnalysisInputLocation.create(projectRoot.resolve("target/test-classes"), SourceType.Application));
+    }
+
+    private List<Path> projectRoots() {
+        List<String> projects = configRepository.getConfig().projects();
+        if(projects == null) {
+            return List.of(Path.of("."));
+        }
+        return projects.stream().map(Path::of).toList();
+    }
+
 
     private void parseFile(Path javaFile,
                            JavaParserWrapper javaParserWrapper,

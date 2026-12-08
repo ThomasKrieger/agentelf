@@ -1,6 +1,6 @@
-src:
-  main: src/main/java
-  test: src/test/java
-class:
-  main: target/classes
-  test: target/test-classes
+context-dir: .agentelf/context
+llm:
+  type: GeminiBatch
+  model: gemini-4-argon
+  timeout: 300000
+  max-retries: 10

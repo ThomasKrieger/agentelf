@@ -1,5 +1,6 @@
 package org.agentelf.yaml;
 
+import lombok.Getter;
 import org.agentelf.llm.LLMModelType;
 import org.agentelf.task.task.ActionWrapper;
 import org.agentelf.task.task.ActionWrapperBean;
@@ -10,6 +11,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class TaskAndActionFactorySpring implements TaskAndActionFactory  {
 
+    @Getter
     private final BeanFactory beanFactory;
 
     public TaskAndActionFactorySpring(BeanFactory beanFactory) {

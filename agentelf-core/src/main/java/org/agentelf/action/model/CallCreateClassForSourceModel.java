@@ -1,18 +1,18 @@
 package org.agentelf.action.model;
 
 import lombok.RequiredArgsConstructor;
-import org.agentelf.action.SaveFile;
+import org.agentelf.action.ISaveFile;
 import org.agentelf.api.Action;
 import org.agentelf.handle.MethodHandle;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.javaparser.JavaParserWrapper;
+import org.agentelf.javatype.JavaTypeRepo;
 import org.agentelf.model.function.MethodWithPrompt;
 import org.agentelf.model.tosource.ToSourceModel;
 import org.agentelf.model.tosource.TypeToSource;
 import org.agentelf.mustache.ApplyTemplate;
 import org.agentelf.task.RunVariables;
 import org.agentelf.task.task.Task;
-import org.agentelf.javatype.JavaTypeRepo;
 import org.agentelf.yaml.TaskAndActionFactory;
 import org.agentelf.yaml.TaskDescription;
 import org.springframework.stereotype.Component;
@@ -30,7 +30,7 @@ public class CallCreateClassForSourceModel {
 
     private final ApplyTemplate applyTemplate;
     private final TaskAndActionFactory taskAndActionFactory;
-    private final SaveFile saveFile;
+    private final ISaveFile saveFile;
 
     @Action(arguments = {"toSourceModel", "taskMap", "typeRepo"})
     public void callCreateClassForSourceModel(ToSourceModel toSourceModel,

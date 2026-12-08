@@ -4,6 +4,20 @@ typemodel
 
 
 
+Source/Test/Gherkin Tests als zentrum
+
+
+<- Create: ADT/Types
+
+-> Usage und Test einmal um bessere prompts zu erzeugen
+als doku wie benutezn
+und für templates (meta funtkioenen)
+
+<-> Change/Refactoring
+
+-> Explain/Report
+
+
 
 
 Es gibt die folgenden Modell Typen:

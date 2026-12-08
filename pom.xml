@@ -28,6 +28,16 @@
                 <scope>import</scope>
             </dependency>
             <dependency>
+                <groupId>org.agentelf</groupId>
+                <artifactId>agentelf-core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.agentelf</groupId>
+                <artifactId>agentelf-step-functions</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
                 <groupId>ch.qos.logback</groupId>
                 <artifactId>logback-classic</artifactId>
                 <version>1.5.18</version>

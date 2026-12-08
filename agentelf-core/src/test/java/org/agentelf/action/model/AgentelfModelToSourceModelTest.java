@@ -25,7 +25,7 @@ public class AgentelfModelToSourceModelTest {
     @MethodSource("cases")
     void callShouldLeadToExpectedResult(ModelToExpectedJavaTypes modelToExpectedJavaTypes) throws IOException {
         JavaTypeRepo javaTypeRepo = new JavaTypeRepo();
-        javaTypeRepo.getReferenceTypeRepo().put(new ReferenceTypeHandle("java.lang" , "String"));
+        javaTypeRepo.getReferenceTypeRepo().addForImportLookupOnly(new ReferenceTypeHandle("java.lang" , "String"));
         AgentelfModelToSourceModel action = new AgentelfModelToSourceModel();
         try (InputStream inputStream = this.getClass().getResourceAsStream(modelToExpectedJavaTypes.modelFile())) {
             AgentelfModel model = new AgentelfModelParser().load(inputStream);
@@ -42,8 +42,14 @@ public class AgentelfModelToSourceModelTest {
 
     static Stream<ModelToExpectedJavaTypes> cases() {
         return Stream.of(
-            new ModelToExpectedJavaTypes( "SourceBuilder.yml" , List.of(new ExpectedJavaType(
-                    new ReferenceTypeHandle("org.agentelf.sourcebuilder","MethodBuilder"), "MethodBuilder.txt")))
+            new ModelToExpectedJavaTypes( "OneClass.yml" ,
+                    List.of(new ExpectedJavaType(
+                            new ReferenceTypeHandle("org.agentelf.sourcebuilder","MethodBuilder"),
+                            "OneClass.txt"))),
+                new ModelToExpectedJavaTypes( "OneInterface.yml" ,
+                        List.of(new ExpectedJavaType(
+                                new ReferenceTypeHandle("org.agentelf.sourcebuilder","ITypeBuilder"),
+                                "OneInterface.txt")))
         );
     }
 

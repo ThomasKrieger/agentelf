@@ -1,0 +1,11 @@
+type: type
+target: src/main/java
+package: "org.agentelf.sourcebuilder"
+classes:
+  - name: MethodBuilder
+    fields:
+      - type: com.palantir.javapoet.MethodSpec.Builder
+        name: builder
+    methods:
+      - declaration: com.palantir.javapoet.MethodSpec build()
+        prompt: Creates a MethodSpec by adding pendingAnnotationBuilder

@@ -2,6 +2,22 @@ A Concepts does not directly map to a class
 A higher abstraction level than types or adt
 as sn  exterme case a one to one mapping between class and concept
 
+currently we do not work directly with concepts
+do not use concept
+and we also do not use a mapping between concept -> model
+rather we add additional info to the model for stuff which can not be dirctly modeled 
+through code
+here we bnasically go bottom up from code -> concepts
+going top down has the disandvantage that the rules and representation
+of concepts are unlimited, depending on the problem domain
+so it is propably better to extend the soluton domain with additional
+functions to go further to concepts which are rther unlimited
+and where the rules are also unlimited
+as tge goal is to represent the concepts of the problem doamin directly
+in the solution domain this should be useful
+
+
+
 for agentelf for example a concept is a
 model or a task ar an action
 

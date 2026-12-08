@@ -136,6 +136,11 @@
             <artifactId>spring-test</artifactId>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>org.agentelf</groupId>
+            <artifactId>agentelf-step-functions</artifactId>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>

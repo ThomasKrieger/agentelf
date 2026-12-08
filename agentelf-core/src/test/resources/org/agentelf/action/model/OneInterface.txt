@@ -1,0 +1,12 @@
+package org.agentelf.sourcebuilder;
+
+import com.palantir.javapoet.AnnotationSpec.Builder;
+import com.palantir.javapoet.MethodSpec;
+import java.lang.String;
+
+public interface ITypeBuilder {
+
+    Builder addAnnotation(String referenceType);
+
+    MethodSpec build();
+}

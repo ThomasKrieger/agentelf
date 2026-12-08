@@ -20,7 +20,7 @@ public class CallCreateClassForProcessPrompt {
 
     private final TaskAndActionFactory taskAndActionFactory;
 
-    @Action(arguments = {"target", "taskMap", "typeRepo" , "includes" })
+    @Action(arguments = {"target", "prompt" , "taskMap", "typeRepo" , "includes" })
     public void callCreateClassForProcessPrompt(String target,
                                                 String prompt,
                                                 Map<String, TaskDescription> taskMap,

@@ -12,15 +12,13 @@ public class CompareUtil {
 
     public void compare(String newText, Class clazz, String path) throws IOException {
         try (InputStream inputStream = clazz.getResourceAsStream(path)) {
-            List<String> newLines = newText.lines().toList();
 
+            List<String> newLines = newText.lines().toList().stream().filter(s -> !s.isBlank()).toList();
             String oldText = new String(inputStream.readAllBytes(),
-            StandardCharsets.UTF_8);
-
-            List<String> oldLines =oldText.lines().toList();
+                    StandardCharsets.UTF_8);
+            List<String> oldLines = oldText.lines().toList().stream().filter(s -> !s.isBlank()).toList();
             int maxLines = Math.max(oldLines.size(), newLines.size());
             boolean different = false;
-
             for (int i = 0; i < maxLines; i++) {
                 String oldLine = i < oldLines.size() ? oldLines.get(i) : null;
                 String newLine = i < newLines.size() ? newLines.get(i) : null;
@@ -28,7 +26,6 @@ public class CompareUtil {
                     different = true;
                 }
             }
-
             if (different) {
                 System.err.println("old text:");
                 System.err.println("-------------------------------------");

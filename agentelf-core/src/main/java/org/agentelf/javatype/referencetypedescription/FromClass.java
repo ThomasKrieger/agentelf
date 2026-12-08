@@ -1,4 +1,4 @@
 package org.agentelf.javatype.referencetypedescription;
 
-public class ClassOnly {
+public class FromClass {
 }

@@ -1,7 +1,7 @@
 package org.agentelf.action.model;
 
 import lombok.RequiredArgsConstructor;
-import org.agentelf.action.SaveFile;
+import org.agentelf.action.ISaveFile;
 import org.agentelf.api.Action;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.model.tosource.ToSourceModel;
@@ -16,7 +16,7 @@ import static org.agentelf.action.SaveFile.createTargetFilePath;
 @RequiredArgsConstructor
 public class SaveToSourceModel {
 
-    private final SaveFile saveFile;
+    private final ISaveFile saveFile;
 
     @Action(arguments = {"toSourceModel"})
     public void saveToSourceModel(ToSourceModel toSourceModel) throws Exception {

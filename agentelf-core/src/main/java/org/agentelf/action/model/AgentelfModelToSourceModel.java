@@ -57,7 +57,11 @@ public class AgentelfModelToSourceModel {
             if (! type.isAbstract(new JavaParserWrapper()) && !allMethods.isEmpty()) {
                 type.setUpdatedSource(new JavaParserWrapper().parse(
                         type.withAllMethods(allMethods, AgentelfModelToSourceModel::replacePrompt)).getCompilationUnit());
+            } else {
+                type.setUpdatedSource(new JavaParserWrapper().parse(
+                        type.withDeclaredMethods()).getCompilationUnit());
             }
+
         }
 
         // Now we can rebuild the SourceBuilder for creating the prompts and calling llm in later

@@ -1,0 +1,18 @@
+package org.agentelf.sourcebuilder;
+
+import com.palantir.javapoet.MethodSpec;
+import com.palantir.javapoet.MethodSpec.Builder;
+
+public class MethodBuilder {
+  private Builder builder;
+
+  public MethodBuilder(Builder builder) {
+    this.builder = builder;
+  }
+
+  public MethodSpec build() {
+    // Creates a MethodSpec by adding pendingAnnotationBuilder;
+  }
+}
+Only implement org.agentelf.sourcebuilder.MethodBuilder
+Output exactly one compilable Java class and nothing else.

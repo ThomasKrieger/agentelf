@@ -1,0 +1,9 @@
+task:    processPromptOneFile
+prompt: > 
+     create a unit test for InterfaceBuilder
+     Test each method
+     Include all edge cases
+     Output exactly one compilable Java class and nothing else.
+includes:
+  - src/main/java/org/agentelf/e2e/LlmMock.java
+target: src/test/java/org/agentelf/e2e/LlmMockTest.java

@@ -56,14 +56,14 @@ public record FunctionalModel(String type,
     public void addTypesToRepo(ReferenceTypeRepo referenceTypeRepo) {
         if(immutables != null) {
             for(Immutable type : immutables) {
-                 referenceTypeRepo.put(new ReferenceTypeHandle(packageName,type.name()));
+                 referenceTypeRepo.addForImportLookupOnly(new ReferenceTypeHandle(packageName,type.name()));
             }
         }
         if(variations != null) {
             for(Variations type : variations) {
-                referenceTypeRepo.put(new ReferenceTypeHandle(packageName,type.name()));
+                referenceTypeRepo.addForImportLookupOnly(new ReferenceTypeHandle(packageName,type.name()));
                 for(String implementing : type.either()) {
-                    referenceTypeRepo.put(new ReferenceTypeHandle(packageName,implementing));
+                    referenceTypeRepo.addForImportLookupOnly(new ReferenceTypeHandle(packageName,implementing));
                 }
             }
         }

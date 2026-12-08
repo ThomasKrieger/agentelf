@@ -1,12 +1,158 @@
-config
-   für einlesen src/classes
-   für llm
-   für context dir
+type repo über gherkin tests:
+package lookup
+get Source
+inheritance tree
+erst später usage
+
+wir haben zwei typen:
+SourceDescription
+RelationDescription
+
+ReferenceTypeDescription ->
+SourceDescription, RelationDescription
+Model/Java+Class später auch nur Class
+
+addModel
+addJava
+addByteCode
 
 
-TypeToSource
-String getSourceAsString()
-should include declared methods
+getSourceDescription()
+getRelationDescription()
+
+
+
+
+
+gherkin tests aus prompts erzeugen muss ich noch analysieren
+was da die beste vorgehensweise ist
+
+wie funtkioniert x für änderung modell mit hilfe llm erzuegen
+
+aktuell:
+TypeRepo add inhertiance bei agentelf -> tosouce model
+offen ob ich ein löschen usw wirklich benötige
+und cachen
+aktuell fehlt jars einlesen und hierfür inheritance tree bauen
+prüfen beim einlesen über klassenb`
+
+
+
+
+1) prompts für unit tests/feature files/step functions, hierfür modell ohne llm speicehrn
+2) test modell -> e.g. erst modell erzeugen und dann daruas unit tests oder step functions
+3) functional/sequence: automatische berechnung der argumente
+4) backwards tomodel
+
+
+neue art methoden zu spezifizieren:
+name
+arguments
+statements:
+prompt
+call
+...
+arg....
+call support for dot notation
+automatische zuweisung (context)
+
+
+
+logback für test
+
+modelle über prompt erzuegen:
+json format oder xml
+oder java records?
+wie schema defenieren?
+probably bst to normalize using regexp
+llm fragen
+
+die drei wesentlchen punkte 
+abhängigkeiten
+und darstellung
+komplexität
+-> module um abhängikeiten explizit zu modellieren
+und dependent types und typestates
+wie könnte ein explizites modell dieser abhängigkeiten aussehen?
+
+die wesentlcihen funtkionen:
+ezeugen
+ändern 
+nutzen
+test
+Refactoring
+
+
+Andersformuliert:
+Ziel Lose gekoopelte anzahl von Komponenten die in sich wieder aus lsoe gekoppelten 
+einzehl teilten bestehen (rekursiv)
+ausgewogenhe lösung
+-> welche technik wann wie nutzen um das ziel zu erreichen
+z.B. schon beim erzeugen mit modulen und grenzen arbeiten
+oder erstmal mit tests/szenarien
+was jeweils genereieren lassen?
+e.g. beim erzeugen hat bman jeweils ein start eingabe -> generirtes ziel
+haupt technik growing also nicht top down oder bottom up
+sondern mit kleinen zentralen komponenten starten und dann weiter eintwickeln
+aslo module erst später defineiren, ggf auch automatisch vorschöagen lassen
+creqte im wesentlcxihen auf adt/type oder beispiele und beispiele über prompt 
+erzeugen (hierfür vielleicht noch einfaches modell)
+-> einfaches ausmultiplizieren?
+-> welce variablen?
+templates/struktur vorgeben (offen ob dsa notwendig ist?)
+vielelicht ein einfaches mustache tempalte?
+erstmal für jede funktion e.g. create/change eigene techniken
+eigene actions -> offen ein bisschen bei modellen?
+auch jeweils eigene modelle?
+
+
+add generated sources/classes z.B. antlr from target to
+LoadSourceAndClassFolder
+
+
+generate for an adt all possible values
+dependent/independent -> test
+potential values
+nicht immer interfaces aber eine function benötigt z.b. 
+nur n variablen
+oder auch reihenfolge unabhängig
+-> implizites wissen
+welche informationen muss man vorgeben wie z.B. potential values
+welche können berechnet werden wie z.b. abhängigkeiten?
+
+
+abhängigkeiten sind wahrscheinlcih die entscheidende 
+information für verständnis/änderungen 
+am besten über analyse des byte codes
++ moddule/grenzen/seams
++ wir haben allerdings mehrere arten von abhängigkeiten:
++ statische abhängigkeieten a uses imports extens call b
++ dynamisch a muss vor b aufgereufen werden
++ daten abhängigkeiten wenn wert x dann ist variable y = 5
+d.h. wir benötigen techniken um auch die dynamischen und daten abhängigkeiten
+explizit zu machen
+
+
+structural types:
+a class uses an interface and there is maping of other classes if they have
+the same methods as the interface expects to this interface using an adapter
+
+
+
+
+if a test on unti test level is enough depends on 
+if they are independent e.g. if we kow all input constellation for the class
+and all constellations occour
+first the class could work with more than actually needed
+basically meaning/definition of orthogonal
+(e.g. based on interfaces)
+perhaps with llm easier to achieve
+documentation
+tests dependent on all possible values
+intresting especially forbiddne values
+values which can actually not happen?
+how to reason about this
+how to represent dependent types in java
 
 
 modelle mit target
@@ -26,8 +172,6 @@ support for plans:
   clarify how something needs to be implememnted
 
 
-remove test flag
-action for one prompt one file
 action prompt für gherkin tests (multiple files)
 step functions
     offen step functions struktur
@@ -36,40 +180,17 @@ multiple classes
 hierfür end to end test:
    pro task ein test
    call llm und save überschreiben
-type repo über gherkin tests
 
-
-1) prompts für unit tests/feature files/step functions, hierfür modell ohne llm speicehrn
-2) test modell -> e.g. erst modell erzeugen und dann daruas unit tests oder step functions
-3) functional/sequence: automatische berechnung der argumente
-4) backwards tomodel
 
 
 conceptual model for agentelf
-
-
 
 
 usage modell -> verbindung mit concepts und bdd tests
 perhaps a very easy model?
 
 
-typemodel zu model für abstract data type:
-mathematische eigenschaften dokumentieren
-anhand dessen testfälle erzeugen
-funktioniert auch für functional modell
 
-
-neue art methoden zu spezifizieren:
-name
-arguments
-statements:
-   prompt
-   call
-   ...
-arg....
-call support for dot notation
-automatische zuweisung (context)
 
 
 
@@ -124,23 +245,6 @@ propably similar/also to need solve
 function based on structure/make function independent on specific parts of the structure
 
 
-
-
-withDeclaredNethod bie interface und test
-bzw eine methode?
-wir müssen ja alle speichern?
-
-Test für AgentelfModelToSourceModel
-SaveToSourceModel
-(n yaml dateien)
-
-type repo umbauen:
-inheritance tree... refreshable/oder neu aufbauen?
-bzw vielleicht erst im 2 schritt erzeugen
-bdd/tdd driven
-ADT bleibt bestehen (Input Data)
-Service Strukur?
-als abstract data type -> das ist ja eigenlich die test beschreibung für types
 
 
 modelling der verben:

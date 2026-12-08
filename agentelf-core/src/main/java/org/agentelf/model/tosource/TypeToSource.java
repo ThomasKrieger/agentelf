@@ -95,12 +95,25 @@ public class TypeToSource implements ReferenceTypeDescription {
       this.typeSpecBuilder = typeSpecBuilder;
    }
 
-   public String withAllMethods(Map<MethodHandle, MethodWithPrompt> allMethods, Function<String,String> processPrompt) {
+   public String withAllMethods(Map<MethodHandle, MethodWithPrompt> allMethods,
+                                Function<String,String> processPrompt) {
       for(MethodWithPrompt methodWithPrompt : allMethods.values()) {
          methodWithPrompt.addToBuilder(typeSpecBuilder,processPrompt);
       }
 
       return typeSpecBuilder.build();
+   }
+
+    public String withDeclaredMethods() {
+       for(MethodWithPrompt methodWithPrompt : methodHandleToPrompt.values()) {
+          methodWithPrompt.addToBuilder(typeSpecBuilder,TypeToSource::setPromptToBlank);
+       }
+
+       return typeSpecBuilder.build();
+    }
+
+   private static String setPromptToBlank(String in) {
+      return "";
    }
 
 }

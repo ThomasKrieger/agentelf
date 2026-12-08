@@ -29,14 +29,6 @@ public class ReferenceTypeRepo {
 
     private final InheritanceGraph inheritanceGraph = new InheritanceGraph();
     private final Map<String, Set<ReferenceTypeHandle>> nameToHandle = new HashMap<>();
-    /**
-     * ReferenceTypeDescription
-     *      used for getting not implemented classes
-     *      lookup from classes which are not known to the llm
-     *
-     *  ReferenceTypeDescription : FromSource | TypeToSource | FromClass
-     *
-     */
     private final Map<ReferenceTypeHandle, ReferenceTypeDescription> handleToSource = new HashMap<>();
 
     public PackageLookupResult lookup(String name) {
@@ -52,6 +44,20 @@ public class ReferenceTypeRepo {
         }
         return new PackageLookupResult.OneResult(result.stream().findFirst().get());
     }
+
+    /**
+     * this method is used during the creation of the model
+     * to allow package lookup during creating the model classes
+     * so we need this as extra step since we do not have created the ToSource Model yet.
+     *
+     * @param handle
+     */
+    public void addForImportLookupOnly(ReferenceTypeHandle handle) {
+        nameToHandle.computeIfAbsent(handle.name(), k -> new HashSet<>()).add(handle);
+    }
+
+
+
 
     public void putAll(Map<String, Set<ReferenceTypeHandle>>  putNameToHandle,
                        Map<ReferenceTypeHandle, ReferenceTypeDescription> putHandleToSource) {
@@ -76,15 +82,12 @@ public class ReferenceTypeRepo {
         }
     }
 
-    public void put(ReferenceTypeHandle handle , ReferenceTypeDescription referenceTypeDescription) {
+    public void put(ReferenceTypeHandle handle ,
+                    ReferenceTypeDescription referenceTypeDescription) {
         StaticJavaParser.getParserConfiguration()
                 .setLanguageLevel(ParserConfiguration.LanguageLevel.JAVA_21);
         nameToHandle.computeIfAbsent(handle.name(), k -> new HashSet<>()).add(handle);
         handleToSource.put(handle, referenceTypeDescription);
-    }
-
-    public void put(ReferenceTypeHandle handle) {
-        nameToHandle.computeIfAbsent(handle.name(), k -> new HashSet<>()).add(handle);
     }
 
     public void update(JavaSootClass sootClass) {
