@@ -1,18 +1,27 @@
 package org.agentelf.javatype.referencetypedescription;
 
-import com.github.javaparser.ast.CompilationUnit;
 import org.agentelf.graph.MethodsToBeImplemented;
 import org.agentelf.handle.ReferenceTypeHandle;
-import sootup.java.core.JavaSootClass;
 
+import java.util.HashSet;
+import java.util.Optional;
 import java.util.Set;
 
 public interface ReferenceTypeDescription {
 
-    void update(CompilationUnit parse);
-    void addToMethodsToBeImplemented(MethodsToBeImplemented methodsToBeImplemented);
-    String asSource();
-    Set<ReferenceTypeHandle> getReferencedClasses();
-    void set(JavaSootClass sootClass);
+    ReferenceTypeHandle getHandle();
+    void update(ReferenceTypeDescription referenceTypeDescription);
+    Optional<RelationDescription> asRelationDescription();
+    Optional<SourceDescription> asSourceDescription();
 
+    default Set<ReferenceTypeHandle>  getReferencedClasses() {
+        if(asRelationDescription().isEmpty()) {
+            return new HashSet<>();
+        }
+        return asRelationDescription().get().getReferencedClasses();
+    }
+
+    default void addToMethodsToBeImplemented(MethodsToBeImplemented methodsToBeImplemented) {
+        asRelationDescription().ifPresent(  desc -> desc.addToMethodsToBeImplemented(methodsToBeImplemented));
+    }
 }

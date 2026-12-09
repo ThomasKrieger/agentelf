@@ -47,17 +47,17 @@ public record TypeModel(String type,
     @Override
     public void addTypesToRepo(ReferenceTypeRepo referenceTypeRepo) {
         if(classes != null) {
-            addInheritanceToRepo(referenceTypeRepo,classes);
+            addForImportLookupOnly(referenceTypeRepo,classes);
         }
         if(interfaces != null) {
-            addInheritanceToRepo(referenceTypeRepo,interfaces);
+            addForImportLookupOnly(referenceTypeRepo,interfaces);
         }
     }
 
-    private void addInheritanceToRepo(ReferenceTypeRepo referenceTypeRepo,
-                                      List<? extends ModelType> types) {
+    private void addForImportLookupOnly(ReferenceTypeRepo referenceTypeRepo,
+                                        List<? extends ModelType> types) {
         for(ModelType type : types) {
-            referenceTypeRepo.addType(type.getHandle(packageName));
+            referenceTypeRepo.addForImportLookupOnly(type.getHandle(packageName));
         }
     }
 

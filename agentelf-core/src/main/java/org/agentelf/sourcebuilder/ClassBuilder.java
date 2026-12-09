@@ -14,6 +14,8 @@ import java.util.*;
 public class ClassBuilder implements WithReferencedTypes, JavaTypeBuilder, ConcreteJavaTypeBuilder {
 
   @Getter
+  private final Set<ReferenceTypeHandle>  implementedTypes = new HashSet<>();
+  @Getter
   private final Set<ReferenceTypeHandle> referencedTypes = new HashSet<>();
   private final Builder builder;
   private final String packageName;
@@ -112,6 +114,7 @@ public class ClassBuilder implements WithReferencedTypes, JavaTypeBuilder, Concr
   @Override
   public void addSuperinterface(ReferenceTypeHandle parent) {
     referencedTypes.add(parent);
+    implementedTypes.add(parent);
     builder.addSuperinterface(ClassName.get(parent.packageName(),parent.name()));
   }
 

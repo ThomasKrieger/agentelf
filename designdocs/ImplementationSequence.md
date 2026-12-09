@@ -1,26 +1,48 @@
 type repo über gherkin tests:
-package lookup
-get Source
-inheritance tree
-erst später usage
-
-wir haben zwei typen:
-SourceDescription
-RelationDescription
-
-ReferenceTypeDescription ->
-SourceDescription, RelationDescription
-Model/Java+Class später auch nur Class
-
-addModel
-addJava
-addByteCode
 
 
-getSourceDescription()
-getRelationDescription()
+FromClass
+
+    @Override
+    public void addToMethodsToBeImplemented(MethodsToBeImplemented methodsToBeImplemented) {
+
+    }
+am besten über e2e. tests
 
 
+
+
+es ist schwierig zu beschreiben welche fälle unmöglich sind
+eigentlich ist es nicht schlimm wenn eine klasse mehr erlaubt als eigentlich aktuell 
+auftreten kann
+z.B. TypeRepo unterstützt mehr update cases als aktuell möglich
+macht aber wenig sinn das explizit einzuschränken wenn es möglich wäre
+tests die die bisser nicht möglichen fälle testen macht aber auch keinen sinn
+vielleicht kann man an den vorglegartne testd it schneiden was für fälle 
+mölch sind und dann prüfen ob der nachgelagerte type repo tests
+diese test fälle auch abbildet?
+
+
+rollen bei create:
+z.B. auch key/value
+
+
+change Model/refactoring/growing
+eigentlich darstellung nicht so stark typen basiert da man ja die typen verändern will
+neu gruppieren
+vielleicht erst neu gruppieren und dann neue methoden 
+sollten implizite abhängigkeiten erkennbar sein
+und seams/borders
+auch daten abhängikeiten/test trennungen...
+wenn man vom growing bild ausgeht
+gibt es äste/skelett also zentral punkte von denen dann die leafs 
+abhängen
+diese sind konzeptionell/explizit zu markieren
+vielleicht makieren von methoden/labelen und dann nue zu ordnen
+umsorrtierungstechniken verwenden
+herauslösen/
+vielleicht erstmal neu gruppieren (anhand labelen oder neue znetrale stelle 
+mit neuen interfaces und dann bestehende struktur darauf aufbauen)
 
 
 
@@ -305,21 +327,7 @@ table based/parametrized tests
 
 
 
-write-to
-  test
-  source
-  model
-  class
-  resources
-  ...
-use 
-https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/core/env/Environment.html
-naming from config
 
-
-
-
-multi project jeweils ein eigener .agentelf folder
 
 
 collecting stuff which needs to be added to the prompt

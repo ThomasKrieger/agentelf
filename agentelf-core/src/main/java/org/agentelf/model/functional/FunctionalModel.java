@@ -67,23 +67,6 @@ public record FunctionalModel(String type,
                 }
             }
         }
-        addInheritanceToRepo(referenceTypeRepo);
-    }
-
-    private void addInheritanceToRepo(ReferenceTypeRepo referenceTypeRepo) {
-        if(variations != null) {
-            for(Variations type : variations) {
-                for(String implementing : type.either()) {
-                    referenceTypeRepo.addInheritanceRelation(new ReferenceTypeHandle(packageName,type.name()),
-                            new ReferenceTypeHandle(packageName,implementing));
-                }
-            }
-        }
-        if(immutables != null) {
-            for(Immutable type : immutables) {
-                referenceTypeRepo.addType(new ReferenceTypeHandle(packageName,type.name()));
-            }
-        }
     }
 
 }

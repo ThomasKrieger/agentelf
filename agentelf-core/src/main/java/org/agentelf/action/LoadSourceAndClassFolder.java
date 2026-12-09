@@ -9,7 +9,7 @@ import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.javaparser.JavaParserWrapper;
 import org.agentelf.javatype.JavaTypeRepo;
 import org.agentelf.javatype.ReferenceTypeRepo;
-import org.agentelf.javatype.UpdateTypeRepoWithClassesFromRuntime;
+import org.agentelf.javatype.referencetypedescription.FromClass;
 import org.agentelf.javatype.referencetypedescription.FromSource;
 import org.springframework.stereotype.Component;
 import sootup.core.inputlocation.AnalysisInputLocation;
@@ -44,11 +44,8 @@ public class LoadSourceAndClassFolder {
         projectRoots().forEach( root -> appendClassFolder(root, list));
         JavaView view = new JavaView(list);
         view.getClasses().forEach(sootClass -> {
-            typeRepo.getReferenceTypeRepo().update(sootClass);
+            typeRepo.getReferenceTypeRepo().add(new FromClass(sootClass));
         });
-
-
-        new UpdateTypeRepoWithClassesFromRuntime().update(typeRepo.getReferenceTypeRepo());
     }
 
     private void processSrc(Path dir,
@@ -80,7 +77,6 @@ public class LoadSourceAndClassFolder {
         return projects.stream().map(Path::of).toList();
     }
 
-
     private void parseFile(Path javaFile,
                            JavaParserWrapper javaParserWrapper,
                            ReferenceTypeRepo referenceTypeRepo) {
@@ -93,7 +89,7 @@ public class LoadSourceAndClassFolder {
                 String className = result.getPrimaryTypeName().get();
                 ReferenceTypeHandle handle = new ReferenceTypeHandle(packageName,className);
                 FromSource fromSource = new FromSource(handle,result);
-                referenceTypeRepo.put(handle,fromSource);
+                referenceTypeRepo.add(fromSource);
 
             } catch (IOException e) {
                 throw new RuntimeException(e);

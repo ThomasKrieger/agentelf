@@ -20,13 +20,14 @@ public class AddAdditionalTypesToPrompt {
         StringBuilder promptBuilder = new StringBuilder();
         Set<ReferenceTypeHandle> alreadyAdded = new HashSet<>(processedTypes);
         for (ReferenceTypeHandle handle : processedTypes) {
-            ReferenceTypeDescription type = typeRepo.getReferenceTypeRepo().getModelOrSource(handle);
+            ReferenceTypeDescription type = typeRepo.getReferenceTypeRepo().getReferenceTypeDescription(handle);
             for (ReferenceTypeHandle referenced : type.getReferencedClasses()) {
                 if (!alreadyAdded.contains(referenced)) {
                     alreadyAdded.add(referenced);
-                    ReferenceTypeDescription referencedType = typeRepo.getReferenceTypeRepo().getModelOrSource(referenced);
+                    ReferenceTypeDescription referencedType = typeRepo.getReferenceTypeRepo().getReferenceTypeDescription(referenced);
                     if (referencedType != null) {
-                        promptBuilder.append(referencedType.asSource());
+                        referencedType.asSourceDescription().ifPresent( desc ->
+                                promptBuilder.append(desc.asSource()));
                     }
                 }
             }

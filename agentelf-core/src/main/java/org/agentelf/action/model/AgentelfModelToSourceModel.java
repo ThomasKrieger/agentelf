@@ -41,7 +41,7 @@ public class AgentelfModelToSourceModel {
         for(ReferenceTypeHandleAndSource elem : sourceBuilder.build()) {
             TypeToSource typeToSource = new TypeToSource(elem.handle(), elem.javaTypeBuilder());
             handleToModel.put(elem.handle(),typeToSource);
-            typeRepo.getReferenceTypeRepo().put(elem.handle(),typeToSource);
+            typeRepo.getReferenceTypeRepo().add(typeToSource);
         }
 
         // here we add all methods

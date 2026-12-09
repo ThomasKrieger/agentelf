@@ -41,7 +41,7 @@ public class InheritanceGraph {
                                             ReferenceTypeRepo referenceTypeRepo) {
         Set<ReferenceTypeHandle> suoerTypeSet = allSuperTypes(subtype);
         for(ReferenceTypeHandle referenceTypeHandle : suoerTypeSet) {
-            referenceTypeRepo.getModelOrSource(referenceTypeHandle).addToMethodsToBeImplemented(methodsToBeImplemented);
+            referenceTypeRepo.getReferenceTypeDescription(referenceTypeHandle).addToMethodsToBeImplemented(methodsToBeImplemented);
         }
     }
 

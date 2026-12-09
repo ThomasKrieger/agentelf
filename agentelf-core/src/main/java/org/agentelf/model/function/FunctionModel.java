@@ -23,7 +23,7 @@ public record FunctionModel(String name,
             FunctionArgument firstArgument = arguments.getFirst();
             for(ReferenceTypeHandle handle :  toSourceModel.getAllTypeHandles()) {
                 TypeToSource model = toSourceModel.getType(handle);
-                if(firstArgument.type().toHandle().equals(model.getReferenceTypeHandle())) {
+                if(firstArgument.type().toHandle().equals(model.getHandle())) {
                     model.getMethodHandleToPrompt().put(new MethodHandle(
                             name, boundArguments.stream().map(FunctionArgument::type).map(JavaType::toHandle).toList(),
                             returnType.toHandle()),

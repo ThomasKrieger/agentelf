@@ -10,6 +10,7 @@ public interface JavaTypeBuilder {
     Optional<InterfaceBuilder> asInterfaceBuilder();
     Optional<ConcreteJavaTypeBuilder> asConcreteJavaTypeBuilder();
 
+    Set<ReferenceTypeHandle> getImplementedTypes();
     void addSuperinterface(ReferenceTypeHandle parent);
 
     Set<ReferenceTypeHandle> getReferencedTypes();

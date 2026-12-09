@@ -7,35 +7,37 @@ import org.agentelf.handle.MethodHandle;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.javaparser.CompilationUnitWrapper;
 import org.agentelf.javaparser.JavaParserWrapper;
-import org.agentelf.model.function.MethodWithPrompt;
-import org.agentelf.sourcebuilder.JavaTypeBuilder;
 import org.agentelf.javatype.ReferenceTypeRepo;
 import org.agentelf.javatype.referencetypedescription.ReferenceTypeDescription;
-import sootup.java.core.JavaSootClass;
+import org.agentelf.javatype.referencetypedescription.RelationDescription;
+import org.agentelf.javatype.referencetypedescription.SourceDescription;
+import org.agentelf.model.function.MethodWithPrompt;
+import org.agentelf.sourcebuilder.JavaTypeBuilder;
 
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
 
 @Data
-public class TypeToSource implements ReferenceTypeDescription {
+public class TypeToSource implements ReferenceTypeDescription, RelationDescription, SourceDescription {
 
-   private final ReferenceTypeHandle referenceTypeHandle;
+   private final ReferenceTypeHandle handle;
    private JavaTypeBuilder typeSpecBuilder;
    private final Map<MethodHandle, MethodWithPrompt> methodHandleToPrompt = new HashMap<>();
    private CompilationUnit updatedSource;
    private String typePrompt;
 
-   public TypeToSource(ReferenceTypeHandle referenceTypeHandle,
+   public TypeToSource(ReferenceTypeHandle handle,
                        JavaTypeBuilder typeSpecBuilder) {
-      this.referenceTypeHandle = referenceTypeHandle;
+      this.handle = handle;
        this.typeSpecBuilder = typeSpecBuilder;
    }
 
    public Map<MethodHandle,MethodWithPrompt> getAllMethodsToBeImplemented(ReferenceTypeRepo referenceTypeRepo) {
-       Map<MethodHandle,MethodWithPrompt> fromSuperTypes =  referenceTypeRepo.getAllMethodsToBeImplemented(referenceTypeHandle);
+       Map<MethodHandle,MethodWithPrompt> fromSuperTypes =  referenceTypeRepo.getAllMethodsToBeImplemented(handle);
        fromSuperTypes.putAll(methodHandleToPrompt);
        return fromSuperTypes;
    }
@@ -62,13 +64,25 @@ public class TypeToSource implements ReferenceTypeDescription {
       return typeSpecBuilder.build();
    }
 
+
    @Override
-   public void update(CompilationUnit parse) {
-      updatedSource = parse;
+   public void update(ReferenceTypeDescription referenceTypeDescription) {
+      // Nothing to do
    }
 
-   public void update(String parse) throws IOException {
-      updatedSource = new JavaParserWrapper().parse(parse).getCompilationUnit();
+   @Override
+   public Optional<RelationDescription> asRelationDescription() {
+      return Optional.of(this);
+   }
+
+   @Override
+   public Optional<SourceDescription> asSourceDescription() {
+      return Optional.of(this);
+   }
+
+   @Override
+   public Set<ReferenceTypeHandle> getImplementedTypes() {
+      return  typeSpecBuilder.getImplementedTypes();
    }
 
    @Override
@@ -86,9 +100,9 @@ public class TypeToSource implements ReferenceTypeDescription {
       return typeSpecBuilder.getReferencedTypes();
    }
 
-   @Override
-   public void set(JavaSootClass sootClass) {
 
+   public void update(String parse) throws IOException {
+      updatedSource = new JavaParserWrapper().parse(parse).getCompilationUnit();
    }
 
    public void resetTypeSpecBuilder(JavaTypeBuilder typeSpecBuilder) {
