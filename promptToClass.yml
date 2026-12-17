@@ -1,0 +1,9 @@
+task:    promptToClass
+prompt: > 
+     implement step functions for Feature: getAllMethodsToBeImplemented, use spring as dependency injection framework
+includes:
+  - /Users/thomas/workspace/agentelf/agentelf-bdd-tests/src/test/resources/org/agentelf/javatype/GetAllMethodsToBeImplemented.feature
+  - /Users/thomas/workspace/agentelf/agentelf-core/src/main/java/org/agentelf/handle/ReferenceTypeHandle.java
+  - /Users/thomas/workspace/agentelf/agentelf-core/src/main/java/org/agentelf/javatype/ReferenceTypeRepo.java
+  - /Users/thomas/workspace/agentelf/agentelf-step-functions/src/main/java/org/agentelf/javatype/referencetypedescription/FromClassMock.java
+target: /Users/thomas/workspace/agentelf/agentelf-step-functions/src/main/java/org/agentelf/step/javatype/JavaTypeSteps.java

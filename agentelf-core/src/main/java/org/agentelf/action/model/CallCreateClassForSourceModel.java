@@ -28,7 +28,7 @@ import static org.agentelf.action.SaveFile.createTargetFilePath;
 @RequiredArgsConstructor
 public class CallCreateClassForSourceModel {
 
-    private final ApplyTemplate applyTemplate;
+    private final ApplyTemplate applyTemplate = new ApplyTemplate();
     private final TaskAndActionFactory taskAndActionFactory;
     private final ISaveFile saveFile;
 

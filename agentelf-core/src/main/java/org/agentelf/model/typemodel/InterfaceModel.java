@@ -1,10 +1,9 @@
 package org.agentelf.model.typemodel;
 
 import org.agentelf.handle.ReferenceTypeHandle;
-import org.agentelf.model.ResolveJavaType;
+import org.agentelf.javatype.JavaTypeRepo;
 import org.agentelf.model.tosource.ToSourceModel;
 import org.agentelf.sourcebuilder.SourceBuilder;
-import org.agentelf.javatype.JavaTypeRepo;
 
 import java.io.IOException;
 import java.util.List;
@@ -14,8 +13,7 @@ public record InterfaceModel(String name,
                              List<TypeMethod> methods) implements ModelType  {
 
     public void addToBuilder(String packageName,
-                             SourceBuilder sourceBuilder,
-                             ResolveJavaType resolveJavaType) {
+                             SourceBuilder sourceBuilder) {
         sourceBuilder.newInterface(packageName, name);
     }
 
@@ -30,7 +28,6 @@ public record InterfaceModel(String name,
             model.getType(handle).setTypePrompt(prompt);
         }
     }
-
 
     @Override
     public ReferenceTypeHandle getHandle(String packageName) {

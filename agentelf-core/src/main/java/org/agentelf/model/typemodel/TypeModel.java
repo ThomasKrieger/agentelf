@@ -26,7 +26,7 @@ public record TypeModel(String type,
         }
         if(interfaces != null) {
             for(InterfaceModel anInterfaceModel : interfaces) {
-                anInterfaceModel.addToBuilder(packageName,sourceBuilder, resolveJavaType);
+                anInterfaceModel.addToBuilder(packageName,sourceBuilder);
             }
         }
     }

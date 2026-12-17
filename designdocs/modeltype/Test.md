@@ -4,6 +4,20 @@ end to end
 integrations test
 ...
 
+in der ersten version unterstützen wir die folgenden test arten:
+bdd tests
+parametrized tests
+simple unit tests (direct from prompt)
+
+
+next:
+recording (für regtession tests)
+mathematische eigenschaften prüen
+
+
+pattern based tests kommen später
+
+
 
 arten von tests:
 unit test über default prompt (ganz einfache funktionen/klassen)
@@ -16,14 +30,7 @@ ebenfalls für einfache klassen
 aktuell umgesetzt
 
 
-testtreiber 
-und parametrized tests (tables)
 
-
-gherkin tests
-
-
-rule based creation of gherkin and tables and tests
 
 
 Test Design Space:

@@ -1,0 +1,10 @@
+package org.example.pkg;
+
+import org.other.OtherResult;
+import org.shared.SharedDto;
+
+public interface MyGeneratedInterface {
+  SharedDto methodOne(SharedDto input);
+
+  OtherResult methodTwo(SharedDto input);
+}

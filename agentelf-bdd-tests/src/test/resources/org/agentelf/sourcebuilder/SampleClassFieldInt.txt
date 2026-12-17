@@ -1,0 +1,9 @@
+package sample;
+
+public class SampleClassFieldInt {
+  private int myIntField;
+
+  public SampleClassFieldInt(int myIntField) {
+    this.myIntField = myIntField;
+  }
+}

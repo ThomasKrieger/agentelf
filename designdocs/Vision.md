@@ -1,3 +1,10 @@
+der generierte code muss einfach verständlich sein
+=> bdd tests
+so einfach wie möglich
+ziel ist es komplexere anwendungen schneller zu entwickeln
+support für growing bei tests
+
+
 detection of Existing code Pattern based on current project
 update problematic
 review problematic

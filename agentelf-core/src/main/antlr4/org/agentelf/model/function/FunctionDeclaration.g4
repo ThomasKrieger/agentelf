@@ -1,10 +1,8 @@
 grammar FunctionDeclaration;
 
-
 functionDeclaration
     : type IDENTIFIER LPAREN argumentList? RPAREN
     ;
-
 
 argumentList
     : argument (COMMA argument)*

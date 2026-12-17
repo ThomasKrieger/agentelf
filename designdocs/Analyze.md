@@ -1,3 +1,11 @@
+wahrscheinkich reicht eine metrik
+und modelle und tests aus
+um gute modelle in ca 80% der fälle zu erhalten
+würde auf growing basieren,
+wenn neue infos hin zukömmen muss man in der lage 
+sein dass modell einfach ändern
+
+
 Pattern/Templates
 
 context zusammenbauen

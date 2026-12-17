@@ -30,7 +30,7 @@ public class InheritanceGraph {
 
 
     /**
-     * ToDo we should start with the initial class and gor backwards
+     * ToDo we should start with the initial class and go backwards
      * if it is already implemented we do not need do implement it
      * also always use the last prompt.
      * perhaps allow usage of super

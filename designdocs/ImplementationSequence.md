@@ -1,14 +1,160 @@
-type repo über gherkin tests:
+bdd test für type repo
+modelle erzeugen für test (yaml basiert)
+promptToFunctionalModel
+promptToTypeModel
+schema usw über includes
+include auch über folder + sub folder
+test für type repo über bdd
+
+sequence diagramm design überlegen
+ wie return werte definieren, wie damit umgehen?
 
 
-FromClass
+tests für steps
+
+create Mock classes
+
+
+wie mit änderungen in mehreren dateien umgehen?
+
+wie wahreheitsgehalt definieren z.b bei Hypothesen über die daten
+oder prompt/doku vs test vs source
+
+
+
+test arten: externer input/output
+logging (cross cutting)
+abhängig von complexeer datenstruktur -> daten problematik
+welche test arten/probleme gibt es
+wie können diese gelöst werden?
+
+
+promptToPrompt list
+oder eher bdd modell
+im moment wahrscheinlich einfacher
+geschickter
+
+
+tasks über sequence diagramm
+llm response parser
+
+
+in .agentelf/build  erzeugte dateien ablegen
+
+
+
+cucumber tests anhand n testfälle erzeugen und dann pro testfall cucumber file erzeugen
+    dafür bdd test modell
+modul/conceptual modell:
+conceptual model for agentelf
+explicitly define which packages contain spring components
+-> easier for test
+implement class with comments?
+test arten
+
+step functions anhand annotations (alle erstmal in eine klasse)
+implement class sinnvoll?
 
     @Override
     public void addToMethodsToBeImplemented(MethodsToBeImplemented methodsToBeImplemented) {
 
     }
-am besten über e2e. tests
+in FromClassTest
 
+
+vielleicht modul modell -> zu plantuml?
+verschiedene typen von modulen
+erstmal ein modul modell dann zusammensuchen, in jedem modell/package
+arten von modulen:
+ddd/objecte/aggregate root
+Services
+one service and external interfaces
+internal
+jeweils wie gesamt komponente testen/testarten?
+stereotypen für tests
+relations/links
+
+
+wenn man davon ausgeht dass llm gut alternativen erzeugen kann?
+categorisieren?
+-> eher metriken?
+vielleicht techniken um context zu verändern
+weitere aöternativen
+x, ausprobieren?
+variabilität zu erhöhen?
+sicherlich auch tests entscheidend
+bedeutet wir benötigen eine gute heuristik:
+komplexität, nicht linear
+verständlichkeit
+
+die einzelnen module/componenten beschreiben
+jeweils definieren wie sie getestet werden
+-> test regeln und pattern aufschreiben
+
+
+functions aus adt in extra modell
+-> auch für types functions nutzen
+-> später
+
+
+
+
+
+prompt -> model for tests
+
+
+modul modell später 
+aktuell schwierig daraus code zu generieren
+das wirklich praktisch zu nuzen
+
+
+
+test infrastruktur
+  benötige ich ein modell was wo getestet wird?
+  vielleicht modul modell
+
+sequence diagramme
+     beschreibt jeweils ein scenario
+     d.h. mergen von mehren sequence diagrammen
+     später
+
+functional
+    higher order
+source -> model
+report
+update:
+erweitern
+ändern
+
+
+
+
+
+zur daten spezification:
+https://github.com/cel-expr/cel-spec/tree/master
+vielleicht functional
++ weitere?
+oder: https://cuelang.org/?utm_source=chatgpt.com
+
+  
+
+
+wie tests für seams erzeugen
+tests mit adapter für refactoring?
+
+
+Die Datenmodell truktur wird entweder über 
+class modell, e/r modell, ADT beschrieben
+die inhalte dann über n aus x...
+und regeln x < 2
+und functional beziehung (links)
+erforder wahrschienlich eine integration von begrenzungen (könnte funktional erfolgen)
+um n daten zu erzeugen
+oder Beispiele
+vieleicht kann man die constraints schon im builder hinterlegen?
+aktuell setzt man das nicht um da zu aufwendig
+mit llm wahrscheinlich machbar
+offen wie als hypothese kennzeihen (llm im hintergrund angelegt)
 
 
 
@@ -80,15 +226,6 @@ automatische zuweisung (context)
 
 
 
-logback für test
-
-modelle über prompt erzuegen:
-json format oder xml
-oder java records?
-wie schema defenieren?
-probably bst to normalize using regexp
-llm fragen
-
 die drei wesentlchen punkte 
 abhängigkeiten
 und darstellung
@@ -97,12 +234,7 @@ komplexität
 und dependent types und typestates
 wie könnte ein explizites modell dieser abhängigkeiten aussehen?
 
-die wesentlcihen funtkionen:
-ezeugen
-ändern 
-nutzen
-test
-Refactoring
+
 
 
 Andersformuliert:
@@ -188,12 +320,6 @@ target handling:
 
 
 
-support for plans:
-  e.g. efactoring what stepds are needed
-  to correct and probably let ask question
-  clarify how something needs to be implememnted
-
-
 action prompt für gherkin tests (multiple files)
 step functions
     offen step functions struktur
@@ -205,14 +331,8 @@ hierfür end to end test:
 
 
 
-conceptual model for agentelf
-
-
 usage modell -> verbindung mit concepts und bdd tests
 perhaps a very easy model?
-
-
-
 
 
 
@@ -2702,5 +2822,3 @@ später:
 modell für scenarios?
 Integratoon Tests...
 Examples...
-
-perhaps possibility for complex/multple combined refactorings

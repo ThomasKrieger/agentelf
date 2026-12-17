@@ -1,6 +1,5 @@
 package org.agentelf.javatype;
 
-import lombok.extern.slf4j.Slf4j;
 import org.agentelf.graph.InheritanceGraph;
 import org.agentelf.graph.MethodsToBeImplemented;
 import org.agentelf.handle.MethodHandle;
@@ -21,7 +20,6 @@ import java.util.Set;
  *  methods witch needs to be implemented
  *
  */
-@Slf4j
 public class ReferenceTypeRepo {
 
     private final InheritanceGraph inheritanceGraph = new InheritanceGraph();
@@ -54,6 +52,8 @@ public class ReferenceTypeRepo {
     }
 
     public void add(ReferenceTypeDescription referenceTypeDescription) {
+        addForImportLookupOnly(referenceTypeDescription.getHandle());
+
         referenceTypeDescription.asRelationDescription().ifPresent(this::addToInheritanceTree);
         ReferenceTypeDescription current = handleToSource.get(referenceTypeDescription.getHandle());
         if(current == null) {

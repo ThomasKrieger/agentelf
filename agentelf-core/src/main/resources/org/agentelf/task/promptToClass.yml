@@ -1,0 +1,4 @@
+name: promptToClass
+actions:
+    - loadSourceAndClassFolder
+    - callCreateClassForProcessPrompt
