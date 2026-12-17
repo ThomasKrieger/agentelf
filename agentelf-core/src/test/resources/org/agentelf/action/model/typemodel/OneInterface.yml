@@ -1,0 +1,9 @@
+type: type
+package: "org.agentelf.sourcebuilder"
+interfaces:
+  - name: ITypeBuilder
+    methods:
+      - declaration: com.palantir.javapoet.MethodSpec build()
+        prompt: Creates a MethodSpec by adding pendingAnnotationBuilder
+      - declaration: com.palantir.javapoet.AnnotationSpec.Builder  addAnnotation(String referenceType)
+        prompt: create an AnnotationSpec.Builder and add it to the pendingAnnotationBuilder using AnnotationSpec.Builder
