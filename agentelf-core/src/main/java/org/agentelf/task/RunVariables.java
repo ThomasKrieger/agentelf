@@ -4,6 +4,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.javatype.JavaTypeRepo;
+import org.agentelf.llm.outputformat.LLMOutputFormat;
 import org.agentelf.model.tosource.ToSourceModel;
 import org.agentelf.model.tosource.TypeToSource;
 import org.agentelf.yaml.TaskDescription;
@@ -32,6 +33,8 @@ public class RunVariables extends TaskOrRunVariables {
 
     // For Intermediate AgentelfModel processing
     private List<TypeToSource> intermediateTypeList;
+
+    private LLMOutputFormat llmOutputFormat;
 
     private Path targetFile;
 

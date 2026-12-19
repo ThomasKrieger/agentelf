@@ -7,6 +7,7 @@ import org.agentelf.handle.MethodHandle;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.javaparser.JavaParserWrapper;
 import org.agentelf.javatype.JavaTypeRepo;
+import org.agentelf.llm.outputformat.OutputFormatJavaClass;
 import org.agentelf.model.function.MethodWithPrompt;
 import org.agentelf.model.tosource.ToSourceModel;
 import org.agentelf.model.tosource.TypeToSource;
@@ -59,7 +60,7 @@ public class CallCreateClassForSourceModel {
                 type.update(runVariables.getCreatedClass());
             } else {
                 Path targetFile = createTargetFilePath(toSourceModel.getTarget(), handle.packageName(), handle.name());
-                saveFile.saveFile(type.getSourceAsString(),targetFile);
+                saveFile.saveFile(type.getSourceAsString(),targetFile, new OutputFormatJavaClass());
             }
         }
     }

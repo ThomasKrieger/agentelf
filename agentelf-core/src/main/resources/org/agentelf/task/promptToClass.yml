@@ -1,4 +1,6 @@
 name: promptToClass
 actions:
     - loadSourceAndClassFolder
-    - callCreateClassForProcessPrompt
+    - addOutputFormatJavaClass
+    - addOutputFormatPrompt
+    - callCreateFileForProcessPrompt

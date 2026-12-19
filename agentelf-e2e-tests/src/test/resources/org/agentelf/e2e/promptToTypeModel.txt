@@ -1,0 +1,85 @@
+create a interface CreateInterface and a class ImplementsInterface
+
+Use Json output format same as
+{
+  "type": "type",
+  "package": "org.agentelf.example",
+  "target": "CustomerService",
+  "interfaces": [
+    {
+      "name": "CustomerRepository",
+      "prompt": "Define an interface for accessing customer data.",
+      "methods": [
+        {
+          "declaration": "Customer findById(String id)",
+          "prompt": "Find a customer by its unique identifier."
+        },
+        {
+          "declaration": "void save(Customer customer)",
+          "prompt": "Save a customer."
+        }
+      ]
+    },
+    {
+      "name": "NotificationService",
+      "prompt": "Define an interface for sending customer notifications.",
+      "methods": [
+        {
+          "declaration": "void sendWelcomeEmail(Customer customer)",
+          "prompt": "Send a welcome email to a newly registered customer."
+        }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "name": "Customer",
+      "prompt": "Represent a customer with basic contact information.",
+      "fields": [
+        {
+          "type": "String",
+          "name": "id"
+        },
+        {
+          "type": "String",
+          "name": "name"
+        },
+        {
+          "type": "String",
+          "name": "email"
+        }
+      ],
+      "methods": [
+        {
+          "declaration": "boolean hasValidEmail()",
+          "prompt": "Check whether the customer has a valid email address."
+        }
+      ]
+    },
+    {
+      "name": "CustomerService",
+      "prompt": "Implement customer registration and notification functionality.",
+      "fields": [
+        {
+          "type": "CustomerRepository",
+          "name": "customerRepository"
+        },
+        {
+          "type": "NotificationService",
+          "name": "notificationService"
+        }
+      ],
+      "methods": [
+        {
+          "declaration": "Customer registerCustomer(String name, String email)",
+          "prompt": "Create a new customer, persist it and send a welcome email."
+        },
+        {
+          "declaration": "Customer findCustomer(String id)",
+          "prompt": "Retrieve a customer by ID from the repository."
+        }
+      ]
+    }
+  ]
+}
+Output exactly one Json File and nothing else.

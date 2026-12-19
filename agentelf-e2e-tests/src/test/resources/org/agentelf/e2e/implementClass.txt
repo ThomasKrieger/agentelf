@@ -1,0 +1,18 @@
+package org.agentelf.guineapig;
+
+public abstract class AbstractClass implements Interface, FirstParentInterface {
+}
+
+
+package org.agentelf.guineapig;
+
+
+/**
+ * This is a comment
+ */
+public class ConcreteClass extends AbstractClass {
+
+}
+
+Implement the class ConcreteClass
+Output exactly one compilable Java class and nothing else

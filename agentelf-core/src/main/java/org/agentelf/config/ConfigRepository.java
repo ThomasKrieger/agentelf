@@ -1,6 +1,6 @@
 package org.agentelf.config;
 
-import org.agentelf.yaml.GenericParser;
+import org.agentelf.yaml.GenericYAMLParser;
 import org.springframework.stereotype.Component;
 
 import java.io.FileInputStream;
@@ -16,7 +16,7 @@ public class ConfigRepository {
             if (config == null) {
                 try (InputStreamReader reader = new InputStreamReader(
                         new FileInputStream(".agentelf/config.yml"))) {
-                    config = new GenericParser<>(Config.class).parse(reader);
+                    config = new GenericYAMLParser<>(Config.class).parse(reader);
                 }
             }
             return config;

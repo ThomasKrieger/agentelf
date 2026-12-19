@@ -6,7 +6,7 @@ import org.agentelf.task.RunVariables;
 import org.agentelf.task.task.Task;
 import org.agentelf.task.task.TaskVariables;
 import org.agentelf.task.task.TaskVariablesMapper;
-import org.agentelf.yaml.GenericParser;
+import org.agentelf.yaml.GenericYAMLParser;
 import org.agentelf.yaml.TaskAndActionFactorySpring;
 import org.agentelf.yaml.TaskDescription;
 
@@ -24,7 +24,7 @@ public class RunTask {
     private final TaskAndActionFactorySpring taskAndActionFactorySpring;
 
     public void run(Reader configYml) throws IOException {
-        TaskVariables taskVariables = new GenericParser<>(TaskVariables.class)
+        TaskVariables taskVariables = new GenericYAMLParser<>(TaskVariables.class)
                 .parse(configYml);
         run(taskVariables);
     }

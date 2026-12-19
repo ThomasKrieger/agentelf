@@ -1,0 +1,55 @@
+{
+  "type": "functional",
+  "package": "org.example.calculator",
+  "target": "src/main/java",
+  "variations": [
+    {
+      "name": "ArithmeticOperation",
+      "either": [
+        "Addition",
+        "Subtraction",
+        "Multiplication",
+        "Division"
+      ]
+    },
+    {
+      "name": "NumberType",
+      "either": [
+        "Integer",
+        "Double",
+        "BigDecimal"
+      ]
+    }
+  ],
+  "immutables": [
+    {
+      "name": "Calculation",
+      "fields": [
+        {
+          "type": "BigDecimal",
+          "name": "leftOperand"
+        },
+        {
+          "type": "BigDecimal",
+          "name": "rightOperand"
+        },
+        {
+          "type": "ArithmeticOperation",
+          "name": "operation"
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "declaration": "BigDecimal calculate(BigDecimal left, BigDecimal right, ArithmeticOperation operation)",
+      "prompt": "Implement the calculation using the specified arithmetic operation. Handle division by zero.",
+      "documentation": "Performs an arithmetic operation on two operands and returns the result."
+    },
+    {
+      "declaration": "BigDecimal calculate(Calculation calculation)",
+      "prompt": "Implement this function by delegating to the calculate method accepting individual parameters.",
+      "documentation": "Calculates the result of a Calculation."
+    }
+  ]
+}

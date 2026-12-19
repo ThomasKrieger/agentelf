@@ -1,0 +1,2 @@
+task:    implementClass
+target: src/main/java/org/agentelf/guineapig/ConcreteClass.java

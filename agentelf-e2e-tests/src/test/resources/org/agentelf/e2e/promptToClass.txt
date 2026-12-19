@@ -24,4 +24,6 @@ public class LlmMock implements LLMModelType {
     }
 }
 
-create a unit test for InterfaceBuilder Test each method Include all edge cases Output exactly one compilable Java class and nothing else.
+create a unit test for InterfaceBuilder Test each method Include all edge cases
+
+Output exactly one compilable Java class and nothing else

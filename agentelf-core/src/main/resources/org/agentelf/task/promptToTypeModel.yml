@@ -1,0 +1,6 @@
+name: promptToTypeModel
+actions:
+    - loadSourceAndClassFolder
+    - addOutputFormatTypeModel
+    - addOutputFormatPrompt
+    - callCreateFileForProcessPrompt

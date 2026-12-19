@@ -15,4 +15,4 @@ public class MethodBuilder {
   }
 }
 Only implement org.agentelf.sourcebuilder.MethodBuilder
-Output exactly one compilable Java class and nothing else.
+Output exactly one compilable Java class and nothing else

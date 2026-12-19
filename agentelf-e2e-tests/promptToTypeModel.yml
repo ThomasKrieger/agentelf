@@ -1,0 +1,4 @@
+task:    promptToTypeModel
+prompt: >
+  create a interface CreateInterface and a class ImplementsInterface
+target: src/main/model/functional/TypeModel.yaml

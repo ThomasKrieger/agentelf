@@ -1,4 +1,9 @@
 package org.agentelf.guineapig;
 
-public class ConcreteClass {
+
+/**
+ * This is a comment
+ */
+public class ConcreteClass extends AbstractClass {
+
 }

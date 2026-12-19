@@ -4,6 +4,7 @@ so einfach wie möglich
 ziel ist es komplexere anwendungen schneller zu entwickeln
 support für growing bei tests
 
+https://martinfowler.com/articles/convo-what-how.html
 
 detection of Existing code Pattern based on current project
 update problematic

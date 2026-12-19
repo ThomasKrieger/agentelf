@@ -16,12 +16,12 @@ import java.util.Map;
 
 @Component
 @RequiredArgsConstructor
-public class CallCreateClassForProcessPrompt {
+public class CallCreateFileForProcessPrompt {
 
     private final TaskAndActionFactory taskAndActionFactory;
 
     @Action(arguments = {"target", "prompt" , "taskMap", "typeRepo" , "includes" })
-    public void callCreateClassForProcessPrompt(String target,
+    public void callCreateFileForProcessPrompt(String target,
                                                 String prompt,
                                                 Map<String, TaskDescription> taskMap,
                                                 JavaTypeRepo typeRepo,

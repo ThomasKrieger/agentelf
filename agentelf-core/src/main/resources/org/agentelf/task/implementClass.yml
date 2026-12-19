@@ -1,0 +1,7 @@
+name: implementClass
+actions:
+    - loadSourceAndClassFolder
+    - addOutputFormatJavaClass
+    - addTargetToIncludes
+    - addOutputFormatPrompt
+    - callCreateFileForProcessPrompt

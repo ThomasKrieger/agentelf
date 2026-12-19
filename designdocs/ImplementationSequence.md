@@ -1,10 +1,93 @@
-bdd test für type repo
-modelle erzeugen für test (yaml basiert)
-promptToFunctionalModel
-promptToTypeModel
-schema usw über includes
-include auch über folder + sub folder
-test für type repo über bdd
+spring component struktur
+AgentelfModelToSourceModelTest tests mit llm erweitern
+include auch für folder + sub folder
+sequence modell
+test modell -> alternativen, multi step
+test basierend auf gherkin erzeugen
+modul modell
+jeweils schauen was das für erweiterungen bei adt und type modell mit sich zieht
+support für tdd/bdd?
+
+search/filter
+
+test refactoring schwierig
+andere refactorings sollten einfacher sein?
+bzw wahrscheinlich test fest source refactoring und dann
+source fest test refactoring
+
+
+metriken machen nur auf source code ebene mit 
+code der alle tests erfüllt sinn
+heuristiken und regeln um modelle zu erstellen 
+macht das finden einer lauffähigen/guten lösung schneller
+offen ob das notwendig ist
+offen wie viele lokal optimale lösungen es gibt
+und wie groß der lösungsraum ist
+
+
+kent beck llm
+
+vielleicht bei multiple file änderungen erst plan
+dann änderung durchführen
+
+
+FromClass
+    @Override
+    public void addToMethodsToBeImplemented(MethodsToBeImplemented methodsToBeImplemented) {
+
+    }
+
+retry bei sequence diagrammen?
+d.h. loops...
+vielleicht ausserhalb des sequence diagramms
+über prompts ? (als methoden ?)
+
+
+skills/prompts/variations/pattern/multi steps/api design/search/filter/growing <-> components
+context zusammenbauen -> filter, suche
+pattern beziehen sich auf struktur -> enatehen durch modell
+
+
+drei formate: Human facing/ llm facing/ rule facing
+
+
+plan 
+bottom up
+top down
+
+eigentlich im wesentlichen zwei anforderung:
+für menschen gut verständlich
+kleine schritte für llm
+wahrscheinlich trennen:
+für llm context größe, quelle -> ziel nah beianeinander
+für mensch -> größe der dateien, concepte
+menge zu schreiben -> shortcuts
+d.h. klare trewnnung zwischen llm Formaten und Mensch lesbaren formaten 
+ziel ist es ein menschen lesbares format zu erzeugen
+bei llm wichtig dass n alternativen ereugt werden (alle möglichen alternativen)
+tests gegen llm schwierig -> offen ob und wann das notwendig ist
+
+
+
+die api problematik e.g. wenn api schlecht definiert ist auch der code schlecht definiert 
+-> mögliche lösung mache tests unabhängig von api
+-> code einfacher änderbar machen
+-> prompts + tests unabhängig von api
+-> api refactor bar machen
+
+
+
+getAllMethodsToBeImplemented
+default method and implemented abstract classes stop getAllMethodsToBeImplemented
+erst bdd test dann implementieren
+support für default methods bei variants
+und types (über property?)
+
+
+config/sring struktur und packages
+welche packages sollten spring beans enthalten?
+ci buch durchgehen
+aktuell zuviele?
 
 sequence diagramm design überlegen
  wie return werte definieren, wie damit umgehen?
@@ -19,6 +102,10 @@ wie mit änderungen in mehreren dateien umgehen?
 
 wie wahreheitsgehalt definieren z.b bei Hypothesen über die daten
 oder prompt/doku vs test vs source
+
+
+da ja grow by test vor llms kam
+wird es hier erweiterungen/änderungen geben
 
 
 
@@ -51,15 +138,6 @@ explicitly define which packages contain spring components
 -> easier for test
 implement class with comments?
 test arten
-
-step functions anhand annotations (alle erstmal in eine klasse)
-implement class sinnvoll?
-
-    @Override
-    public void addToMethodsToBeImplemented(MethodsToBeImplemented methodsToBeImplemented) {
-
-    }
-in FromClassTest
 
 
 vielleicht modul modell -> zu plantuml?
@@ -125,8 +203,6 @@ report
 update:
 erweitern
 ändern
-
-
 
 
 

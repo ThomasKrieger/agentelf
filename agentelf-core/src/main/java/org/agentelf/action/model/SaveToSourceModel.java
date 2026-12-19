@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.agentelf.action.ISaveFile;
 import org.agentelf.api.Action;
 import org.agentelf.handle.ReferenceTypeHandle;
+import org.agentelf.llm.outputformat.OutputFormatJavaClass;
 import org.agentelf.model.tosource.ToSourceModel;
 import org.agentelf.model.tosource.TypeToSource;
 import org.springframework.stereotype.Component;
@@ -23,7 +24,7 @@ public class SaveToSourceModel {
         for (ReferenceTypeHandle handle : toSourceModel.getAllTypeHandles()) {
             TypeToSource type = toSourceModel.getType(handle);
             Path targetFile = createTargetFilePath(toSourceModel.getTarget(), handle.packageName(), handle.name());
-            saveFile.saveFile(type.getSourceAsString(),targetFile);
+            saveFile.saveFile(type.getSourceAsString(),targetFile, new OutputFormatJavaClass());
         }
     }
 
