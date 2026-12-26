@@ -4,6 +4,27 @@ end to end
 integrations test
 ...
 
+
+We have the two contradicting reuirements
+as few easy to understand tests (small) vs high test coverage
+and we have first tests (BDD,TDD) or after Tests e.g. regression or based on model
+Man kann jeweils technik, vorteile, nachteile, wann einsetzen dokumentieren
+z.B. BDD noch kein modell source code ganz am anfang
++ wie erzeuge, wo llm anwenden
++ welche weiteren infos 
+z.B. BDD gherkin tests/ scenario per hand
+
+
++ Ziele
++ wie viel getestet weredn soll
+macht  es sinn tests zu haben die nicht einfach lesbar sind?
+eher tests die auf regeln basieren -> wie input/output code generiert werden z.B. für Regeression Tests
+man könnte sich überlegen ob man speziell für refactoring einfach regression trests erzeugt 
+und daten traced ohne die dahinterliegenden regeln zu leenen und
+und nach dem refaxtoring wieder wegwirft?
+
+
+
 in der ersten version unterstützen wir die folgenden test arten:
 bdd tests
 parametrized tests

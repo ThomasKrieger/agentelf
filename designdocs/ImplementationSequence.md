@@ -1,12 +1,68 @@
+implements bei immutable und variations
+functions 
+   final flag
+   implements, extra method?
+   auf methoden gehen?
+   ohne functions?
+   implements, overrides
+   was ist mit orthogonalität?
+   änderungen?
+   function selection über apply?
+   needs field
+   bzw methods... (automatic interface/field genrations)
+traits sollten damit funktionieren
+double dispatch später
+dependent types (basierend auf daten) klären
+
+gherkin: uml/type like syntax
+refactoring/retransfarmation von gherkin?
+sollte ja einfach verständlich sein
+daher nicht so kritisch wenn beim übersetzen durch llm fehler auftreten
+sollte auch nicht soviele tests geben
+
+
+modul struktur + tests
+test modelle/modul struktur/test zu implementierung zu modul struktur <-> beziehungen/orthogonalität
+
+
+Design Space
+Verb/Obeject/Noun vs function/domain
+vs
+1. How it is structured as a set of implementation units
+2. How it is structured as a set of elements that have runtime
+   behavior and interactions
+3. How it relates to nonsoftware structures in its environmen
+vs di
+vs c4
+
+
+explizit and implizit dependencies
+Concept	What it describes
+Temporal coupling	A component must be called before or after another component.
+Common coupling	Components share global state.
+Content coupling	One component depends on the internal implementation of another.
+Semantic coupling	Components depend on common domain assumptions.
+Behavioral coupling	Components depend on another component's behavior or side effects.
+Control coupling	One component influences the execution path of another.
+Configuration coupling	Configuration properties influence each other's behavior.
+
+
+
 spring component struktur
+    -> sowenig wie möglich components
+    -> nur wenn notwendig z.B. wegen test
 AgentelfModelToSourceModelTest tests mit llm erweitern
 include auch für folder + sub folder
 sequence modell
 test modell -> alternativen, multi step
-test basierend auf gherkin erzeugen
+test steps basierend auf gherkin erzeugen
 modul modell
 jeweils schauen was das für erweiterungen bei adt und type modell mit sich zieht
 support für tdd/bdd?
+
+othogonalität der modelle aufzeichnen
+-> tests orthogonal machen
+dependecy modell
 
 search/filter
 
@@ -15,6 +71,16 @@ andere refactorings sollten einfacher sein?
 bzw wahrscheinlich test fest source refactoring und dann
 source fest test refactoring
 
+do we need include fields?
+structural types when we generate the classes by llm
+-> type independence/
+whichntechniques allo orthogonal solutions?
+make the models orthogonal
+techniken um orthogonal zu formulieren
+what do we want to describe
+what do we want not describe
+vielleicht erstml starten und dann nach und nach abtrennen/themen entfernen?
+und auch von abstract zu concrete und umgekehrt
 
 metriken machen nur auf source code ebene mit 
 code der alle tests erfüllt sinn
@@ -25,7 +91,7 @@ offen wie viele lokal optimale lösungen es gibt
 und wie groß der lösungsraum ist
 
 
-kent beck llm
+
 
 vielleicht bei multiple file änderungen erst plan
 dann änderung durchführen
