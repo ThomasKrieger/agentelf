@@ -4,7 +4,7 @@ import lombok.Getter;
 import org.agentelf.graph.MethodsToBeImplemented;
 import org.agentelf.handle.MethodHandle;
 import org.agentelf.handle.ReferenceTypeHandle;
-import org.agentelf.model.function.MethodWithPrompt;
+import org.agentelf.model.method.MethodWithPrompt;
 
 import java.util.*;
 

@@ -19,11 +19,9 @@ public class SourceBuilder {
         return classBuilder;
     }
 
-    public void newInterface(String packageName, String name) {
+    public InterfaceBuilder newInterface(String packageName, String name) {
         ReferenceTypeHandle referenceTypeHandle = new ReferenceTypeHandle(packageName,name);
-        InterfaceBuilder interfaceBuilder = new InterfaceBuilder(referenceTypeHandle);
-        map.put(referenceTypeHandle,interfaceBuilder);
-
+        return new InterfaceBuilder(referenceTypeHandle);
     }
 
     public RecordBuilder newRecord(String packageName, String name) {

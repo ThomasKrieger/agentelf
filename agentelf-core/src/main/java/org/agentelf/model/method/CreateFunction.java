@@ -1,4 +1,4 @@
-package org.agentelf.model.functional;
+package org.agentelf.model.method;
 
 import lombok.AllArgsConstructor;
 import org.agentelf.javatype.JavaTypeRepo;

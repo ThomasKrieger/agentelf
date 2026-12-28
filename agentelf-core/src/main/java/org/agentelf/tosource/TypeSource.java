@@ -1,4 +1,4 @@
-package org.agentelf.model.tosource;
+package org.agentelf.tosource;
 
 import com.palantir.javapoet.TypeSpec;
 

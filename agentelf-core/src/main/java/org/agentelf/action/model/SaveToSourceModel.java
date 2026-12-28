@@ -5,8 +5,8 @@ import org.agentelf.action.ISaveFile;
 import org.agentelf.api.Action;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.llm.outputformat.OutputFormatJavaClass;
-import org.agentelf.model.tosource.ToSourceModel;
-import org.agentelf.model.tosource.TypeToSource;
+import org.agentelf.tosource.ToSourceModel;
+import org.agentelf.tosource.TypeToSource;
 import org.springframework.stereotype.Component;
 
 import java.nio.file.Path;

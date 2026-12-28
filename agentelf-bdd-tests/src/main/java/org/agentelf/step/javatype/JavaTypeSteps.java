@@ -8,7 +8,7 @@ import org.agentelf.handle.MethodHandle;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.javatype.JavaType;
 import org.agentelf.javatype.referencetypedescription.FromClassMock;
-import org.agentelf.model.function.MethodWithPrompt;
+import org.agentelf.model.method.MethodWithPrompt;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import java.util.Collections;

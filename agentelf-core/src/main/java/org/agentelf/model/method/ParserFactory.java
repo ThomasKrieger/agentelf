@@ -1,4 +1,4 @@
-package org.agentelf.model.functional;
+package org.agentelf.model.method;
 
 import org.agentelf.model.function.FunctionDeclarationLexer;
 import org.agentelf.model.function.FunctionDeclarationParser;

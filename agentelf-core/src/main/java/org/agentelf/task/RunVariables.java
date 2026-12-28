@@ -5,8 +5,8 @@ import lombok.EqualsAndHashCode;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.javatype.JavaTypeRepo;
 import org.agentelf.llm.outputformat.LLMOutputFormat;
-import org.agentelf.model.tosource.ToSourceModel;
-import org.agentelf.model.tosource.TypeToSource;
+import org.agentelf.tosource.ToSourceModel;
+import org.agentelf.tosource.TypeToSource;
 import org.agentelf.yaml.TaskDescription;
 
 import java.nio.file.Path;

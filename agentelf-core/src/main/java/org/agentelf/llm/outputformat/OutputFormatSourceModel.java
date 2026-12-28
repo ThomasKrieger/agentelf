@@ -1,7 +1,7 @@
 package org.agentelf.llm.outputformat;
 
 import org.agentelf.json.GenericJSONParser;
-import org.agentelf.model.functional.FunctionalModel;
+import org.agentelf.model.source.SourceModel;
 import org.agentelf.yaml.GenericYAMLParser;
 
 import java.io.IOException;
@@ -10,7 +10,7 @@ import java.io.StringReader;
 import java.io.StringWriter;
 import java.nio.charset.StandardCharsets;
 
-public class OutputFormatFunctionalModel implements LLMOutputFormat {
+public class OutputFormatSourceModel implements LLMOutputFormat {
 
     public static <MODEL>String fromJsonToYaml(String source, Class<MODEL> format) throws IOException {
         source = source.replaceAll("(?m)^```.*$", "");
@@ -25,7 +25,7 @@ public class OutputFormatFunctionalModel implements LLMOutputFormat {
     }
 
     public static String addToPrompt(String prompt, String resource) throws IOException {
-        try(InputStream input = OutputFormatFunctionalModel.class.getResourceAsStream(resource)) {
+        try(InputStream input = OutputFormatSourceModel.class.getResourceAsStream(resource)) {
             String example = new String(input.readAllBytes(), StandardCharsets.UTF_8);
             return prompt +
                     System.lineSeparator() + "Use Json output format same as"  + System.lineSeparator() + example +
@@ -41,7 +41,7 @@ public class OutputFormatFunctionalModel implements LLMOutputFormat {
 
     @Override
     public String toText(String llmResponse) throws IOException {
-     return fromJsonToYaml(llmResponse, FunctionalModel.class);
+     return fromJsonToYaml(llmResponse, SourceModel.class);
     }
 
 }

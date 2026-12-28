@@ -1,4 +1,4 @@
-package org.agentelf.model.tosource;
+package org.agentelf.tosource;
 
 import com.github.javaparser.ast.CompilationUnit;
 import lombok.Data;
@@ -11,7 +11,7 @@ import org.agentelf.javatype.ReferenceTypeRepo;
 import org.agentelf.javatype.referencetypedescription.ReferenceTypeDescription;
 import org.agentelf.javatype.referencetypedescription.RelationDescription;
 import org.agentelf.javatype.referencetypedescription.SourceDescription;
-import org.agentelf.model.function.MethodWithPrompt;
+import org.agentelf.model.method.MethodWithPrompt;
 import org.agentelf.sourcebuilder.JavaTypeBuilder;
 
 import java.io.IOException;
@@ -93,6 +93,11 @@ public class TypeToSource implements ReferenceTypeDescription, RelationDescripti
    @Override
    public String asSource() {
       return getSourceAsString();
+   }
+
+   @Override
+   public void implemets(ReferenceTypeHandle handle) {
+      typeSpecBuilder.addSuperinterface(handle);
    }
 
    @Override

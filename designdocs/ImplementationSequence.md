@@ -1,4 +1,11 @@
-implements bei immutable und variations
+test über yaml file und datenn tracen bei model.type
+test über test modell für typerepo
+2 methoden testen/2 modelle
+
+rename SourceBuilder to SourceFactory
+FunctionModel FunctionBuilder und verschieben zu ToSource
+
+
 functions 
    final flag
    implements, extra method?
@@ -25,6 +32,14 @@ modul struktur + tests
 test modelle/modul struktur/test zu implementierung zu modul struktur <-> beziehungen/orthogonalität
 
 
+logische/algebraiche Beziehungebn zwischen den Daten/methoden
+Techniken zum reasoning wie darstellen
+welches modell
+logik: datalog oder ontologie
+vielleicht auch sql?
+
+
+
 Design Space
 Verb/Obeject/Noun vs function/domain
 vs
@@ -46,6 +61,14 @@ Behavioral coupling	Components depend on another component's behavior or side ef
 Control coupling	One component influences the execution path of another.
 Configuration coupling	Configuration properties influence each other's behavior.
 
+
+
+trennen diagnostisch und user facing logging macht wahrscheinlich 
+keinen sinnn --> nach und nach werden diagnostische melungen auch zu
+user facing (villeicht contwxt... bei fehlern ) -> report um alternativen aufzuzeigen?
+später -> prüfen ob das sonnvoll ist, wie umsetzen?
+entshciedungslogik in den logs?
+test über logback mechanismen
 
 
 spring component struktur

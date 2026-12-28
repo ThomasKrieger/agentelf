@@ -3,8 +3,9 @@ package org.agentelf.model.function;
 import lombok.Builder;
 import org.agentelf.handle.MethodHandle;
 import org.agentelf.handle.ReferenceTypeHandle;
-import org.agentelf.model.tosource.ToSourceModel;
-import org.agentelf.model.tosource.TypeToSource;
+import org.agentelf.model.method.MethodWithPrompt;
+import org.agentelf.tosource.ToSourceModel;
+import org.agentelf.tosource.TypeToSource;
 import org.agentelf.javatype.JavaType;
 
 import java.io.IOException;
@@ -33,9 +34,7 @@ public record FunctionModel(String name,
         }
     }
 
-    public void addAsMethod(ReferenceTypeHandle typeHandle,
-                            ToSourceModel toSourceModel) throws IOException {
-        TypeToSource model = toSourceModel.getType(typeHandle);
+    public void addMethod(TypeToSource model ) throws IOException {
         model.getMethodHandleToPrompt().put(new MethodHandle(
                         name,
                         arguments.stream().map(FunctionArgument::type).map(JavaType::toHandle).toList(),

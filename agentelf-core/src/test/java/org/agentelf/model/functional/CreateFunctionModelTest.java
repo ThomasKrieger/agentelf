@@ -6,6 +6,7 @@ import org.agentelf.model.function.FunctionDeclarationParser;
 import org.agentelf.javatype.ReferenceType;
 import org.agentelf.javatype.JavaType;
 import org.agentelf.javatype.JavaTypeRepo;
+import org.agentelf.model.method.CreateFunction;
 import org.antlr.v4.runtime.CharStream;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;

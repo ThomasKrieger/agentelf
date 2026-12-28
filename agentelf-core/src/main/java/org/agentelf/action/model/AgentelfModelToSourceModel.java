@@ -6,13 +6,13 @@ import org.agentelf.handle.MethodHandle;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.javaparser.JavaParserWrapper;
 import org.agentelf.javatype.JavaTypeRepo;
-import org.agentelf.model.AgentelfModel;
 import org.agentelf.model.ResolveJavaType;
-import org.agentelf.model.function.MethodWithPrompt;
-import org.agentelf.model.tosource.ToSourceModel;
-import org.agentelf.model.tosource.TypeToSource;
+import org.agentelf.model.method.MethodWithPrompt;
+import org.agentelf.model.source.SourceModel;
 import org.agentelf.sourcebuilder.ReferenceTypeHandleAndSource;
 import org.agentelf.sourcebuilder.SourceBuilder;
+import org.agentelf.tosource.ToSourceModel;
+import org.agentelf.tosource.TypeToSource;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
@@ -24,7 +24,7 @@ import java.util.Map;
 public class AgentelfModelToSourceModel {
 
     @Action(arguments = {"model", "typeRepo"}, returnVariable = "toSourceModel")
-    public ToSourceModel agentelfModelToSourceModel(AgentelfModel model, JavaTypeRepo typeRepo) throws IOException {
+    public ToSourceModel agentelfModelToSourceModel(SourceModel model, JavaTypeRepo typeRepo) throws IOException {
         log.info("model: [{}]", model);
         ResolveJavaType resolveJavaType = new ResolveJavaType(typeRepo);
         Map<ReferenceTypeHandle, TypeToSource> handleToModel = new HashMap<>();

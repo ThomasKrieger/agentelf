@@ -1,5 +1,6 @@
-package org.agentelf.model.function;
+package org.agentelf.model.method;
 
+import org.agentelf.model.function.FunctionArgument;
 import org.agentelf.sourcebuilder.JavaTypeBuilder;
 import org.agentelf.sourcebuilder.MethodBuilder;
 import org.agentelf.javatype.JavaType;

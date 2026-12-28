@@ -6,7 +6,7 @@ import org.agentelf.handle.MethodHandle;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.javatype.referencetypedescription.ReferenceTypeDescription;
 import org.agentelf.javatype.referencetypedescription.RelationDescription;
-import org.agentelf.model.function.MethodWithPrompt;
+import org.agentelf.model.method.MethodWithPrompt;
 
 import java.util.HashMap;
 import java.util.HashSet;

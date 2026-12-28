@@ -2,7 +2,7 @@ package org.agentelf.graph;
 
 import lombok.Getter;
 import org.agentelf.handle.MethodHandle;
-import org.agentelf.model.function.MethodWithPrompt;
+import org.agentelf.model.method.MethodWithPrompt;
 
 import java.util.HashMap;
 import java.util.Map;

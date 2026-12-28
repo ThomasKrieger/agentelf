@@ -4,8 +4,8 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import org.agentelf.javatype.JavaTypeRepo;
 import org.agentelf.model.function.FunctionDeclarationParser;
-import org.agentelf.model.functional.CreateFunction;
-import org.agentelf.model.functional.ParserFactory;
+import org.agentelf.model.method.CreateFunction;
+import org.agentelf.model.method.ParserFactory;
 import org.agentelf.javatype.JavaType;
 
 @AllArgsConstructor

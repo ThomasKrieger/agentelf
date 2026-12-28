@@ -7,7 +7,7 @@ import org.agentelf.handle.MethodHandle;
 import org.agentelf.javatype.JavaTypeRepo;
 import org.agentelf.javatype.ReferenceTypeRepo;
 import org.agentelf.javatype.referencetypedescription.FromClassMock;
-import org.agentelf.model.function.MethodWithPrompt;
+import org.agentelf.model.method.MethodWithPrompt;
 import org.springframework.stereotype.Component;
 
 import java.util.Map;

@@ -27,6 +27,11 @@ The source and the tests and the data is the truth
 
 Build your own harness -> modularity/changeability of agent
 
+Naming as central task
+defining what exists
+
+
+
 
 Code is for humans
 -> einfach und verständlich
