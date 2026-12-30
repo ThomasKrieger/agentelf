@@ -1,6 +1,5 @@
 package org.agentelf.e2e;
 
-import org.agentelf.CompareUtil;
 import org.agentelf.cli.AgentElf;
 import org.agentelf.yaml.TaskAndActionFactorySpring;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -10,6 +9,8 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.stream.Stream;
 
+import static org.agentelf.NormalizeUtil.normalize;
+import static org.agentelf.NormalizeUtil.normalizeFromResources;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class OneFileResultTest {
@@ -23,7 +24,7 @@ public class OneFileResultTest {
         LlmMock llmMock = (LlmMock) beanFactory.getBeanFactory().getBean("llmMock");
         SaveFile saveFile = (SaveFile) beanFactory.getBeanFactory().getBean("saveFile");
         assertEquals(Path.of(testCase.path()) , saveFile.getTargetFile());
-        new CompareUtil().compare(llmMock.getPrompt(),this.getClass(),testCase.expectedPromptFile());
+        assertEquals(normalize(llmMock.getPrompt()), normalizeFromResources(this.getClass(),testCase.expectedPromptFile()));
     }
 
     public static Stream<OneFileResultTestCase> cases() {
@@ -34,9 +35,6 @@ public class OneFileResultTest {
                 new OneFileResultTestCase("typeModelToSource.yml" ,
                         "src/main/java/org/agentelf/sourcebuilder/MethodBuilder.java",
                         "typeModelToSource.txt"),
-                new OneFileResultTestCase("promptToFunctionalModel.yml" ,
-                        "src/main/model/functional/Expression.yaml",
-                        "promptToFunctionalModel.txt"),
                 new OneFileResultTestCase("promptToTypeModel.yml" ,
                         "src/main/model/functional/TypeModel.yaml",
                         "promptToTypeModel.txt"),

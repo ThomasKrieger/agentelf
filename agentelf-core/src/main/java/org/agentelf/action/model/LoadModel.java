@@ -1,22 +1,20 @@
 package org.agentelf.action.model;
 
 import org.agentelf.api.Action;
-import org.agentelf.model.AgentelfModel;
-import org.agentelf.yaml.AgentelfModelParser;
+import org.agentelf.model.source.SourceModel;
+import org.agentelf.yaml.GenericYAMLParser;
 import org.springframework.stereotype.Component;
 
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.InputStream;
+import java.io.*;
 
 @Component
 public class LoadModel {
 
     @Action(arguments = {"modelPath"},
             returnVariable = "model")
-    public AgentelfModel loadStateModel(String modelPath) throws IOException {
-        try(InputStream stream = new FileInputStream(modelPath)) {
-            return new AgentelfModelParser().load(stream);
+    public SourceModel loadStateModel(String modelPath) throws IOException {
+        try(Reader stream = new InputStreamReader(new FileInputStream(modelPath))) {
+            return new GenericYAMLParser<>(SourceModel.class).parse(stream);
         }
     }
 

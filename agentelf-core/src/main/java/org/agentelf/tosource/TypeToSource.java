@@ -96,11 +96,6 @@ public class TypeToSource implements ReferenceTypeDescription, RelationDescripti
    }
 
    @Override
-   public void implemets(ReferenceTypeHandle handle) {
-      typeSpecBuilder.addSuperinterface(handle);
-   }
-
-   @Override
    public Set<ReferenceTypeHandle> getReferencedClasses() {
       return typeSpecBuilder.getReferencedTypes();
    }

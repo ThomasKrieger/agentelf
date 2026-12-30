@@ -52,7 +52,6 @@ public class FromClassMock implements ReferenceTypeDescription, RelationDescript
         methodsToImplement.forEach(methodsToBeImplemented::add);
     }
 
-
     public void addImplementedType(ReferenceTypeHandle handle) {
         this.implementedTypes.add(handle);
     }

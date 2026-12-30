@@ -1,4 +1,3 @@
-type: type
 target: src/main/java
 package: "org.agentelf.sourcebuilder"
 classes:

@@ -1,4 +1,0 @@
-task:    promptToFunctionalModel
-prompt: >
-  create a variant Expression with two variations Call and Prompt
-target: src/main/model/functional/Expression.yaml

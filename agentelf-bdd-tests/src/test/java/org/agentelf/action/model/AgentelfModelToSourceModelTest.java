@@ -1,23 +1,26 @@
 package org.agentelf.action.model;
 
-import org.agentelf.CompareUtil;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.javatype.JavaTypeRepo;
-import org.agentelf.model.AgentelfModel;
+import org.agentelf.model.source.SourceModel;
 import org.agentelf.tosource.ToSourceModel;
 import org.agentelf.tosource.TypeToSource;
-import org.agentelf.yaml.AgentelfModelParser;
+import org.agentelf.yaml.GenericYAMLParser;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import java.io.IOException;
-import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.Reader;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Stream;
 
+import static org.agentelf.NormalizeUtil.normalize;
+import static org.agentelf.NormalizeUtil.normalizeFromResources;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 
@@ -29,14 +32,14 @@ public class AgentelfModelToSourceModelTest {
         JavaTypeRepo javaTypeRepo = new JavaTypeRepo();
         javaTypeRepo.getReferenceTypeRepo().addForImportLookupOnly(new ReferenceTypeHandle("java.lang" , "String"));
         AgentelfModelToSourceModel action = new AgentelfModelToSourceModel();
-        try (InputStream inputStream = this.getClass().getResourceAsStream(modelToExpectedJavaTypes.modelFile())) {
-            AgentelfModel model = new AgentelfModelParser().load(inputStream);
+        try (Reader reader = new InputStreamReader(this.getClass().getResourceAsStream(modelToExpectedJavaTypes.modelFile()))) {
+            SourceModel model = new GenericYAMLParser<>(SourceModel.class).parse(reader);
             ToSourceModel result = action.agentelfModelToSourceModel(model, javaTypeRepo);
             Set<ReferenceTypeHandle> createdReferenceTypeHandles = new HashSet<>(result.getAllTypeHandles());
             for(ExpectedJavaType  expectedJavaType : modelToExpectedJavaTypes.expectedJavaTypes()) {
                 createdReferenceTypeHandles.remove(expectedJavaType.handle());
                 TypeToSource type = result.getType(expectedJavaType.handle());
-                new CompareUtil().compare(type.getSourceAsString(),this.getClass(),expectedJavaType.javaFile());
+                assertEquals(normalize(type.getSourceAsString()),normalizeFromResources(this.getClass(),expectedJavaType.javaFile()));
             }
             assertTrue(createdReferenceTypeHandles.isEmpty(),createdReferenceTypeHandles.toString());
         }

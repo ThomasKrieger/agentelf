@@ -47,7 +47,7 @@ public class AgentelfModelToSourceModel {
         // here we add all methods
         // they are not added to the source builder
         ToSourceModel toSourceModel =  new ToSourceModel(handleToModel,model.target());
-        model.addPromptAndFunctionsOrMethodsToSourceModel(typeRepo,toSourceModel);
+        model.addElementsWithPromptToSourceModel(typeRepo,toSourceModel);
 
         // build the source with all methods
         // but without implementation prompt

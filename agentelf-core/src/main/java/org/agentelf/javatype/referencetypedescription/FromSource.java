@@ -42,8 +42,4 @@ public class FromSource implements ReferenceTypeDescription, SourceDescription {
         return compilationUnit.toString();
     }
 
-    @Override
-    public void implemets(ReferenceTypeHandle handle) {
-        throw new RuntimeException("currently not supported");
-    }
 }

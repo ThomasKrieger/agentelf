@@ -1,14 +1,11 @@
 
 package org.agentelf.sourcebuilder;
 
-import org.agentelf.CompareUtil;
 import org.agentelf.handle.ReferenceTypeHandle;
-import org.agentelf.handle.TypeHandle;
 import org.agentelf.javatype.JavaType;
 import org.agentelf.javatype.NativeType;
 import org.agentelf.javatype.ReferenceType;
 import org.agentelf.model.function.FunctionArgument;
-import org.agentelf.sourcebuilder.InterfaceBuilder;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -17,6 +14,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 
+import static org.agentelf.NormalizeUtil.normalize;
+import static org.agentelf.NormalizeUtil.normalizeFromResources;
 import static org.agentelf.javatype.NativeTypeEnum.INT;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -36,7 +35,7 @@ class InterfaceModelBuilderTest {
 
         assertNotNull(result);
         assertTrue(interfaceBuilder.getReferencedTypes().isEmpty());
-        new CompareUtil().compare(result, this.getClass(), "EmptyInterface.txt");
+        assertEquals(normalize(result), normalizeFromResources(this.getClass(), "EmptyInterface.txt"));
     }
 
     @Test
@@ -47,7 +46,7 @@ class InterfaceModelBuilderTest {
         String result = interfaceBuilder.build();
 
         assertTrue(interfaceBuilder.getReferencedTypes().isEmpty());
-        new CompareUtil().compare(result, this.getClass(), "InterfaceIntMethod.txt");
+        assertEquals(normalize(result), normalizeFromResources(this.getClass(), "InterfaceIntMethod.txt"));
     }
 
     @Test
@@ -59,9 +58,8 @@ class InterfaceModelBuilderTest {
         String result = interfaceBuilder.build();
 
         assertEquals(Set.of(returnHandle), interfaceBuilder.getReferencedTypes());
-        new CompareUtil().compare(result, this.getClass(), "InterfaceStringMethod.txt");
+        assertEquals(normalize(result), normalizeFromResources(this.getClass(), "InterfaceStringMethod.txt"));
     }
-
 
     @Test
     void testAddMultipleAbstractMethods_DeduplicatesReferencedTypes() throws IOException {
@@ -81,15 +79,7 @@ class InterfaceModelBuilderTest {
         assertEquals(2, interfaceBuilder.getReferencedTypes().size());
         assertTrue(interfaceBuilder.getReferencedTypes().contains(sharedHandle));
         assertTrue(interfaceBuilder.getReferencedTypes().contains(otherHandle));
-        new CompareUtil().compare(result, this.getClass(), "InterfaceMultipleMethods.txt");
-
-    }
-
-    private static class NonRefTypeHandle implements TypeHandle {
-        @Override
-        public String returnValueForPrompt() {
-            return "0";
-        }
+        assertEquals(normalize(result), normalizeFromResources(this.getClass(), "InterfaceMultipleMethods.txt"));
     }
 
 }

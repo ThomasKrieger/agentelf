@@ -1,10 +1,22 @@
-test über yaml file und datenn tracen bei model.type
 test über test modell für typerepo
 2 methoden testen/2 modelle
 
 rename SourceBuilder to SourceFactory
 FunctionModel FunctionBuilder und verschieben zu ToSource
+AgentelfModelToSourceModel umbenennen
+InterfaceBuilder ... umbauen (add builder)
 
+getter
+setter
+data at interface
+
+
+macht wahrscheinlich sinn totest als eigenständiges modul umzusetzen
+oder target Source
+target test
++ target model?
+
+extractedinterfaces
 
 functions 
    final flag

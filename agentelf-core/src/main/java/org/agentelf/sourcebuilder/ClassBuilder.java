@@ -60,7 +60,6 @@ public class ClassBuilder implements WithReferencedTypes, JavaTypeBuilder, Concr
     return false;
   }
 
-
   @Override
   public void add(ReferenceTypeHandle referenceTypeHandle) {
     referencedTypes.add(referenceTypeHandle);
@@ -78,8 +77,9 @@ public class ClassBuilder implements WithReferencedTypes, JavaTypeBuilder, Concr
     }
   }
 
-  private MethodSpec.Builder createMethodBuilder(String name, List<FunctionArgument> boundArguments,
-      JavaType returnType) {
+  private MethodSpec.Builder createMethodBuilder(String name,
+                                                 List<FunctionArgument> boundArguments,
+                                                 JavaType returnType) {
     MethodSpec.Builder methodBuilder = MethodSpec.methodBuilder(name)
         .addModifiers(Modifier.PUBLIC);
     if (returnType != null) {
