@@ -4,6 +4,7 @@ import org.agentelf.model.ResolveJavaType;
 import org.agentelf.model.method.MethodModel;
 import org.agentelf.sourcebuilder.RecordBuilder;
 import org.agentelf.sourcebuilder.SourceBuilder;
+import org.agentelf.target.source.TargetSourceModel;
 
 import java.util.List;
 
@@ -14,14 +15,13 @@ public record RecordModel(String name,
 
 
     @Override
-    public RecordBuilder createJavaTypeBuilder(String packageName,
-                                              SourceBuilder sourceBuilder) {
-        return sourceBuilder.newRecord(packageName, name);
+    public RecordBuilder createJavaTypeBuilder(String packageName) {
+        return new SourceBuilder().newRecord(packageName, name);
     }
 
     @Override
     public void addTypeSpecificValues(String packageName,
-                                      SourceBuilder sourceBuilder,
+                                      TargetSourceModel targetSourceModel,
                                       ResolveJavaType resolveJavaType,
                                       RecordBuilder javaTypeBuilder) {
         if (fields != null) {

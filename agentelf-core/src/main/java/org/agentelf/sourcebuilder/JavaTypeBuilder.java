@@ -17,4 +17,6 @@ public interface JavaTypeBuilder {
     String build();
 
     boolean isAbstract();
+
+    JavaTypeBuilder copy();
 }

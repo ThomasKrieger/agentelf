@@ -1,12 +1,10 @@
 package org.agentelf.model.javamodel;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import org.agentelf.javatype.JavaTypeRepo;
 import org.agentelf.javatype.ReferenceTypeRepo;
 import org.agentelf.model.ModelContainer;
 import org.agentelf.model.ModelElement;
 import org.agentelf.model.ResolveJavaType;
-import org.agentelf.sourcebuilder.SourceBuilder;
 import org.agentelf.target.source.TargetSourceModel;
 
 import java.io.IOException;
@@ -27,19 +25,13 @@ public record JavaModel(String type,
         addTypesToRepo(referenceTypeRepo,sealedInterfaces);
     }
 
-    public void addToBuilder(SourceBuilder sourceBuilder, ResolveJavaType resolveJavaType) {
-        addToBuilder(sourceBuilder,resolveJavaType,interfaces);
-        addToBuilder(sourceBuilder,resolveJavaType,classes);
-        addToBuilder(sourceBuilder,resolveJavaType,records);
-        addToBuilder(sourceBuilder,resolveJavaType,sealedInterfaces);
-    }
-
-    public void addElementsWithPromptToSourceModel(JavaTypeRepo typeRepo,
-                                                   TargetSourceModel targetSourceModel) throws IOException {
-        addElementsWithPromptToSourceModel(typeRepo, targetSourceModel,interfaces);
-        addElementsWithPromptToSourceModel(typeRepo, targetSourceModel,classes);
-        addElementsWithPromptToSourceModel(typeRepo, targetSourceModel,records);
-        addElementsWithPromptToSourceModel(typeRepo, targetSourceModel,sealedInterfaces);
+    @Override
+    public void addToTargetSourceModel(TargetSourceModel targetSourceModel,
+                                       ResolveJavaType resolveJavaType) throws IOException {
+        addToTargetSourceModel(targetSourceModel,resolveJavaType,interfaces);
+        addToTargetSourceModel(targetSourceModel,resolveJavaType,classes);
+        addToTargetSourceModel(targetSourceModel,resolveJavaType,records);
+        addToTargetSourceModel(targetSourceModel,resolveJavaType,sealedInterfaces);
     }
 
     private void addTypesToRepo(ReferenceTypeRepo referenceTypeRepo,
@@ -51,20 +43,12 @@ public record JavaModel(String type,
         }
     }
 
-    private void addToBuilder(SourceBuilder sourceBuilder, ResolveJavaType resolveJavaType, List<? extends ModelElement> types) {
+    private void addToTargetSourceModel(TargetSourceModel targetSourceModel,
+                                        ResolveJavaType resolveJavaType,
+                                        List<? extends ModelElement> types) throws IOException {
         if(types != null) {
             for(ModelElement type : types) {
-                type.addToBuilder(packageName,sourceBuilder,resolveJavaType);
-            }
-        }
-    }
-
-    private void addElementsWithPromptToSourceModel(JavaTypeRepo typeRepo,
-                                                    TargetSourceModel targetSourceModel,
-                                                    List<? extends ModelElement> types) throws IOException {
-        if(types != null) {
-            for(ModelElement type : types) {
-                type.addElementsWithPromptToSourceModel(packageName,typeRepo, targetSourceModel);
+                type.addToTargetSourceModel(packageName,targetSourceModel,resolveJavaType);
             }
         }
     }

@@ -32,7 +32,7 @@ public class TargetSourceType implements ReferenceTypeDescription, RelationDescr
 
    public TargetSourceType(ReferenceTypeHandle handle,
                            JavaTypeBuilder typeSpecBuilder) {
-      this.handle = handle;
+       this.handle = handle;
        this.typeSpecBuilder = typeSpecBuilder;
    }
 
@@ -105,17 +105,13 @@ public class TargetSourceType implements ReferenceTypeDescription, RelationDescr
       updatedSource = new JavaParserWrapper().parse(parse).getCompilationUnit();
    }
 
-   public void resetTypeSpecBuilder(JavaTypeBuilder typeSpecBuilder) {
-      this.typeSpecBuilder = typeSpecBuilder;
-   }
-
    public String withAllMethods(Map<MethodHandle, MethodWithPrompt> allMethods,
                                 Function<String,String> processPrompt) {
+      JavaTypeBuilder copy = typeSpecBuilder.copy();
       for(MethodWithPrompt methodWithPrompt : allMethods.values()) {
-         methodWithPrompt.addToBuilder(typeSpecBuilder,processPrompt);
+         methodWithPrompt.addToBuilder(copy,processPrompt);
       }
-
-      return typeSpecBuilder.build();
+      return copy.build();
    }
 
     public String withDeclaredMethods() {

@@ -1,13 +1,11 @@
 package org.agentelf.model.javamodel;
 
 import org.agentelf.handle.ReferenceTypeHandle;
-import org.agentelf.javatype.JavaTypeRepo;
 import org.agentelf.javatype.ReferenceTypeRepo;
 import org.agentelf.model.ModelElement;
 import org.agentelf.model.ResolveJavaType;
 import org.agentelf.model.method.MethodModel;
 import org.agentelf.sourcebuilder.JavaTypeBuilder;
-import org.agentelf.sourcebuilder.SourceBuilder;
 import org.agentelf.target.source.TargetSourceModel;
 import org.agentelf.target.source.TargetSourceType;
 
@@ -19,29 +17,25 @@ public interface JavaTypeModel<JAVA_TYPE_BUILDER extends JavaTypeBuilder> extend
     String name();
     String prompt();
     List<MethodModel> methods();
-    JAVA_TYPE_BUILDER createJavaTypeBuilder(String packageName, SourceBuilder sourceBuilder);
+    JAVA_TYPE_BUILDER createJavaTypeBuilder(String packageName);
 
     void addTypeSpecificValues(String packageName,
-                               SourceBuilder sourceBuilder,
+                               TargetSourceModel targetSourceModel,
                                ResolveJavaType resolveJavaType,
                                JAVA_TYPE_BUILDER javaTypeBuilder);
 
-    default void addToBuilder(String packageName,
-                      SourceBuilder sourceBuilder,
-                      ResolveJavaType resolveJavaType) {
-        JAVA_TYPE_BUILDER javaTypeBuilder = createJavaTypeBuilder(packageName,sourceBuilder);
-        addTypeSpecificValues(packageName, sourceBuilder, resolveJavaType, javaTypeBuilder);
-    }
-
     @Override
-    default void addElementsWithPromptToSourceModel(String packageName,
-                                                    JavaTypeRepo typeRepo,
-                                                    TargetSourceModel targetSourceModel) throws IOException {
-        ReferenceTypeHandle handle = new ReferenceTypeHandle(packageName, name());
-        TargetSourceType targetSourceType = targetSourceModel.getType(handle);
+    default void addToTargetSourceModel(String packageName,
+                                TargetSourceModel targetSourceModel,
+                                ResolveJavaType resolveJavaType) throws IOException {
+        JAVA_TYPE_BUILDER javaTypeBuilder = createJavaTypeBuilder(packageName);
+        TargetSourceType targetSourceType = new TargetSourceType(new ReferenceTypeHandle(packageName,name()),javaTypeBuilder);
+        targetSourceModel.add(targetSourceType);
+        resolveJavaType.getTypeRepo().getReferenceTypeRepo().add(targetSourceType);
+        addTypeSpecificValues(packageName, targetSourceModel, resolveJavaType, javaTypeBuilder);
         if (methods() != null) {
             for (MethodModel method : methods()) {
-                method.addToSourceModelType(packageName, typeRepo, targetSourceType);
+                method.addToSourceModelType(packageName, resolveJavaType.getTypeRepo(), targetSourceType);
             }
         }
         if(prompt() != null) {
