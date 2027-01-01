@@ -29,6 +29,23 @@ public class InterfaceBuilder implements WithReferencedTypes, JavaTypeBuilder {
     this.packageName = referenceTypeHandle.packageName();
   }
 
+  private InterfaceBuilder(Builder builder, String packageName) {
+    this.builder = builder;
+    this.packageName = packageName;
+  }
+
+  public InterfaceBuilder copy() {
+    InterfaceBuilder copy = new InterfaceBuilder(builder.build().toBuilder(), packageName);
+    copy.implementedTypes.addAll(implementedTypes);
+    copy.referencedTypes.addAll(referencedTypes);
+    for (MethodSpec.Builder methodBuilder : pendingMethodBuilders) {
+      copy.pendingMethodBuilders.add(methodBuilder.build().toBuilder());
+    }
+    return copy;
+  }
+
+
+
   public AbstractMethodBuilder addAbstractMethod(String name, List<FunctionArgument> boundArguments,
       JavaType returnType) {
     MethodSpec.Builder methodBuilder = MethodSpec.methodBuilder(name)

@@ -3,8 +3,8 @@ package org.agentelf.action.model;
 import org.agentelf.handle.ReferenceTypeHandle;
 import org.agentelf.javatype.JavaTypeRepo;
 import org.agentelf.model.javamodel.JavaModel;
-import org.agentelf.tosource.ToSourceModel;
-import org.agentelf.tosource.TypeToSource;
+import org.agentelf.target.source.TargetSourceModel;
+import org.agentelf.target.source.TargetSourceType;
 import org.agentelf.yaml.GenericYAMLParser;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -31,14 +31,14 @@ public class ModelContainerToSourceTest {
     void callShouldLeadToExpectedResult(ModelToExpectedJavaTypes modelToExpectedJavaTypes) throws IOException {
         JavaTypeRepo javaTypeRepo = new JavaTypeRepo();
         javaTypeRepo.getReferenceTypeRepo().addForImportLookupOnly(new ReferenceTypeHandle("java.lang" , "String"));
-        ModelContainerToSourceModel action = new ModelContainerToSourceModel();
+        ModelContainerToTargetSourceModel action = new ModelContainerToTargetSourceModel();
         try (Reader reader = new InputStreamReader(this.getClass().getResourceAsStream(modelToExpectedJavaTypes.modelFile()))) {
             JavaModel model = new GenericYAMLParser<>(JavaModel.class).parse(reader);
-            ToSourceModel result = action.modelContainerToSourceModel(model, javaTypeRepo);
+            TargetSourceModel result = action.modelContainerToTargetSourceModel(model, javaTypeRepo);
             Set<ReferenceTypeHandle> createdReferenceTypeHandles = new HashSet<>(result.getAllTypeHandles());
             for(ExpectedJavaType  expectedJavaType : modelToExpectedJavaTypes.expectedJavaTypes()) {
                 createdReferenceTypeHandles.remove(expectedJavaType.handle());
-                TypeToSource type = result.getType(expectedJavaType.handle());
+                TargetSourceType type = result.getType(expectedJavaType.handle());
                 assertEquals(normalize(type.getSourceAsString()),normalizeFromResources(this.getClass(),expectedJavaType.javaFile()));
             }
             assertTrue(createdReferenceTypeHandles.isEmpty(),createdReferenceTypeHandles.toString());

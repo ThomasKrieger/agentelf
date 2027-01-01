@@ -8,8 +8,8 @@ import org.agentelf.model.ResolveJavaType;
 import org.agentelf.model.method.MethodModel;
 import org.agentelf.sourcebuilder.JavaTypeBuilder;
 import org.agentelf.sourcebuilder.SourceBuilder;
-import org.agentelf.tosource.ToSourceModel;
-import org.agentelf.tosource.TypeToSource;
+import org.agentelf.target.source.TargetSourceModel;
+import org.agentelf.target.source.TargetSourceType;
 
 import java.io.IOException;
 import java.util.List;
@@ -36,16 +36,16 @@ public interface JavaTypeModel<JAVA_TYPE_BUILDER extends JavaTypeBuilder> extend
     @Override
     default void addElementsWithPromptToSourceModel(String packageName,
                                                     JavaTypeRepo typeRepo,
-                                                    ToSourceModel toSourceModel) throws IOException {
+                                                    TargetSourceModel targetSourceModel) throws IOException {
         ReferenceTypeHandle handle = new ReferenceTypeHandle(packageName, name());
-        TypeToSource typeToSource = toSourceModel.getType(handle);
+        TargetSourceType targetSourceType = targetSourceModel.getType(handle);
         if (methods() != null) {
             for (MethodModel method : methods()) {
-                method.addToSourceModelType(packageName, typeRepo, typeToSource);
+                method.addToSourceModelType(packageName, typeRepo, targetSourceType);
             }
         }
         if(prompt() != null) {
-            typeToSource.setTypePrompt(prompt());
+            targetSourceType.setTypePrompt(prompt());
         }
     }
 

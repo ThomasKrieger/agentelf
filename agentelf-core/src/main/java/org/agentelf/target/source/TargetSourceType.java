@@ -1,4 +1,4 @@
-package org.agentelf.tosource;
+package org.agentelf.target.source;
 
 import com.github.javaparser.ast.CompilationUnit;
 import lombok.Data;
@@ -22,7 +22,7 @@ import java.util.Set;
 import java.util.function.Function;
 
 @Data
-public class TypeToSource implements ReferenceTypeDescription, RelationDescription, SourceDescription {
+public class TargetSourceType implements ReferenceTypeDescription, RelationDescription, SourceDescription {
 
    private final ReferenceTypeHandle handle;
    private JavaTypeBuilder typeSpecBuilder;
@@ -30,8 +30,8 @@ public class TypeToSource implements ReferenceTypeDescription, RelationDescripti
    private CompilationUnit updatedSource;
    private String typePrompt;
 
-   public TypeToSource(ReferenceTypeHandle handle,
-                       JavaTypeBuilder typeSpecBuilder) {
+   public TargetSourceType(ReferenceTypeHandle handle,
+                           JavaTypeBuilder typeSpecBuilder) {
       this.handle = handle;
        this.typeSpecBuilder = typeSpecBuilder;
    }
@@ -120,7 +120,7 @@ public class TypeToSource implements ReferenceTypeDescription, RelationDescripti
 
     public String withDeclaredMethods() {
        for(MethodWithPrompt methodWithPrompt : methodHandleToPrompt.values()) {
-          methodWithPrompt.addToBuilder(typeSpecBuilder,TypeToSource::setPromptToBlank);
+          methodWithPrompt.addToBuilder(typeSpecBuilder, TargetSourceType::setPromptToBlank);
        }
 
        return typeSpecBuilder.build();

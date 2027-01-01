@@ -3,7 +3,7 @@ package org.agentelf.model;
 import org.agentelf.javatype.JavaTypeRepo;
 import org.agentelf.javatype.ReferenceTypeRepo;
 import org.agentelf.sourcebuilder.SourceBuilder;
-import org.agentelf.tosource.ToSourceModel;
+import org.agentelf.target.source.TargetSourceModel;
 
 import java.io.IOException;
 
@@ -14,7 +14,7 @@ public interface ModelElement {
                        ResolveJavaType resolveJavaType);
     void addElementsWithPromptToSourceModel(String packageName,
                                             JavaTypeRepo typeRepo,
-                                            ToSourceModel toSourceModel) throws IOException;
+                                            TargetSourceModel targetSourceModel) throws IOException;
     void addFullyQualifiedName(String packageName,
                                ReferenceTypeRepo referenceTypeRepo);
 }

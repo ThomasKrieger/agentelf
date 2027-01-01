@@ -9,8 +9,8 @@ import org.agentelf.javaparser.JavaParserWrapper;
 import org.agentelf.javatype.JavaTypeRepo;
 import org.agentelf.llm.outputformat.OutputFormatJavaClass;
 import org.agentelf.model.method.MethodWithPrompt;
-import org.agentelf.tosource.ToSourceModel;
-import org.agentelf.tosource.TypeToSource;
+import org.agentelf.target.source.TargetSourceModel;
+import org.agentelf.target.source.TargetSourceType;
 import org.agentelf.mustache.ApplyTemplate;
 import org.agentelf.task.RunVariables;
 import org.agentelf.task.task.Task;
@@ -33,13 +33,13 @@ public class CallCreateClassForSourceModel {
     private final TaskAndActionFactory taskAndActionFactory;
     private final ISaveFile saveFile;
 
-    @Action(arguments = {"toSourceModel", "taskMap", "typeRepo"})
-    public void callCreateClassForSourceModel(ToSourceModel toSourceModel,
-                                            Map<String, TaskDescription> taskMap,
-                                            JavaTypeRepo typeRepo) throws Exception {
+    @Action(arguments = {"targetSourceModel", "taskMap", "typeRepo"})
+    public void callCreateClassForSourceModel(TargetSourceModel targetSourceModel,
+                                              Map<String, TaskDescription> taskMap,
+                                              JavaTypeRepo typeRepo) throws Exception {
 
-        for (ReferenceTypeHandle handle : toSourceModel.getAllTypeHandles()) {
-            TypeToSource type = toSourceModel.getType(handle);
+        for (ReferenceTypeHandle handle : targetSourceModel.getAllTypeHandles()) {
+            TargetSourceType type = targetSourceModel.getType(handle);
             Map<MethodHandle, MethodWithPrompt> allMethods = type.getAllMethodsToBeImplemented(typeRepo.getReferenceTypeRepo());
             if(! type.isAbstract(new JavaParserWrapper()) && ( (! allMethods.isEmpty()) || type.hasTypePrompt())) {
                 RunVariables runVariables = new RunVariables();
@@ -53,13 +53,13 @@ public class CallCreateClassForSourceModel {
                 runVariables.setPrompt(prompt);
                 runVariables.setProcessedTypes(new HashSet<>());
                 runVariables.getProcessedTypes().add(handle);
-                runVariables.setTargetFile(createTargetFilePath(toSourceModel.getTarget(), handle.packageName(), handle.name()));
+                runVariables.setTargetFile(createTargetFilePath(targetSourceModel.getTarget(), handle.packageName(), handle.name()));
                 TaskDescription taskDescription = taskMap.get("createClass");
                 Task task = taskDescription.build(taskAndActionFactory);
                 task.execute(runVariables);
                 type.update(runVariables.getCreatedClass());
             } else {
-                Path targetFile = createTargetFilePath(toSourceModel.getTarget(), handle.packageName(), handle.name());
+                Path targetFile = createTargetFilePath(targetSourceModel.getTarget(), handle.packageName(), handle.name());
                 saveFile.saveFile(type.getSourceAsString(),targetFile, new OutputFormatJavaClass());
             }
         }

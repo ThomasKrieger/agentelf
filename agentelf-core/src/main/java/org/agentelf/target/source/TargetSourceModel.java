@@ -1,4 +1,4 @@
-package org.agentelf.tosource;
+package org.agentelf.target.source;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -8,14 +8,13 @@ import java.util.Map;
 import java.util.Set;
 
 @AllArgsConstructor
-public class ToSourceModel {
+public class TargetSourceModel {
 
-    private final Map<ReferenceTypeHandle, TypeToSource> typeToModel;
+    private final Map<ReferenceTypeHandle, TargetSourceType> typeToModel;
     @Getter
     private final String target;
 
-
-    public TypeToSource getType(ReferenceTypeHandle key) {
+    public TargetSourceType getType(ReferenceTypeHandle key) {
         return typeToModel.get(key);
     }
 

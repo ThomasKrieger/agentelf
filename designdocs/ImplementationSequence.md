@@ -1,3 +1,10 @@
+clonen sourcebuilder
+dann umbau auf neue struktur
+testtemplate
+test über test modell für typerepo
+2 methoden testen/2 modelle
+
+
 methods:
 override
 final/default
@@ -13,11 +20,12 @@ perhaps first override than tests than
 method argument calculation
 
 
-test über test modell für typerepo
-2 methoden testen/2 modelle
 
 
-FunctionModel FunctionBuilder und verschieben zu ToSource
+
+test für modelToSourceWithoutLLM
+
+
 InterfaceBuilder ... umbauen (add builder)
 
 getter
@@ -2821,12 +2829,12 @@ Data:
 
 task data to source:
     model file
-    functionalModel ->  toSourceModel
+    functionalModel ->  targetSourceModel
     call intermediateToSource
 
 three actions:
     load model
-    functional to toSourceModel
+    functional to targetSourceModel
     call intermediateToSource
 
 später 

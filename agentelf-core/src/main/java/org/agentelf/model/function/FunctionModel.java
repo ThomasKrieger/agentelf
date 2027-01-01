@@ -4,7 +4,7 @@ import lombok.Builder;
 import org.agentelf.handle.MethodHandle;
 import org.agentelf.javatype.JavaType;
 import org.agentelf.model.method.MethodWithPrompt;
-import org.agentelf.tosource.TypeToSource;
+import org.agentelf.target.source.TargetSourceType;
 
 import java.io.IOException;
 import java.util.List;
@@ -16,7 +16,7 @@ public record FunctionModel(String name,
                             List<FunctionArgument> arguments,
                             JavaType returnType) {
 
-    public void addMethod(TypeToSource model ) throws IOException {
+    public void addMethod(TargetSourceType model ) throws IOException {
         model.getMethodHandleToPrompt().put(new MethodHandle(
                         name,
                         arguments.stream().map(FunctionArgument::type).map(JavaType::toHandle).toList(),

@@ -22,15 +22,34 @@ public class RecordBuilder implements WithReferencedTypes, JavaTypeBuilder, Conc
   private final Builder builder;
   private final String packageName;
   private final List<MethodSpec.Builder> pendingMethodBuilders = new LinkedList<>();
-  private final  MethodSpec.Builder recordConstructor = MethodSpec.constructorBuilder();
+  private final  MethodSpec.Builder recordConstructor;
 
   public RecordBuilder(ReferenceTypeHandle referenceTypeHandle) {
     this.builder = TypeSpec.recordBuilder(referenceTypeHandle.name());
     builder.addModifiers(Modifier.PUBLIC);
     this.packageName = referenceTypeHandle.packageName();
+    this.recordConstructor = MethodSpec.constructorBuilder();
   }
 
-  public void addField(JavaType type, String name) {
+    private RecordBuilder(Builder builder, String packageName, MethodSpec.Builder recordConstructor) {
+        this.builder = builder;
+        this.packageName = packageName;
+        this.recordConstructor = recordConstructor;
+    }
+
+  public RecordBuilder copy() {
+    RecordBuilder copy = new RecordBuilder(builder.build().toBuilder(),
+            packageName,
+            recordConstructor.build().toBuilder());
+    copy.implementedTypes.addAll(implementedTypes);
+    copy.referencedTypes.addAll(referencedTypes);
+    for (MethodSpec.Builder methodBuilder : pendingMethodBuilders) {
+      copy.pendingMethodBuilders.add(methodBuilder.build().toBuilder());
+    }
+    return copy;
+  }
+
+    public void addField(JavaType type, String name) {
     type.toReferenceType().ifPresent(referenceType -> referencedTypes.add(referenceType.toHandle()));
     recordConstructor.addParameter( type.toJavapoet(), name);
   }

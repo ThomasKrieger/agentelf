@@ -1,6 +1,6 @@
-name: typeModelToSourceWithoutLLM
+name: modelToSourceWithoutLLM
 actions:
     - loadModel
     - loadSourceAndClassFolder
-    - typeModelToSourceModel
-    - saveToSourceModel
+    - modelContainerToTargetSourceModel
+    - saveTargetSourceModel

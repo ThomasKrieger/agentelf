@@ -11,8 +11,8 @@ import org.agentelf.model.ResolveJavaType;
 import org.agentelf.model.method.MethodWithPrompt;
 import org.agentelf.sourcebuilder.ReferenceTypeHandleAndSource;
 import org.agentelf.sourcebuilder.SourceBuilder;
-import org.agentelf.tosource.ToSourceModel;
-import org.agentelf.tosource.TypeToSource;
+import org.agentelf.target.source.TargetSourceModel;
+import org.agentelf.target.source.TargetSourceType;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
@@ -21,13 +21,13 @@ import java.util.Map;
 
 @Component
 @Slf4j
-public class ModelContainerToSourceModel {
+public class ModelContainerToTargetSourceModel {
 
-    @Action(arguments = {"model", "typeRepo"}, returnVariable = "toSourceModel")
-    public ToSourceModel modelContainerToSourceModel(ModelContainer model, JavaTypeRepo typeRepo) throws IOException {
+    @Action(arguments = {"model", "typeRepo"}, returnVariable = "targetSourceModel")
+    public TargetSourceModel modelContainerToTargetSourceModel(ModelContainer model, JavaTypeRepo typeRepo) throws IOException {
         log.info("model: [{}]", model);
         ResolveJavaType resolveJavaType = new ResolveJavaType(typeRepo);
-        Map<ReferenceTypeHandle, TypeToSource> handleToModel = new HashMap<>();
+        Map<ReferenceTypeHandle, TargetSourceType> handleToModel = new HashMap<>();
 
         // First we need to add all newly created types to the JavaTypeRepo
         // so that they are available when resolving imports
@@ -39,24 +39,24 @@ public class ModelContainerToSourceModel {
         model.addToBuilder(sourceBuilder, resolveJavaType);
 
         for(ReferenceTypeHandleAndSource elem : sourceBuilder.build()) {
-            TypeToSource typeToSource = new TypeToSource(elem.handle(), elem.javaTypeBuilder());
-            handleToModel.put(elem.handle(),typeToSource);
-            typeRepo.getReferenceTypeRepo().add(typeToSource);
+            TargetSourceType targetSourceType = new TargetSourceType(elem.handle(), elem.javaTypeBuilder());
+            handleToModel.put(elem.handle(), targetSourceType);
+            typeRepo.getReferenceTypeRepo().add(targetSourceType);
         }
 
         // here we add all methods
         // they are not added to the source builder
-        ToSourceModel toSourceModel =  new ToSourceModel(handleToModel,model.target());
-        model.addElementsWithPromptToSourceModel(typeRepo,toSourceModel);
+        TargetSourceModel targetSourceModel =  new TargetSourceModel(handleToModel,model.target());
+        model.addElementsWithPromptToSourceModel(typeRepo, targetSourceModel);
 
         // build the source with all methods
         // but without implementation prompt
-        for (ReferenceTypeHandle handle : toSourceModel.getAllTypeHandles()) {
-            TypeToSource type = toSourceModel.getType(handle);
+        for (ReferenceTypeHandle handle : targetSourceModel.getAllTypeHandles()) {
+            TargetSourceType type = targetSourceModel.getType(handle);
             Map<MethodHandle, MethodWithPrompt> allMethods = type.getAllMethodsToBeImplemented(typeRepo.getReferenceTypeRepo());
             if (! type.isAbstract(new JavaParserWrapper()) && !allMethods.isEmpty()) {
                 type.setUpdatedSource(new JavaParserWrapper().parse(
-                        type.withAllMethods(allMethods, ModelContainerToSourceModel::replacePrompt)).getCompilationUnit());
+                        type.withAllMethods(allMethods, ModelContainerToTargetSourceModel::replacePrompt)).getCompilationUnit());
             } else {
                 type.setUpdatedSource(new JavaParserWrapper().parse(
                         type.withDeclaredMethods()).getCompilationUnit());
@@ -72,7 +72,7 @@ public class ModelContainerToSourceModel {
             handleToModel.get(elem.handle()).resetTypeSpecBuilder(elem.javaTypeBuilder());
         }
 
-        return toSourceModel;
+        return targetSourceModel;
     }
 
     private static String replacePrompt(String in) {

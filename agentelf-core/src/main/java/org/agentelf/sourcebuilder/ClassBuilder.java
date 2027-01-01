@@ -28,6 +28,22 @@ public class ClassBuilder implements WithReferencedTypes, JavaTypeBuilder, Concr
     this.packageName = referenceTypeHandle.packageName();
   }
 
+    private ClassBuilder(Builder builder, String packageName) {
+        this.builder = builder;
+        this.packageName = packageName;
+    }
+
+    public ClassBuilder copy() {
+      ClassBuilder copy = new ClassBuilder(builder.build().toBuilder(),packageName);
+      copy.implementedTypes.addAll(implementedTypes);
+      copy.referencedTypes.addAll(referencedTypes);
+      for (MethodSpec.Builder methodBuilder : pendingMethodBuilders) {
+        copy.pendingMethodBuilders.add(methodBuilder.build().toBuilder());
+      }
+      copy.fields.addAll(fields);
+      return copy;
+  }
+
   public void addField(JavaType type, String name) {
     type.toReferenceType().ifPresent(referenceType -> referencedTypes.add(referenceType.toHandle()));
     FieldSpec field = FieldSpec.builder(
