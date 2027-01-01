@@ -36,7 +36,7 @@ public class OneFileResultTest {
                         "src/main/java/org/agentelf/sourcebuilder/MethodBuilder.java",
                         "typeModelToSource.txt"),
                 new OneFileResultTestCase("promptToTypeModel.yml" ,
-                        "src/main/model/functional/TypeModel.yaml",
+                        "src/main/model/functional/ModelElement.yaml",
                         "promptToTypeModel.txt"),
                 new OneFileResultTestCase("implementClass.yml" ,
                         "src/main/java/org/agentelf/guineapig/ConcreteClass.java",

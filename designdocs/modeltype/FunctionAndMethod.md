@@ -1,3 +1,9 @@
+A Function or Method is either a
+Prompt
+Prompt and includes/calls/java statements
+Pattern
+
+
 Definition:
 
 package ....

@@ -2,5 +2,5 @@ name: modelToSource
 actions:
     - loadModel
     - loadSourceAndClassFolder
-    - agentelfModelToSourceModel
+    - modelContainerToSourceModel
     - callCreateClassForSourceModel

@@ -1,6 +1,0 @@
-name: promptToFunctionalModel
-actions:
-    - loadSourceAndClassFolder
-    - addOutputFormatFunctionalModel
-    - addOutputFormatPrompt
-    - callCreateFileForProcessPrompt

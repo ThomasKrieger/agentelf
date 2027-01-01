@@ -18,7 +18,7 @@
         </dependency>
         <dependency>
             <groupId>org.agentelf</groupId>
-            <artifactId>agentelf-bdd-tests</artifactId>
+            <artifactId>agentelf-test-utils</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>

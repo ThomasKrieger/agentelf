@@ -1,0 +1,20 @@
+package org.agentelf.model;
+
+import org.agentelf.javatype.JavaTypeRepo;
+import org.agentelf.javatype.ReferenceTypeRepo;
+import org.agentelf.sourcebuilder.SourceBuilder;
+import org.agentelf.tosource.ToSourceModel;
+
+import java.io.IOException;
+
+
+public interface ModelElement {
+     void addToBuilder(String packageName,
+                       SourceBuilder sourceBuilder,
+                       ResolveJavaType resolveJavaType);
+    void addElementsWithPromptToSourceModel(String packageName,
+                                            JavaTypeRepo typeRepo,
+                                            ToSourceModel toSourceModel) throws IOException;
+    void addFullyQualifiedName(String packageName,
+                               ReferenceTypeRepo referenceTypeRepo);
+}

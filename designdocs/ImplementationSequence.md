@@ -1,20 +1,45 @@
+methods:
+override
+final/default
+als modifier (weitere modifier?)
+oder methods
+und default-methods:
+name
+arguments:
+we need a two step approach for
+methods with argument calculation
+and override 
+perhaps first override than tests than
+method argument calculation
+
+
 test über test modell für typerepo
 2 methoden testen/2 modelle
 
-rename SourceBuilder to SourceFactory
+
 FunctionModel FunctionBuilder und verschieben zu ToSource
-AgentelfModelToSourceModel umbenennen
 InterfaceBuilder ... umbauen (add builder)
 
 getter
 setter
 data at interface
 
+templates/pattern über functional programming
+functional programming anschauen
+modell lenses...
 
-macht wahrscheinlich sinn totest als eigenständiges modul umzusetzen
-oder target Source
-target test
-+ target model?
+refactoring
+either static or by llm
+llm could use a recording test generator (replacing implementation)
+this requires llm multi file update support
+or one file after the other llm refactoring?
+
+update
+
+report
+
+module
+
 
 extractedinterfaces
 
@@ -125,12 +150,8 @@ offen ob das notwendig ist
 offen wie viele lokal optimale lösungen es gibt
 und wie groß der lösungsraum ist
 
-
-
-
 vielleicht bei multiple file änderungen erst plan
 dann änderung durchführen
-
 
 FromClass
     @Override

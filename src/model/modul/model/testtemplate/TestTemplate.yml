@@ -1,0 +1,39 @@
+target: agentelf-core/src/main/java
+type: java
+package: "org.agentelf.model.testtemplate"
+records:
+  - name: TestTemplate
+    fields:
+      - type: List<GivenStep>
+        name: given
+      - type: List<WhenStep>
+        name: when
+      - type: List<ThenStep>
+        name: then
+      - type: List<TestTemplateRule>
+        name: rules
+  - name: VariableModel
+  - name: CallModel
+  - name: QueryModel
+  - name: TestTemplatePrompt
+  - name: GivenStepBlock
+  - name: WhenStepBlock
+sealed-interfaces:
+  - name: GivenStep
+    either:
+      - VariableModel
+      - CallModel
+      - TestTemplatePrompt
+      - GivenStepBlock
+  - name: WhenStep
+    either:
+      - CallModel
+      - TestTemplatePrompt
+      - WhenStepBlock
+  - name: ThenStep
+    either:
+      - QueryModel
+      - TestTemplatePrompt
+  - name: TestTemplateRule
+    either:
+      - TestTemplatePrompt

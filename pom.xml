@@ -27,20 +27,12 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
-            <dependency>
-                <groupId>io.cucumber</groupId>
-                <artifactId>cucumber-bom</artifactId>
-                <version>7.1.0</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
                 <dependency>
                     <groupId>org.junit</groupId>
                     <artifactId>junit-bom</artifactId>
                     <version>5.13.4</version>
                     <type>pom</type>
                     <scope>import</scope>
-
                 </dependency>
 
             <dependency>
@@ -50,7 +42,7 @@
             </dependency>
             <dependency>
                 <groupId>org.agentelf</groupId>
-                <artifactId>agentelf-bdd-tests</artifactId>
+                <artifactId>agentelf-test-utils</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
@@ -183,7 +175,7 @@
 
     <modules>
         <module>agentelf-core</module>
-        <module>agentelf-bdd-tests</module>
+        <module>agentelf-test-utils</module>
         <module>agentelf-e2e-tests</module>
     </modules>
 

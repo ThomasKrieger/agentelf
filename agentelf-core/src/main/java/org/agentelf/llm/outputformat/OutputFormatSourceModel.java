@@ -1,7 +1,7 @@
 package org.agentelf.llm.outputformat;
 
 import org.agentelf.json.GenericJSONParser;
-import org.agentelf.model.source.SourceModel;
+import org.agentelf.model.javamodel.JavaModel;
 import org.agentelf.yaml.GenericYAMLParser;
 
 import java.io.IOException;
@@ -41,7 +41,7 @@ public class OutputFormatSourceModel implements LLMOutputFormat {
 
     @Override
     public String toText(String llmResponse) throws IOException {
-     return fromJsonToYaml(llmResponse, SourceModel.class);
+     return fromJsonToYaml(llmResponse, JavaModel.class);
     }
 
 }

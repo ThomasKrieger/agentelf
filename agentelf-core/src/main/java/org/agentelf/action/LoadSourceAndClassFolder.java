@@ -14,6 +14,7 @@ import org.agentelf.javatype.referencetypedescription.FromSource;
 import org.springframework.stereotype.Component;
 import sootup.core.inputlocation.AnalysisInputLocation;
 import sootup.core.model.SourceType;
+import sootup.java.bytecode.frontend.inputlocation.JrtFileSystemAnalysisInputLocation;
 import sootup.java.bytecode.frontend.inputlocation.PathBasedAnalysisInputLocation;
 import sootup.java.core.views.JavaView;
 
@@ -42,6 +43,9 @@ public class LoadSourceAndClassFolder {
         });
         List<AnalysisInputLocation> list = new LinkedList<>();
         projectRoots().forEach( root -> appendClassFolder(root, list));
+        AnalysisInputLocation runtime =
+                new JrtFileSystemAnalysisInputLocation();
+        list.add(runtime);
         JavaView view = new JavaView(list);
         view.getClasses().forEach(sootClass -> {
             typeRepo.getReferenceTypeRepo().add(new FromClass(sootClass));

@@ -1,5 +1,6 @@
 target: src/main/java
 package: "org.agentelf.sourcebuilder"
+type: java
 classes:
   - name: MethodBuilder
     fields:
